@@ -128,13 +128,16 @@
   }
   .jump-preview:focus-visible{ outline:3px solid var(--gold2); outline-offset:3px; }
   /* Wide screens: steps on the right; card and download/share side by side on the left, kept in view. */
+  /* Wide screens, read left to right: the card | steps 1-3 | download/share.
+     The card and the share column both stay in view while the steps scroll. */
   @media (min-width:1180px){
-    .wrap{ max-width:1260px; }
-    .layout{ display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:28px; align-items:start; }
-    .layout > .panel{ order:2; }
-    .layout > .preview-col{ order:1; position:sticky; top:18px;
-      display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; align-items:start; }
-    .preview-col .book{ width:min(100%, 500px, calc((100vh - 220px) / 1.4)); }
+    .wrap{ max-width:1320px; }
+    .layout{ display:grid; grid-template-columns:minmax(340px,420px) minmax(0,1fr) 300px; gap:24px; align-items:start; }
+    .layout > .preview-col{ display:contents; }
+    .layout .preview-frame{ grid-column:1; grid-row:1; position:sticky; top:18px; }
+    .layout > .panel{ grid-column:2; grid-row:1; }
+    .layout .share-step{ grid-column:3; grid-row:1; position:sticky; top:18px; }
+    .preview-col .book{ width:min(100%, calc((100vh - 190px) / 1.4)); }
     .preview-title small{ display:none; }
     .share-step .download-grid .btn{ font-size:14px; padding:12px 4px; }
     .jump-preview{ display:none !important; }
