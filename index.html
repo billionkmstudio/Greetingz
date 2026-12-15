@@ -113,10 +113,31 @@
   .editor-head{ text-align:center; margin:0 auto 26px; max-width:640px; }
   .editor-head h2{ margin:0 0 6px; font-family:"Noto Serif TC",serif; font-weight:900; font-size:clamp(24px,4.4vw,34px); }
   .editor-head p{ margin:0; color:var(--muted); font-size:15px; }
-  .layout{ display:grid; grid-template-columns:1fr; gap:22px; align-items:start; }
-  @media (min-width:940px){
-    .layout{ grid-template-columns:minmax(0,1fr) 440px; gap:30px; }
-    .preview-col{ position:sticky; top:18px; }
+  /* Narrow screens: steps 1-3 first, then the finished card, then download/share. */
+  .layout{ display:flex; flex-direction:column; gap:22px; }
+  .layout > .panel{ order:1; }
+  .layout > .preview-col{ order:2; display:flex; flex-direction:column; gap:16px; scroll-margin-top:12px; }
+  .preview-title{ display:flex; align-items:center; gap:9px; margin:2px 2px 14px; font-family:"Noto Serif TC",serif;
+    font-weight:900; font-size:19px; color:var(--ink); }
+  .preview-title small{ font-family:"Noto Sans TC",sans-serif; font-weight:500; font-size:13px; color:var(--muted); margin-left:auto; }
+  .jump-preview{
+    position:fixed; left:50%; bottom:max(16px, env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:40;
+    display:inline-flex; align-items:center; gap:7px; padding:12px 20px; border-radius:999px;
+    background:var(--green2); color:var(--cream); font-weight:900; font-size:15px; text-decoration:none;
+    box-shadow:0 12px 30px rgba(8,31,21,.35); border:1px solid rgba(227,185,78,.6); white-space:nowrap;
+  }
+  .jump-preview:focus-visible{ outline:3px solid var(--gold2); outline-offset:3px; }
+  /* Wide screens: steps on the right; card and download/share side by side on the left, kept in view. */
+  @media (min-width:1180px){
+    .wrap{ max-width:1260px; }
+    .layout{ display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:28px; align-items:start; }
+    .layout > .panel{ order:2; }
+    .layout > .preview-col{ order:1; position:sticky; top:18px;
+      display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; align-items:start; }
+    .preview-col .book{ width:min(100%, 500px, calc((100vh - 220px) / 1.4)); }
+    .preview-title small{ display:none; }
+    .share-step .download-grid .btn{ font-size:14px; padding:12px 4px; }
+    .jump-preview{ display:none !important; }
   }
   .preview-frame{
     background:var(--paper); border:1px solid var(--line); border-radius:22px;
@@ -389,12 +410,13 @@
 <main class="wrap" id="editor">
   <div class="editor-head">
     <h2>四步完成你嘅兩頁聖誕卡</h2>
-    <p>揀封面 → 上載相 → 改文字、揀音樂同內頁效果 → 下載／分享。撳預覽封面就可以打開張卡試吓。</p>
+    <p>揀封面 → 上載相 → 改文字同音樂 → 預覽 → 下載／分享。</p>
   </div>
 
   <div class="layout">
-    <div class="preview-col">
+    <div class="preview-col" id="previewCol">
       <div class="preview-frame">
+        <p class="preview-title"><span class="step-num" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>預覽成品<small>撳張卡打開睇效果</small></p>
         <div class="book" id="book">
           <div class="book-inner">
             <div class="face face-cover">
@@ -416,6 +438,31 @@
         </div>
         <p class="preview-hint" id="previewHint"></p>
       </div>
+      <section class="step share-step" id="shareStep">
+        <h3><span class="step-num">4</span>下載／分享</h3>
+        <p class="sub">想收卡人睇到開卡加音樂，就<strong>匯出短片傳 WhatsApp</strong>；想印出嚟或者存圖，就下載 PNG。</p>
+        <label class="field">短片長度</label>
+        <div class="chips" id="videoLenChips">
+          <button class="chip" type="button" data-vlen="8" aria-pressed="false">8 秒・快傳</button>
+          <button class="chip" type="button" data-vlen="15" aria-pressed="true">15 秒・推介</button>
+          <button class="chip" type="button" data-vlen="30" aria-pressed="false">30 秒・慢慢睇</button>
+        </div>
+        <button class="btn video-btn" id="exportVideoBtn" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/></svg>
+          <span class="btn-text">匯出短片（連音樂）<small>錄低封面、翻頁同內頁，傳 WhatsApp 俾朋友</small></span>
+        </button>
+        <p class="video-note" id="videoNote"></p>
+        <div class="download-grid">
+          <button class="btn wine" id="dlCover" type="button">下載封面 PNG</button>
+          <button class="btn gold" id="dlInner" type="button">下載內頁 PNG</button>
+          <button class="btn wide" id="dlSpread" type="button">下載打開版（封面＋內頁並排）</button>
+        </div>
+        <button class="btn share-btn" id="shareBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></svg>
+          分享打開版俾朋友
+        </button>
+        <p class="download-note" id="dlNote"></p>
+      </section>
     </div>
 
     <div class="panel">
@@ -501,33 +548,13 @@
         </div>
       </section>
 
-      <section class="step">
-        <h3><span class="step-num">4</span>下載／分享</h3>
-        <p class="sub">想收卡人睇到開卡加音樂，就<strong>匯出短片傳 WhatsApp</strong>；想印出嚟或者存圖，就下載 PNG。</p>
-        <label class="field">短片長度</label>
-        <div class="chips" id="videoLenChips">
-          <button class="chip" type="button" data-vlen="8" aria-pressed="false">8 秒・快傳</button>
-          <button class="chip" type="button" data-vlen="15" aria-pressed="true">15 秒・推介</button>
-          <button class="chip" type="button" data-vlen="30" aria-pressed="false">30 秒・慢慢睇</button>
-        </div>
-        <button class="btn video-btn" id="exportVideoBtn" type="button">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8Z"/></svg>
-          <span class="btn-text">匯出短片（連音樂）<small>錄低封面、翻頁同內頁，傳 WhatsApp 俾朋友</small></span>
-        </button>
-        <p class="video-note" id="videoNote"></p>
-        <div class="download-grid">
-          <button class="btn wine" id="dlCover" type="button">下載封面 PNG</button>
-          <button class="btn gold" id="dlInner" type="button">下載內頁 PNG</button>
-          <button class="btn wide" id="dlSpread" type="button">下載打開版（封面＋內頁並排）</button>
-        </div>
-        <button class="btn share-btn" id="shareBtn" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.7-4M8.4 13.2l6.7 4"/></svg>
-          分享打開版俾朋友
-        </button>
-        <p class="download-note" id="dlNote"></p>
-      </section>
     </div>
   </div>
+
+  <a class="jump-preview" id="jumpPreview" href="#previewCol" hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+    睇成品同分享
+  </a>
 
   <footer>
     <span class="script">With love, at Christmas</span>
@@ -539,7 +566,7 @@
       <span class="sep" aria-hidden="true">·</span>
       <a class="quiet" href="privacy.html">私隱政策 Privacy</a>
       <span class="sep" aria-hidden="true">·</span>
-      <span>Greetingz v1.2.0</span>
+      <span>Greetingz v1.3.0</span>
     </p>
   </footer>
 </main>
@@ -5942,6 +5969,31 @@ redraw();
 if (document.fonts && document.fonts.ready){
   document.fonts.ready.then(function(){ buildShowcase(); buildTplGrid(); redraw(); });
 }
+
+/* Narrow screens: the finished card sits after step 3, so while someone is
+   working through the steps, offer a one-tap jump down to it. */
+(function(){
+  var jump=document.getElementById("jumpPreview"),
+      col=document.getElementById("previewCol"),
+      editor=document.getElementById("editor"),
+      wide=window.matchMedia("(min-width:1180px)"), ticking=false;
+  function update(){
+    ticking=false;
+    if (wide.matches){ jump.hidden=true; return; }
+    var vh=window.innerHeight,
+        inEditor=editor.getBoundingClientRect().top < vh*0.5,
+        previewBelow=col.getBoundingClientRect().top > vh-40;
+    jump.hidden=!(inEditor && previewBelow);
+  }
+  function onScroll(){ if (!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll);
+  jump.addEventListener("click",function(ev){
+    ev.preventDefault();
+    col.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  update();
+})();
 })();
 </script>
 </body>
