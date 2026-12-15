@@ -480,7 +480,7 @@
 
       <section class="step">
         <h3><span class="step-num">2</span>上載相片</h3>
-        <p class="sub">相片或者短片會放喺內頁做主角。最多 3 個，撳縮圖可以換主角；拖放入嚟都得。短片會循環播放，原有聲音會關咗，配返你揀嘅聖誕音樂。</p>
+        <p class="sub">相片或者短片會放喺內頁做主角。最多 3 個，撳縮圖可以換主角；拖放入嚟都得。短片最多用頭 10 秒，會循環播放；原有聲音會關咗，配返你揀嘅聖誕音樂。</p>
         <button class="upload-btn" id="uploadBtn" type="button">
           <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
           揀相片或短片
@@ -517,6 +517,7 @@
           <button class="chip" type="button" data-font="classic" aria-pressed="false">優雅襯線</button>
           <button class="chip" type="button" data-font="script" aria-pressed="true">手寫風</button>
           <button class="chip" type="button" data-font="modern" aria-pressed="false">簡約黑體</button>
+          <button class="chip" type="button" data-font="festive" aria-pressed="false">童趣楷書</button>
         </div>
         <label class="field">背景音樂</label>
         <div class="chips" id="musicChips"></div>
@@ -572,7 +573,7 @@
       <span class="sep" aria-hidden="true">·</span>
       <a class="quiet" href="privacy.html">私隱政策 Privacy</a>
       <span class="sep" aria-hidden="true">·</span>
-      <span>Greetingz v1.4.0</span>
+      <span>Greetingz v1.5.0</span>
     </p>
   </footer>
 </main>
@@ -683,8 +684,6 @@ var TEMPLATES = [
     text:"#fdf3d8", sub:"#ffe9b0", accent:"#e3b94e", deco:{snow:true,stars:true,baubles:false,ribbon:false} },
   { id:"londonThames", name:"倫敦・泰晤士河畔", group:"city", scene:"londonThames", layout:"arch", font:"classic",
     text:"#fff6dd", sub:"#ffe3c2", accent:"#e3b94e", deco:{snow:true,stars:true,baubles:false,ribbon:false} },
-  { id:"londonBridge", name:"倫敦・倫敦塔橋", group:"city", scene:"londonBridge", layout:"arch", font:"classic",
-    text:"#fff6dd", sub:"#ffe9b0", accent:"#e3b94e", deco:{snow:true,stars:true,baubles:false,ribbon:false} },
   { id:"hongkong",   name:"香港",     group:"city", scene:"hongkong",   layout:"moon",     font:"classic",
     text:"#ffffff", sub:"#d9ecf7", accent:"#ffd166", deco:{snow:false,stars:true,baubles:false,ribbon:false} },
   { id:"hokkaido",   name:"北海道",   group:"city", scene:"hokkaido",   layout:"framed",   font:"classic",
@@ -732,6 +731,7 @@ function glow(ctx,x,y,r,color,alpha){
 function headlineFont(size){
   if (state.font==="script") return size+"px 'Great Vibes','Ma Shan Zheng',cursive";
   if (state.font==="modern") return "900 "+size+"px 'Noto Sans TC',sans-serif";
+  if (state.font==="festive") return "700 "+size+"px 'Mountains of Christmas','LXGW WenKai TC',cursive";
   return "600 "+size+"px 'Cormorant Garamond','Noto Serif TC',serif";
 }
 function bodyFont(size,weight){ return (weight||500)+" "+size+"px 'Noto Sans TC',sans-serif"; }
@@ -744,7 +744,7 @@ function ensureCanvasFonts(){
   var names=TEMPLATES.map(function(t){ return t.name; }).join("");
   var text=(state.headline||"")+(state.message||"")+(state.sender||"")+names+"聖誕·25";
   var saved=state.font, specs=[];
-  ["script","modern","classic"].forEach(function(f){ state.font=f; specs.push(headlineFont(60)); });
+  ["script","modern","classic","festive"].forEach(function(f){ state.font=f; specs.push(headlineFont(60)); });
   state.font=saved;
   specs.push(bodyFont(39,500),bodyFont(39,700),bodyFont(34,900));
   var missing=specs.filter(function(sp){ try{ return !document.fonts.check(sp,text); }catch(e){ return false; } });
@@ -5189,7 +5189,8 @@ function updateFxLoop(){
     var tick=function(now){
       fxRaf=null;
       if (state.page!=="inner" || !previewMoving() || document.hidden) return;
-      if (mainVideo() && now-lastVideoPaint>32){
+      var mv=mainVideo(); if (mv && mv._clipGuard) mv._clipGuard();
+      if (mv && now-lastVideoPaint>32){
         lastVideoPaint=now;
         renderInner(innerBase.getContext("2d"),PAGE_W,PAGE_H,null);
       }
@@ -5282,7 +5283,7 @@ function buildTplGrid(){
     heading.className="tpl-group-title";
     heading.textContent=group.title;
     wrap.appendChild(heading);
-    var grid=document.createElement("div"); grid.className="tpl-grid"+(group.key==="art"?" cols3":"");
+    var grid=document.createElement("div"); grid.className="tpl-grid cols3";
     TEMPLATES.filter(function(t){ return (t.group||"art")===group.key; }).forEach(function(t){
       var btn=document.createElement("button");
       btn.type="button"; btn.className="tpl"+(state.tpl===t.id?" selected":"");
@@ -5367,6 +5368,7 @@ function addFiles(files){
   });
   if (files.length>room) toast("最多 3 個，已加入頭 "+room+" 個");
 }
+var CLIP_MAX=10;
 function loadVideo(file,url){
   var v=document.createElement("video");
   v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true;
@@ -5375,11 +5377,23 @@ function loadVideo(file,url){
   v.addEventListener("loadeddata",function(){
     if (added) return; added=true;
     if (state.photos.length>=3){ URL.revokeObjectURL(url); toast("最多 3 個，先移除一個再加"); return; }
+    var longClip=isFinite(v.duration) && v.duration>CLIP_MAX+0.3;
     state.photos.push({img:v,url:url,video:true});
+    /* only the first CLIP_MAX seconds are used: loop back before then */
+    if (longClip){
+      v.loop=false;
+      var guard=function(){
+        if (v.currentTime>=CLIP_MAX || v.ended){ v.currentTime=0; if (!v.paused || v.ended){ var pr=v.play(); if (pr&&pr.catch) pr.catch(function(){}); } }
+      };
+      v.addEventListener("timeupdate",guard);
+      v.addEventListener("ended",guard);
+      v._clipGuard=guard;
+    }
     v.addEventListener("seeked",function(){ if (state.page==="inner") redraw(); });
     renderPhotoThumbs(); buildTplGrid(); buildShowcase();
     setPage("inner",false);
-    toast(state.photos[0].img===v ? "短片已放上內頁，會循環播放" : "短片已加入，撳縮圖設為主角");
+    toast(longClip ? "短片超過 "+CLIP_MAX+" 秒，只會用頭 "+CLIP_MAX+" 秒循環播放"
+          : (state.photos[0].img===v ? "短片已放上內頁，會循環播放" : "短片已加入，撳縮圖設為主角"), longClip?5000:undefined);
   });
   v.addEventListener("error",function(){
     if (added) return;
@@ -5923,6 +5937,7 @@ function startVideoExport(){
       },160);
       return;
     }
+    if (recording.video && recording.video._clipGuard) recording.video._clipGuard();
     if (recording.video && t>=videoCoverEnd()-0.2){
       if (!recording.videoStarted){
         recording.videoStarted=true;
