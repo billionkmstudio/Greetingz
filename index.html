@@ -197,6 +197,9 @@
   .tpl .box{ height:86px; display:flex; align-items:center; justify-content:center; width:100%; }
   .tpl canvas{ max-width:100%; max-height:86px; width:auto; height:auto; border-radius:5px; display:block; box-shadow:0 4px 12px rgba(4,20,12,.22); }
   .tpl span{ font-size:12px; font-weight:700; line-height:1.25; text-align:center; }
+  .photo-thumb video{ width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+  .photo-thumb .vid-badge{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:26px; height:26px;
+    border-radius:50%; background:rgba(11,51,36,.78); color:#fff; font-size:11px; display:grid; place-items:center; pointer-events:none; }
   .tpl.selected{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; background:#fdf6e0; }
   .tpl.selected::after{
     content:"✓"; position:absolute; top:-8px; right:-8px; width:21px; height:21px; border-radius:50%;
@@ -471,23 +474,23 @@
     <div class="panel">
       <section class="step">
         <h3><span class="step-num">1</span>揀封面</h3>
-        <p class="sub">封面純風景，唔放相，夠大氣。城市聖誕有八個地方，倫敦仲有三款；節日插畫有九款，包括小動物、水彩同故事書風。</p>
+        <p class="sub">揀一款封面。</p>
         <div id="tplGroups"></div>
       </section>
 
       <section class="step">
         <h3><span class="step-num">2</span>上載相片</h3>
-        <p class="sub">相片會放喺內頁做主角。最多上載 3 張，撳縮圖可以換主相；拖放相片入嚟都得。</p>
+        <p class="sub">相片或者短片會放喺內頁做主角。最多 3 個，撳縮圖可以換主角；拖放入嚟都得。短片會循環播放，原有聲音會關咗，配返你揀嘅聖誕音樂。</p>
         <button class="upload-btn" id="uploadBtn" type="button">
           <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
-          揀相片上載
-          <small>支援 JPG / PNG，喺裝置本機處理</small>
+          揀相片或短片
+          <small>相片 JPG / PNG，短片 MP4 / MOV，只喺裝置本機處理</small>
         </button>
-        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
         <div class="photo-thumbs" id="photoThumbs"></div>
-        <p class="sample-note" id="sampleNote"><strong>而家內頁入面係範例插畫</strong>，上載你嘅相就會即刻換上。</p>
+        <p class="sample-note" id="sampleNote"><strong>而家內頁入面係範例插畫</strong>，上載你嘅相片或短片就會即刻換上。</p>
         <hr class="divider">
-        <label class="field" style="margin-top:10px">調整相片（拖動預覽圖都可以）</label>
+        <label class="field" style="margin-top:10px">調整相片／短片（拖動預覽圖都可以）</label>
         <div class="zoom-row">
           <span aria-hidden="true" style="font-weight:700">縮放</span>
           <input type="range" id="zoomRange" min="100" max="300" value="100" aria-label="相片縮放">
@@ -569,7 +572,7 @@
       <span class="sep" aria-hidden="true">·</span>
       <a class="quiet" href="privacy.html">私隱政策 Privacy</a>
       <span class="sep" aria-hidden="true">·</span>
-      <span>Greetingz v1.3.0</span>
+      <span>Greetingz v1.4.0</span>
     </p>
   </footer>
 </main>
@@ -4192,8 +4195,23 @@ function innerSlot(W,H){
   return {x:150*u,y:104*u,w:700*u,h:700*u,shape:"circle"};
 }
 function slotPhoto(){
-  if (state.photos.length) return state.photos[0].img;
+  if (state.photos.length){
+    var p=state.photos[0];
+    if (p.video && p.img.readyState<2) return null;
+    return p.img;
+  }
   return sampleImg;
+}
+function mainVideo(){ return state.photos.length && state.photos[0].video ? state.photos[0].img : null; }
+/* Only the main clip plays, and only while the inside page is showing. */
+function syncVideos(){
+  state.photos.forEach(function(p,idx){
+    if (!p.video) return;
+    var shouldPlay = idx===0 && state.page==="inner" && !document.hidden;
+    if (recording) return;
+    if (shouldPlay){ if (p.img.paused){ var pr=p.img.play(); if (pr && pr.catch) pr.catch(function(){}); } }
+    else if (!p.img.paused) p.img.pause();
+  });
 }
 function clipSlot(ctx,s){
   ctx.beginPath();
@@ -4210,7 +4228,7 @@ function drawSlotPhoto(ctx,s){
   clipSlot(ctx,s);
   ctx.fillStyle="#e9e2cf"; ctx.fillRect(s.x,s.y,s.w,s.h);
   if (img){
-    var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
+    var iw=img.videoWidth||img.naturalWidth||img.width, ih=img.videoHeight||img.naturalHeight||img.height;
     var swapped=(Math.round(t.rot/90)%2!==0);
     var ew=swapped?ih:iw, eh=swapped?iw:ih;
     var sc=Math.max(s.w/ew,s.h/eh)*t.zoom;
@@ -5162,12 +5180,19 @@ function drawInnerPreview(){
   ctx.drawImage(innerBase,0,0);
   if (anyFx()) drawInnerFx(ctx,PAGE_W,PAGE_H,fxReducedMotion?2.4:fxNow(),1);
 }
+var lastVideoPaint=0;
+function previewMoving(){ return (anyFx() && !fxReducedMotion) || !!mainVideo(); }
 function updateFxLoop(){
-  var shouldRun=state.page==="inner" && anyFx() && !fxReducedMotion && !document.hidden;
+  syncVideos();
+  var shouldRun=state.page==="inner" && previewMoving() && !document.hidden;
   if (shouldRun && !fxRaf){
-    var tick=function(){
+    var tick=function(now){
       fxRaf=null;
-      if (state.page!=="inner" || !anyFx() || document.hidden) return;
+      if (state.page!=="inner" || !previewMoving() || document.hidden) return;
+      if (mainVideo() && now-lastVideoPaint>32){
+        lastVideoPaint=now;
+        renderInner(innerBase.getContext("2d"),PAGE_W,PAGE_H,null);
+      }
       drawInnerPreview();
       fxRaf=requestAnimationFrame(tick);
     };
@@ -5186,8 +5211,8 @@ function redraw(){
   hint.textContent = state.page==="cover"
     ? "封面純風景——撳封面或者「打開聖誕卡」，內頁嘅相片同祝福就會出現" + (state.music==="none" ? "。" : "，音樂會同時響起。")
     : (state.photos.length
-        ? "拖動相片調位置，雙指捏合或者滾輪縮放；撳「合上聖誕卡」返去封面。"
-        : "內頁入面係範例插畫——上載你嘅相，成張卡即刻變成你嘅。");
+        ? "拖動相片／短片調位置，雙指捏合或者滾輪縮放；撳「合上聖誕卡」返去封面。"
+        : "內頁入面係範例插畫——上載你嘅相片或短片，成張卡即刻變成你嘅。");
   document.getElementById("dlNote").textContent =
     "封面／內頁各 1500 × 2100，啱 5 × 7 吋相紙；打開版 2400 × 1680，啱一次過分享成個效果。";
   document.getElementById("sampleNote").style.display = state.photos.length ? "none" : "";
@@ -5250,12 +5275,12 @@ function buildShowcase(){
 function buildTplGrid(){
   var wrap=document.getElementById("tplGroups"); wrap.innerHTML="";
   [
-    { key:"city",    title:"城市聖誕", note:"八個地方・倫敦三款" },
-    { key:"art", title:"節日插畫", note:"小動物・水彩・故事書九款" }
+    { key:"city", title:"城市聖誕" },
+    { key:"art",  title:"節日插畫" }
   ].forEach(function(group){
     var heading=document.createElement("div");
     heading.className="tpl-group-title";
-    heading.innerHTML=group.title+" <small>"+group.note+"</small>";
+    heading.textContent=group.title;
     wrap.appendChild(heading);
     var grid=document.createElement("div"); grid.className="tpl-grid"+(group.key==="art"?" cols3":"");
     TEMPLATES.filter(function(t){ return (t.group||"art")===group.key; }).forEach(function(t){
@@ -5263,10 +5288,10 @@ function buildTplGrid(){
       btn.type="button"; btn.className="tpl"+(state.tpl===t.id?" selected":"");
       btn.setAttribute("aria-pressed",state.tpl===t.id?"true":"false");
       btn.setAttribute("aria-label","用「"+t.name+"」封面");
+      btn.title=t.name;
       var box=document.createElement("div"); box.className="box";
       box.appendChild(coverThumb(t.id,0.25));
       btn.appendChild(box);
-      var span=document.createElement("span"); span.textContent=t.name; btn.appendChild(span);
       btn.addEventListener("click",function(){ applyTemplate(t.id); });
       grid.appendChild(btn);
     });
@@ -5324,10 +5349,12 @@ fileInput.addEventListener("change",function(){
 function addFiles(files){
   if (!files.length) return;
   var room=3-state.photos.length;
-  if (room<=0){ toast("最多上載 3 張相，先移除一張再加"); return; }
+  if (room<=0){ toast("最多 3 個相片或短片，先移除一個再加"); return; }
   files.slice(0,room).forEach(function(file){
-    if (!/^image\//.test(file.type)){ toast("呢個檔案唔係相片"); return; }
+    var isVideo=/^video\//.test(file.type) || /\.(mov|mp4|m4v|webm)$/i.test(file.name||"");
+    if (!isVideo && !/^image\//.test(file.type)){ toast("呢個檔案唔係相片或短片"); return; }
     var url=URL.createObjectURL(file);
+    if (isVideo){ loadVideo(file,url); return; }
     var done=function(img){
       state.photos.push({img:img,url:url});
       renderPhotoThumbs(); buildTplGrid(); buildShowcase();
@@ -5338,7 +5365,29 @@ function addFiles(files){
       createImageBitmap(file,{imageOrientation:"from-image"}).then(done).catch(function(){ loadViaImg(url,done); });
     } else loadViaImg(url,done);
   });
-  if (files.length>room) toast("最多 3 張，已加入頭 "+room+" 張");
+  if (files.length>room) toast("最多 3 個，已加入頭 "+room+" 個");
+}
+function loadVideo(file,url){
+  var v=document.createElement("video");
+  v.muted=true; v.defaultMuted=true; v.loop=true; v.playsInline=true;
+  v.setAttribute("playsinline",""); v.setAttribute("muted",""); v.preload="auto";
+  var added=false;
+  v.addEventListener("loadeddata",function(){
+    if (added) return; added=true;
+    if (state.photos.length>=3){ URL.revokeObjectURL(url); toast("最多 3 個，先移除一個再加"); return; }
+    state.photos.push({img:v,url:url,video:true});
+    v.addEventListener("seeked",function(){ if (state.page==="inner") redraw(); });
+    renderPhotoThumbs(); buildTplGrid(); buildShowcase();
+    setPage("inner",false);
+    toast(state.photos[0].img===v ? "短片已放上內頁，會循環播放" : "短片已加入，撳縮圖設為主角");
+  });
+  v.addEventListener("error",function(){
+    if (added) return;
+    URL.revokeObjectURL(url);
+    toast("呢段短片播唔到，試吓 MP4 格式，或者用另一部裝置",5000);
+  });
+  v.src=url;
+  v.load();
 }
 function loadViaImg(url,done){
   var img=new Image();
@@ -5351,13 +5400,22 @@ function renderPhotoThumbs(){
   state.photos.forEach(function(p,idx){
     var btn=document.createElement("button");
     btn.type="button"; btn.className="photo-thumb"+(idx===0?" main":"");
-    btn.title=idx===0?"內頁主相":"撳一下設為內頁主相";
-    var img=document.createElement("img"); img.src=p.url; img.alt="已上載相片 "+(idx+1);
-    btn.appendChild(img);
-    if (idx===0){ var tag=document.createElement("span"); tag.className="tag"; tag.textContent="主相"; btn.appendChild(tag); }
+    btn.title=idx===0?"內頁主角":"撳一下設為內頁主角";
+    var img;
+    if (p.video){
+      img=document.createElement("video"); img.src=p.url; img.muted=true; img.playsInline=true;
+      img.setAttribute("playsinline",""); img.preload="metadata"; img.setAttribute("aria-label","已上載短片 "+(idx+1));
+      var badge=document.createElement("span"); badge.className="vid-badge"; badge.setAttribute("aria-hidden","true"); badge.textContent="▶";
+      btn.appendChild(img); btn.appendChild(badge);
+    } else {
+      img=document.createElement("img"); img.src=p.url; img.alt="已上載相片 "+(idx+1);
+      btn.appendChild(img);
+    }
+    if (idx===0){ var tag=document.createElement("span"); tag.className="tag"; tag.textContent="主角"; btn.appendChild(tag); }
     var rm=document.createElement("span"); rm.className="photo-remove"; rm.textContent="×"; rm.title="移除";
     rm.addEventListener("click",function(ev){
       ev.stopPropagation();
+      if (p.video){ p.img.pause(); p.img.removeAttribute("src"); p.img.load(); }
       URL.revokeObjectURL(p.url);
       state.photos.splice(idx,1);
       renderPhotoThumbs(); buildTplGrid(); buildShowcase(); redraw();
@@ -5765,6 +5823,7 @@ function finishRecordingCleanup(){
   document.getElementById("exportVideoBtn").disabled=false;
   recording=null;
   updateMusicUI();
+  syncVideos();
 }
 function startVideoExport(){
   if (recording) return;
@@ -5845,6 +5904,9 @@ function startVideoExport(){
   document.getElementById("recordModal").classList.add("open");
   document.getElementById("recordCancel").focus();
 
+  var recVid=mainVideo();
+  if (recVid){ recVid.pause(); try{ recVid.currentTime=0; }catch(e){} }
+  recording.video=recVid; recording.videoStarted=false; recording.innerCanvas=inner;
   recorder.start(250);
   if (musicRecorded) startMusic();
   recording.startAt=performance.now();
@@ -5860,6 +5922,13 @@ function startVideoExport(){
         if (recording && recording.recorder.state!=="inactive") recording.recorder.stop();
       },160);
       return;
+    }
+    if (recording.video && t>=videoCoverEnd()-0.2){
+      if (!recording.videoStarted){
+        recording.videoStarted=true;
+        var pr=recording.video.play(); if (pr && pr.catch) pr.catch(function(){});
+      }
+      renderInner(inner.getContext("2d"),VIDEO_W,VIDEO_H);
     }
     drawVideoFrame(rctx,VIDEO_W,VIDEO_H,cover,inner,parts,scene,t);
     document.getElementById("recordFill").style.width=(t/total*100)+"%";
