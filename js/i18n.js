@@ -363,13 +363,17 @@ window.GZ_I18N = {
    "song.jollyShort": "Jolly Good Fellow",
    "groupFloral": "優雅花藝",
    "groupWarm": "溫馨心意",
-   "groupCute": "老師・萌熊",
+   "groupPop": "繽紛插畫",
+   "groupCute": "老師・動物",
    "tpl.tyBouquet": "剪紙花束",
    "tpl.tyWreath": "花環",
    "tpl.tyEnvelope": "花信封",
    "tpl.tyTea": "暖暖下午茶",
    "tpl.tyTeacher": "多謝老師黑板",
-   "tpl.tyBear": "小熊送花"
+   "tpl.tyBear": "小熊送花",
+   "tpl.tyCitrus": "檸檬橙片",
+   "tpl.tyTropical": "熱帶花葉",
+   "tpl.tyDog": "臘腸狗橫額"
   }
  },
  "en": {
@@ -728,13 +732,17 @@ window.GZ_I18N = {
    "song.jollyShort": "Jolly Good Fellow",
    "groupFloral": "Elegant florals",
    "groupWarm": "Warm wishes",
-   "groupCute": "Teacher & cute",
+   "groupPop": "Bright & bold",
+   "groupCute": "Teacher & animals",
    "tpl.tyBouquet": "Paper-cut Bouquet",
    "tpl.tyWreath": "Floral Wreath",
    "tpl.tyEnvelope": "Envelope of Flowers",
    "tpl.tyTea": "Afternoon Tea",
    "tpl.tyTeacher": "Teacher's Blackboard",
-   "tpl.tyBear": "Bear with Flowers"
+   "tpl.tyBear": "Bear with Flowers",
+   "tpl.tyCitrus": "Citrus Pattern",
+   "tpl.tyTropical": "Tropical Leaves",
+   "tpl.tyDog": "Sausage Dog Banner"
   }
  }
 };

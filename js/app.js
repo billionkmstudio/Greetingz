@@ -97,7 +97,13 @@ var TEMPLATES_TY = [
   { id:"tyTeacher", name:t("tpl.tyTeacher"), group:"cute", scene:"tyTeacher", layout:"arch", font:"festive", light:true, noHalo:true, animated:true, titleW:700,
     text:"#fbfaf0", sub:"#dfeee2", accent:"#e0a93e", deco:TY_DECO },
   { id:"tyBear", name:t("tpl.tyBear"), group:"cute", scene:"tyBear", layout:"arch", font:"festive", light:true, animated:true,
-    text:"#8a4a2c", sub:"#7a5a40", accent:"#d8894f", deco:TY_DECO }
+    text:"#8a4a2c", sub:"#7a5a40", accent:"#d8894f", deco:TY_DECO },
+  { id:"tyCitrus", name:t("tpl.tyCitrus"), group:"pop", scene:"tyCitrus", layout:"arch", font:"festive", light:true, noHalo:true, animated:true, titleW:400,
+    text:"#1f3a63", sub:"#5a6a80", accent:"#f0a52a", deco:TY_DECO },
+  { id:"tyTropical", name:t("tpl.tyTropical"), group:"pop", scene:"tyTropical", layout:"arch", font:"festive", light:true, noHalo:true, animated:true, titleW:390,
+    text:"#c43d52", sub:"#2f7a52", accent:"#ff8a5c", deco:TY_DECO },
+  { id:"tyDog", name:t("tpl.tyDog"), group:"cute", scene:"tyDog", layout:"arch", font:"festive", light:true, noHalo:true, animated:true, titleW:620,
+    text:"#c4473f", sub:"#7a5a40", accent:"#4fb3d9", deco:TY_DECO }
 ];
 
 /* Everything that differs between occasions. To add one (e.g. Valentine's):
@@ -128,7 +134,7 @@ var OCCASIONS={
   },
   thankyou:{
     templates:TEMPLATES_TY, defaultTpl:"tyBouquet",
-    groups:[{ key:"floral", title:t("groupFloral") },{ key:"warm", title:t("groupWarm") },{ key:"cute", title:t("groupCute") }],
+    groups:[{ key:"floral", title:t("groupFloral") },{ key:"warm", title:t("groupWarm") },{ key:"pop", title:t("groupPop") },{ key:"cute", title:t("groupCute") }],
     showcase:[["tyWreath"],["tyBouquet"],["tyBear"]],
     presets:t("presets"), msgPresets:t("msgPresets"),
     music:["canon","auld","jolly","ode","none"], defaultMusic:"canon",
@@ -140,7 +146,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.8.0";
+var APP_VERSION="1.8.1";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -4513,6 +4519,19 @@ BDAY_SCENES.tyBear={ animated:true, file:"tyBear", bgColor:"#b5dcdb",
     tyHeartRise(ctx,W,H,u,tm,862,5,0.75,0.94,0.20,0.78,"#ffc3c9","#e0606f",0.95);
     bdGlints(ctx,u,tm,861,12,60,220,940,620,"rgba(255,255,255,1)",15);
   } };
+BDAY_SCENES.tyCitrus={ animated:true, file:"tyCitrus", bgColor:"#1a3358",
+  fx:function(ctx,W,H,u,tm){
+    bdGlints(ctx,u,tm,890,26,40,40,960,1360,"rgba(255,226,120,1)",17);
+  } };
+BDAY_SCENES.tyTropical={ animated:true, file:"tyTropical", bgColor:"#fbefdc",
+  fx:function(ctx,W,H,u,tm){
+    tyPetalFall(ctx,W,H,u,tm,891,14,0.9,function(x,y){ return (x>0.27&&x<0.73&&y>0.37&&y<0.71)?0.1:1; });
+  } };
+BDAY_SCENES.tyDog={ animated:true, file:"tyDog", bgColor:"#d9eef0",
+  fx:function(ctx,W,H,u,tm){
+    tyHeartRise(ctx,W,H,u,tm,892,7,0.86,0.98,0.40,0.66,"#ffc3c9","#e0606f",0.95);
+    bdGlints(ctx,u,tm,893,10,80,60,940,320,"rgba(255,255,255,1)",15);
+  } };
 function drawTyDecorations(ctx,W,H,u){
   if (state.deco.petals) tyPetalFall(ctx,W,H,u,3.1,870,34,0.95,function(x,y){ return (y<0.19&&x>0.14&&x<0.86)?0.3:1; });
   if (state.deco.hearts){
@@ -4849,7 +4868,8 @@ var COVER_TITLE_Y={ wcTree:0.845, pugStocking:0.115, highlandDawn:0.105, penguin
   bdNoirCake:0.11, bdFireworks:0.105, bdDisco:0.10, bdWildflowers:0.10, bdInkCat:0.10, bdWreath:0.49,
   bdKitten:0.105, bdShiba:0.11,
   bdPaperCake:0.085, bdFireworksArt:0.10, bdCupcake:0.12, bdPuppy:0.13, bdSunCats:0.115, bdRoses:0.12,
-  tyBouquet:0.105, tyWreath:0.505, tyEnvelope:0.15, tyTea:0.12, tyTeacher:0.25, tyBear:0.12 };
+  tyBouquet:0.105, tyWreath:0.505, tyEnvelope:0.15, tyTea:0.12, tyTeacher:0.25, tyBear:0.12,
+  tyCitrus:0.475, tyTropical:0.525, tyDog:0.42 };
 function renderCover(ctx,W,H,tm){
   var tpl=tplDef(), u=Math.min(W,H)/1000;
   COVER_T=(tm===undefined||tm===null)?(tpl.stillT||1.6):tm;
