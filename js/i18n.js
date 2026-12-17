@@ -198,7 +198,8 @@ window.GZ_I18N = {
    "helpVid2": "<strong>想入相簿（iPhone）：</strong>同一個分享表入面揀「儲存影片」。",
    "helpVid3": "<strong>撳「下載短片檔案」：</strong>檔案會存入「檔案」App 嘅「下載項目」，唔會入相簿；之後可以喺「檔案」入面再分享去 WhatsApp。",
    "helpVid4": "收卡人喺 WhatsApp 睇完可以撳<strong>重播</strong>再睇，或者儲存短片入相簿慢慢睇。",
-   "helpVid5": "未撳上面任何一個掣之前，段片只係喺呢頁預覽，仲未儲存。"
+   "helpVid5": "未撳上面任何一個掣之前，段片只係喺呢頁預覽，仲未儲存。",
+   "animTag": "▶ 動態"
   },
   "christmas": {
    "card": "聖誕卡",
@@ -260,8 +261,6 @@ window.GZ_I18N = {
    "defaultMessage": "祝你生日快樂！新一歲身體健康、笑口常開，所有願望都成真！",
    "defaultSender": "愛你的阿明",
    "senderPh": "例如：愛你的大文",
-   "groupParty": "派對慶祝",
-   "groupArt": "清新插畫",
    "citySuffix": "",
    "musicNote": "<strong>打開卡就會自動播放</strong>，合上卡就停。全部都係公有領域樂曲，即時合成編曲。",
    "musicStylesList": [
@@ -272,12 +271,6 @@ window.GZ_I18N = {
    ],
    "footerScript": "Many happy returns",
    "footerLine": "祝你生日快樂，年年有今日，歲歲有今朝。",
-   "tpl.bdCake": "燭光生日蛋糕",
-   "tpl.bdBalloons": "彩色氣球派對",
-   "tpl.bdConfetti": "金色彩紙派對",
-   "tpl.bdFlowers": "水彩花束",
-   "tpl.bdGifts": "粉紅禮物堆",
-   "tpl.bdFireworks": "維港煙花夜",
    "presets": [
     "Happy Birthday",
     "生日快樂",
@@ -286,7 +279,23 @@ window.GZ_I18N = {
     "身體健康",
     "青春常駐"
    ],
-   "fx.lights": "彩色燈串"
+   "fx.lights": "彩色燈串",
+   "tpl.bdNoirCake": "黑金燭光蛋糕",
+   "tpl.bdFireworks": "煙花夜空",
+   "tpl.bdDisco": "Disco 派對",
+   "tpl.bdWildflowers": "水彩野花",
+   "tpl.bdInkCat": "水墨貓咪",
+   "tpl.bdWreath": "水彩花環",
+   "tpl.bdKitten": "派對小貓",
+   "tpl.bdShiba": "柴犬氣球",
+   "tpl.bdPaperCake": "剪紙燭光蛋糕",
+   "tpl.bdCupcake": "粉金水彩杯子蛋糕",
+   "tpl.bdPuppy": "派對小狗",
+   "tpl.bdSunCats": "陽光貓貓",
+   "tpl.bdRoses": "玫瑰金花束",
+   "groupAnim": "派對慶祝",
+   "groupPaint": "優雅花藝",
+   "groupPets": "萌寵"
   }
  },
  "en": {
@@ -480,7 +489,8 @@ window.GZ_I18N = {
    "helpVid2": "<strong>To save to Photos (iPhone):</strong> choose “Save Video” in the same share sheet.",
    "helpVid3": "<strong>“Download video”</strong> saves it to Files › Downloads, not Photos; you can share it to WhatsApp from Files later.",
    "helpVid4": "Your friend can press <strong>replay</strong> in WhatsApp, or save the video to watch again later.",
-   "helpVid5": "Until you tap one of the buttons above, the video is only a preview on this page and isn't saved."
+   "helpVid5": "Until you tap one of the buttons above, the video is only a preview on this page and isn't saved.",
+   "animTag": "▶ Animated"
   },
   "christmas": {
    "card": "Christmas card",
@@ -542,8 +552,6 @@ window.GZ_I18N = {
    "defaultMessage": "Happy birthday! Wishing you good health, lots of laughter, and every wish come true this year.",
    "defaultSender": "Love, Alex",
    "senderPh": "e.g. Love, Sam",
-   "groupParty": "Party time",
-   "groupArt": "Sweet illustrations",
    "citySuffix": "",
    "musicNote": "<strong>The music plays when the card opens</strong> and stops when it closes. All public-domain tunes, arranged live in your browser.",
    "musicStylesList": [
@@ -554,12 +562,6 @@ window.GZ_I18N = {
    ],
    "footerScript": "Many happy returns",
    "footerLine": "Happy birthday, and many more to come.",
-   "tpl.bdCake": "Candlelit Cake",
-   "tpl.bdBalloons": "Balloon Party",
-   "tpl.bdConfetti": "Gold Confetti",
-   "tpl.bdFlowers": "Watercolour Bouquet",
-   "tpl.bdGifts": "Pink Gift Pile",
-   "tpl.bdFireworks": "Harbour Fireworks",
    "presets": [
     "Happy Birthday",
     "Cheers to You",
@@ -568,7 +570,23 @@ window.GZ_I18N = {
     "Best Day Ever",
     "Hip Hip Hooray"
    ],
-   "fx.lights": "Party lights"
+   "fx.lights": "Party lights",
+   "tpl.bdNoirCake": "Black & Gold Cake",
+   "tpl.bdFireworks": "Fireworks Night",
+   "tpl.bdDisco": "Disco Party",
+   "tpl.bdWildflowers": "Watercolour Wildflowers",
+   "tpl.bdInkCat": "Ink-wash Cat",
+   "tpl.bdWreath": "Watercolour Wreath",
+   "tpl.bdKitten": "Party Kitten",
+   "tpl.bdShiba": "Shiba & Balloons",
+   "tpl.bdPaperCake": "Paper-cut Candle Cake",
+   "tpl.bdCupcake": "Pink & Gold Cupcake",
+   "tpl.bdPuppy": "Party Puppy",
+   "tpl.bdSunCats": "Sunny Cats",
+   "tpl.bdRoses": "Rose-gold Bouquet",
+   "groupAnim": "Party time",
+   "groupPaint": "Elegant & floral",
+   "groupPets": "Cute pets"
   }
  }
 };
