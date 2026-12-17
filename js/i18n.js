@@ -4,7 +4,7 @@
    most common strings are written once for every occasion.
    Language comes from <html lang>: "en..." -> "en", anything else -> "zh-HK".
    To add a language: copy a block, translate the values, add its pages.
-   To add an occasion: add a block beside "christmas" / "birthday" in each
+   To add an occasion: add a block beside "christmas" / "birthday" / "thankyou" in each
    language and an entry in OCCASIONS (js/app.js). */
 window.GZ_I18N = {
  "zh-HK": {
@@ -296,6 +296,80 @@ window.GZ_I18N = {
    "groupAnim": "派對慶祝",
    "groupPaint": "優雅花藝",
    "groupPets": "萌寵"
+  },
+  "thankyou": {
+   "card": "感謝卡",
+   "music": "音樂",
+   "wish": "多謝你",
+   "filePrefix": "thank-you-card",
+   "defaultHeadline": "Thank You",
+   "defaultMessage": "多謝你嘅心意同照顧，你嘅好我一直記住。祝你日日開心、事事順利！",
+   "defaultSender": "阿明敬上",
+   "senderPh": "例如：大文一家敬上",
+   "citySuffix": "",
+   "msgPresetNote": "揀一段即刻填入，之後可以再改：",
+   "msgPresets": [
+    [
+     "收到禮物",
+     "多謝你份咁有心思嘅禮物，我好鍾意！每次用到都會諗起你。"
+    ],
+    [
+     "多謝老師",
+     "多謝老師一直以嚟嘅耐心教導同鼓勵，您教識我嘅，我會一直記住。"
+    ],
+    [
+     "多謝同事",
+     "多謝你一直幫手同支持，同你一齊做嘢，再忙都變得輕鬆。"
+    ],
+    [
+     "多謝朋友",
+     "多謝你一直喺我身邊，開心一齊笑，難過有你撐。有你真好！"
+    ],
+    [
+     "多謝家人",
+     "多謝你哋無條件嘅愛同照顧，有你哋先有今日嘅我。我愛你哋！"
+    ],
+    [
+     "多謝客人",
+     "多謝你一直以嚟嘅信任同支持，期待繼續為你服務。祝你一切順利！"
+    ]
+   ],
+   "musicNote": "<strong>打開卡就會自動播放</strong>，合上卡就停。全部都係公有領域樂曲，即時合成編曲。",
+   "musicStylesList": [
+    "卡農 Canon in D：溫柔鋼琴加弦樂",
+    "友誼萬歲 Auld Lang Syne：合唱感，啱同事、同學、老朋友",
+    "For He's a Jolly Good Fellow：輕快英式祝賀歌",
+    "歡樂頌 Ode to Joy：明亮開朗"
+   ],
+   "footerScript": "With heartfelt thanks",
+   "footerLine": "一聲多謝，記在心中。",
+   "presets": [
+    "Thank You",
+    "多謝你",
+    "感謝有你",
+    "Thank You, Teacher",
+    "衷心感謝",
+    "With Gratitude"
+   ],
+   "fx.petals": "花瓣飄落",
+   "fx.hearts": "愛心上升",
+   "deco.petals": "花瓣",
+   "deco.hearts": "愛心",
+   "song.canon": "卡農 Canon in D",
+   "song.canonShort": "卡農",
+   "song.auld": "友誼萬歲 Auld Lang Syne",
+   "song.auldShort": "友誼萬歲",
+   "song.jolly": "For He's a Jolly Good Fellow",
+   "song.jollyShort": "Jolly Good Fellow",
+   "groupFloral": "優雅花藝",
+   "groupWarm": "溫馨心意",
+   "groupCute": "老師・萌熊",
+   "tpl.tyBouquet": "剪紙花束",
+   "tpl.tyWreath": "花環",
+   "tpl.tyEnvelope": "花信封",
+   "tpl.tyTea": "暖暖下午茶",
+   "tpl.tyTeacher": "多謝老師黑板",
+   "tpl.tyBear": "小熊送花"
   }
  },
  "en": {
@@ -587,6 +661,80 @@ window.GZ_I18N = {
    "groupAnim": "Party time",
    "groupPaint": "Elegant & floral",
    "groupPets": "Cute pets"
+  },
+  "thankyou": {
+   "card": "thank-you card",
+   "music": "music",
+   "wish": "Thank You",
+   "filePrefix": "thank-you-card",
+   "defaultHeadline": "Thank You",
+   "defaultMessage": "Thank you for your kindness and care. It meant so much, and I won't forget it.",
+   "defaultSender": "With love, Alex",
+   "senderPh": "e.g. With love, the Smiths",
+   "citySuffix": "",
+   "msgPresetNote": "Tap one to fill it in, then edit as you like:",
+   "msgPresets": [
+    [
+     "For a gift",
+     "Thank you for such a thoughtful gift. I love it, and I'll think of you every time I use it."
+    ],
+    [
+     "Teacher",
+     "Thank you for your patience and encouragement. What you taught me will stay with me."
+    ],
+    [
+     "Colleague",
+     "Thank you for all your help and support. Work is so much better with you on the team."
+    ],
+    [
+     "Friend",
+     "Thank you for always being there, for the laughs and the hard days. I'm lucky to have you."
+    ],
+    [
+     "Family",
+     "Thank you for your love and care, always. I wouldn't be who I am without you."
+    ],
+    [
+     "Customer",
+     "Thank you for your trust and support. We look forward to seeing you again soon."
+    ]
+   ],
+   "musicNote": "<strong>The music plays when the card opens</strong> and stops when it closes. All public-domain tunes, arranged live in your browser.",
+   "musicStylesList": [
+    "Canon in D: gentle piano and strings",
+    "Auld Lang Syne: choir feel, for colleagues, classmates and old friends",
+    "For He's a Jolly Good Fellow: a cheerful British classic",
+    "Ode to Joy: bright and uplifting"
+   ],
+   "footerScript": "With heartfelt thanks",
+   "footerLine": "A small thank you goes a long way.",
+   "presets": [
+    "Thank You",
+    "Many Thanks",
+    "So Grateful",
+    "Thank You, Teacher",
+    "You're the Best",
+    "With Gratitude"
+   ],
+   "fx.petals": "Falling petals",
+   "fx.hearts": "Rising hearts",
+   "deco.petals": "Petals",
+   "deco.hearts": "Hearts",
+   "song.canon": "Canon in D",
+   "song.canonShort": "Canon in D",
+   "song.auld": "Auld Lang Syne",
+   "song.auldShort": "Auld Lang Syne",
+   "song.jolly": "For He's a Jolly Good Fellow",
+   "song.jollyShort": "Jolly Good Fellow",
+   "groupFloral": "Elegant florals",
+   "groupWarm": "Warm wishes",
+   "groupCute": "Teacher & cute",
+   "tpl.tyBouquet": "Paper-cut Bouquet",
+   "tpl.tyWreath": "Floral Wreath",
+   "tpl.tyEnvelope": "Envelope of Flowers",
+   "tpl.tyTea": "Afternoon Tea",
+   "tpl.tyTeacher": "Teacher's Blackboard",
+   "tpl.tyBear": "Bear with Flowers"
   }
  }
 };

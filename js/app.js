@@ -2,7 +2,7 @@
 "use strict";
 
 /* ================= occasion + strings ================= */
-/* Each page sets <html data-occasion="christmas|birthday|..." lang="zh-Hant">.
+/* Each page sets <html data-occasion="christmas|birthday|thankyou|..." lang="zh-Hant">.
    OCCASIONS (below the template lists) holds everything that differs per
    occasion; UI text lives in js/i18n.js and is read through t(). */
 /* pages one folder down (e.g. /en/) set data-assets="../" */
@@ -83,6 +83,23 @@ var TEMPLATES_BDAY = [
     text:"#f8ead0", sub:"#ecc9a0", accent:"#d9a86c", deco:BDAY_DECO, ageX:0.86, ageY:0.30 }
 ];
 
+/* ---- thank-you covers (v1.8): paper-cut illustrations, img/ty*.webp ---- */
+var TY_DECO={petals:false,hearts:false,stars:false,ribbon:false};
+var TEMPLATES_TY = [
+  { id:"tyBouquet", name:t("tpl.tyBouquet"), group:"floral", scene:"tyBouquet", layout:"arch", font:"script", animated:true,
+    text:"#fdf0d2", sub:"#e6dcc0", accent:"#e3b45a", deco:TY_DECO },
+  { id:"tyWreath", name:t("tpl.tyWreath"), group:"floral", scene:"tyWreath", layout:"arch", font:"script", light:true, animated:true, titleW:520,
+    text:"#a85a68", sub:"#7d6a58", accent:"#c79a45", deco:TY_DECO },
+  { id:"tyEnvelope", name:t("tpl.tyEnvelope"), group:"warm", scene:"tyEnvelope", layout:"arch", font:"classic", light:true, noHalo:true, animated:true,
+    text:"#7a2431", sub:"#8d4340", accent:"#b0414e", deco:TY_DECO },
+  { id:"tyTea", name:t("tpl.tyTea"), group:"warm", scene:"tyTea", layout:"arch", font:"script", light:true, noHalo:true, animated:true,
+    text:"#a03a50", sub:"#8a5a3c", accent:"#c9506a", deco:TY_DECO },
+  { id:"tyTeacher", name:t("tpl.tyTeacher"), group:"cute", scene:"tyTeacher", layout:"arch", font:"festive", light:true, noHalo:true, animated:true, titleW:700,
+    text:"#fbfaf0", sub:"#dfeee2", accent:"#e0a93e", deco:TY_DECO },
+  { id:"tyBear", name:t("tpl.tyBear"), group:"cute", scene:"tyBear", layout:"arch", font:"festive", light:true, animated:true,
+    text:"#8a4a2c", sub:"#7a5a40", accent:"#d8894f", deco:TY_DECO }
+];
+
 /* Everything that differs between occasions. To add one (e.g. Valentine's):
    add its templates + scenes, an entry here, a strings block in js/i18n.js,
    and a page shell like birthday.html with data-occasion set. */
@@ -108,13 +125,24 @@ var OCCASIONS={
     fxOn:["confetti"],
     deco:[{key:"confetti",label:t("deco.confetti")},{key:"bunting",label:t("deco.bunting")},{key:"stars",label:t("deco.stars")},{key:"ribbon",label:t("deco.ribbon")}],
     ageField:true, flipBg:["#4a1650","#3a1240","#1f0823"], inkHead:"#a3245a", ink:"#3d1f33", muted:"#6e5566", particles:"confetti"
+  },
+  thankyou:{
+    templates:TEMPLATES_TY, defaultTpl:"tyBouquet",
+    groups:[{ key:"floral", title:t("groupFloral") },{ key:"warm", title:t("groupWarm") },{ key:"cute", title:t("groupCute") }],
+    showcase:[["tyWreath"],["tyBouquet"],["tyBear"]],
+    presets:t("presets"), msgPresets:t("msgPresets"),
+    music:["canon","auld","jolly","ode","none"], defaultMusic:"canon",
+    fx:[{key:"petals",label:t("fx.petals")},{key:"hearts",label:t("fx.hearts")},{key:"stars",label:t("fx.stars")},{key:"lights",label:t("fx.lights")}],
+    fxOn:["petals"],
+    deco:[{key:"petals",label:t("deco.petals")},{key:"hearts",label:t("deco.hearts")},{key:"stars",label:t("deco.stars")},{key:"ribbon",label:t("deco.ribbon")}],
+    ageField:false, flipBg:["#1d5560","#143f49","#0a252c"], inkHead:"#a63c50", ink:"#2c4248", muted:"#566469", particles:"petals"
   }
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.7.0";
+var APP_VERSION="1.8.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
-  fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
+  fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
 var LAYOUT_SIZE = {
   arch:[1000,1400], wreath:[1000,1400], framed:[1000,1400], polaroid:[1000,1400],
@@ -3493,6 +3521,7 @@ function drawScene(ctx,W,H,scene){
 function drawDecorations(ctx,W,H){
   var u=Math.min(W,H)/1000, rnd, i;
   if (OCC_ID==="birthday") drawBdayDecorations(ctx,W,H,u);
+  if (OCC_ID==="thankyou") drawTyDecorations(ctx,W,H,u);
   if (state.deco.baubles){
     rnd=mulberry(71);
     var cols=[["#e05260","#8c1220"],["#f2c14e","#a97c1f"],["#3fa7a0","#14524e"],["#e8e3d5","#a89f88"],["#b01e28","#5d0a14"]];
@@ -4407,6 +4436,118 @@ BDAY_SCENES.bdFireworksArt={ animated:true, file:"bdFireworks", bgColor:"#070818
   } };
 
 
+/* ================= thank-you edition (v1.8) ================= */
+var TY_PETALS=[["#fbd0d4","#e58f9f"],["#fde3c8","#efa98a"],["#fff4e4","#ecd2ae"],["#f8bcc6","#d76f86"]];
+function tyPetal(ctx,x,y,r,rot,flip,col,a){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(1,flip); ctx.globalAlpha*=a;
+  var g=ctx.createLinearGradient(-r,0,r,0); g.addColorStop(0,col[1]); g.addColorStop(1,col[0]); ctx.fillStyle=g;
+  ctx.beginPath(); ctx.moveTo(-r,0);
+  ctx.bezierCurveTo(-r*0.55,-r*0.72,r*0.65,-r*0.8,r*0.95,-r*0.16);
+  ctx.quadraticCurveTo(r*0.76,0,r*0.95,r*0.16);
+  ctx.bezierCurveTo(r*0.65,r*0.8,-r*0.55,r*0.72,-r,0); ctx.fill();
+  ctx.restore();
+}
+/* petals drifting down; hush(x,y) fades them where text or faces sit */
+function tyPetalFall(ctx,W,H,u,tm,seed,n,alpha,hush){
+  var r=mulberry(seed), i;
+  for (i=0;i<n;i++){
+    var x0=r(), y0=r(), sp=0.028+r()*0.034, ph=r()*6.28, sw=0.5+r()*0.8, sz=(11+r()*11)*u, spin=0.5+r()*0.9;
+    var y=(((y0+tm*sp)%1.1)-0.05), x=x0+Math.sin(tm*sw+ph)*0.035;
+    tyPetal(ctx,x*W,y*H,sz,ph+tm*spin,0.45+0.5*Math.abs(Math.cos(tm*spin*1.4+ph)),TY_PETALS[i%4],alpha*(hush?hush(x,y):1));
+  }
+}
+function tyHeartRise(ctx,W,H,u,tm,seed,n,x0,x1,yTop,yBottom,c0,c1,alpha){
+  var r=mulberry(seed), i;
+  for (i=0;i<n;i++){
+    var bx=x0+(x1-x0)*r(), sp=0.05+r()*0.05, off=r(), ph=r()*6.28, sz=(12+r()*13)*u;
+    var p=(tm*sp+off)%1, a=p<0.15?p/0.15:(p>0.7?(1-p)/0.3:1);
+    bdHeart(ctx,(bx+Math.sin(tm*0.9+ph)*0.022)*W,(yBottom+(yTop-yBottom)*p)*H,sz*(0.7+0.3*p),c0,c1,alpha*a);
+  }
+}
+function tySteam(ctx,x,y,u,tm,ph){
+  var k, n=40, w, g=ctx.createLinearGradient(0,y,0,y-250*u), a=0.75+0.25*Math.sin(tm*1.1+ph);
+  g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(0.35,"rgba(255,255,255,"+(0.26*a).toFixed(3)+")"); g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.save(); ctx.lineCap="butt"; ctx.lineJoin="round"; ctx.strokeStyle=g;
+  for (w=0;w<4;w++){
+    ctx.lineWidth=(30-w*7)*u; ctx.beginPath();
+    for (k=0;k<=n;k++){ var q=k/n; ctx.lineTo(x+Math.sin(q*5.2-tm*1.5+ph)*(6+30*q)*u,y-q*250*u); }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+BDAY_SCENES.tyBouquet={ animated:true, file:"tyBouquet", bgColor:"#1f4f45",
+  fx:function(ctx,W,H,u,tm){
+    tyPetalFall(ctx,W,H,u,tm,810,20,0.95,function(x,y){ return (y<0.19&&x>0.12&&x<0.88)?0.25:1; });
+    bdGlints(ctx,u,tm,811,18,50,230,950,1330,"rgba(255,226,150,1)",17);
+  } };
+BDAY_SCENES.tyWreath={ animated:true, file:"tyWreath", bgColor:"#f8f0e2",
+  fx:function(ctx,W,H,u,tm){
+    tyPetalFall(ctx,W,H,u,tm,820,13,0.8,function(x,y){ return (y>0.4&&y<0.62&&x>0.2&&x<0.8)?0.15:1; });
+    bdGlints(ctx,u,tm,821,20,90,250,910,1250,"rgba(207,159,69,1)",17);
+  } };
+BDAY_SCENES.tyEnvelope={ animated:true, file:"tyEnvelope", bgColor:"#e39a85",
+  fx:function(ctx,W,H,u,tm){
+    tyHeartRise(ctx,W,H,u,tm,830,12,0.14,0.86,0.17,0.60,"#fff3e2","#f4b7a6",0.92);
+    bdGlints(ctx,u,tm,831,14,100,300,900,800,"rgba(255,244,214,1)",16);
+  } };
+BDAY_SCENES.tyTea={ animated:true, file:"tyTea", bgColor:"#f0cb95",
+  fx:function(ctx,W,H,u,tm){
+    tySteam(ctx,370*u,1056*u,u,tm,0); tySteam(ctx,425*u,1060*u,u,tm,2.1);
+    bdGlints(ctx,u,tm,841,12,230,340,770,800,"rgba(255,250,225,1)",15);
+  } };
+BDAY_SCENES.tyTeacher={ animated:true, file:"tyTeacher", bgColor:"#f3d2a2",
+  fx:function(ctx,W,H,u,tm){
+    bdGlints(ctx,u,tm,851,20,110,120,890,560,"rgba(255,240,180,1)",17);
+    /* chalk dust drifting off the board */
+    var r=mulberry(852), i;
+    for (i=0;i<26;i++){
+      var x=r(), y=r(), ph=r()*6.28, sp=0.012+r()*0.02;
+      ctx.globalAlpha=0.16+0.2*Math.max(0,Math.sin(tm+ph)); ctx.fillStyle="#ffffff";
+      circ(ctx,(110+x*780+Math.sin(tm*0.6+ph)*14)*u,(120+((y+tm*sp)%1)*680)*u,(1.6+r()*2.4)*u);
+    }
+    ctx.globalAlpha=1;
+  } };
+BDAY_SCENES.tyBear={ animated:true, file:"tyBear", bgColor:"#b5dcdb",
+  fx:function(ctx,W,H,u,tm){
+    tyHeartRise(ctx,W,H,u,tm,860,5,0.06,0.25,0.20,0.78,"#ffc3c9","#e0606f",0.95);
+    tyHeartRise(ctx,W,H,u,tm,862,5,0.75,0.94,0.20,0.78,"#ffc3c9","#e0606f",0.95);
+    bdGlints(ctx,u,tm,861,12,60,220,940,620,"rgba(255,255,255,1)",15);
+  } };
+function drawTyDecorations(ctx,W,H,u){
+  if (state.deco.petals) tyPetalFall(ctx,W,H,u,3.1,870,34,0.95,function(x,y){ return (y<0.19&&x>0.14&&x<0.86)?0.3:1; });
+  if (state.deco.hearts){
+    var r=mulberry(871), i;
+    for (i=0;i<22;i++){
+      var left=i%2===0, x=(left?0.03+r()*0.13:0.84+r()*0.13)*W, y=(0.03+0.94*((i+r()*0.8)/22))*H;
+      bdHeart(ctx,x,y,(11+r()*13)*u,"#ffc3c9","#d9566f",0.9);
+    }
+  }
+}
+/* inner page: a paper-cut posy on the photo ring, small blossoms opposite */
+var TY_POSY=null;
+function tyPosy(){
+  if (!TY_POSY){
+    TY_POSY=new Image();
+    TY_POSY.onload=function(){ try{ redraw(); }catch(e){} };
+    TY_POSY.src=ASSET_BASE+"img/tyPosy.webp";
+  }
+  return TY_POSY.complete&&TY_POSY.naturalWidth?TY_POSY:null;
+}
+function drawTyInnerDecor(ctx,W,H,u,s){
+  var im=tyPosy(); if (!im) return;
+  var k=im.naturalHeight/im.naturalWidth;
+  function put(cx,cy,w,rot){ ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot); ctx.drawImage(im,-w/2,-w*k/2,w,w*k); ctx.restore(); }
+  put(s.x+s.w-72*u,s.y+s.h-96*u,290*u,0.35);
+  put(s.x+96*u,s.y+84*u,190*u,-2.5);
+}
+function drawFxPetals(ctx,W,H,u,t){
+  tyPetalFall(ctx,W,H,u,t,20261217,34,0.9,function(x,y){ return (x>0.15&&x<0.85&&y>0.06&&y<0.94)?(y>0.6?0.3:0.5):1; });
+}
+function drawFxHearts(ctx,W,H,u,t){
+  tyHeartRise(ctx,W,H,u,t,881,8,0.06,0.15,0.03,0.98,"#ffc3c9","#d9566f",0.9);
+  tyHeartRise(ctx,W,H,u,t,882,8,0.85,0.94,0.03,0.98,"#ffc3c9","#d9566f",0.9);
+}
+
 /* ================= birthday decorations / inner page ================= */
 function drawBdayDecorations(ctx,W,H,u){
   if (state.deco.bunting) bdBunting(ctx,-10*u,W+10*u,18*u,26*u,u,2,["#ff5d8f","#ffd166","#4cc9f0","#06d6a0","#b388eb"],0.8);
@@ -4677,6 +4818,8 @@ function wrapText(ctx,text,maxW){
   tokens.forEach(function(tok){
     if (tok==="\n"){ lines.push(cur); cur=""; return; }
     if (/^\s+$/.test(tok)){ if (cur) cur+=" "; return; }
+    /* Chinese closing punctuation never starts a line: let it hang */
+    if (cur && /^[，。！？、；：）」』》]$/.test(tok)){ cur+=tok; return; }
     if (ctx.measureText(cur+tok).width<=maxW || !cur){
       if (ctx.measureText(tok).width>maxW && !cur){
         tok.split("").forEach(function(ch){
@@ -4705,7 +4848,8 @@ var COVER_TITLE_Y={ wcTree:0.845, pugStocking:0.115, highlandDawn:0.105, penguin
   shanghai:0.125, canada:0.125, australia:0.125, usa:0.115,
   bdNoirCake:0.11, bdFireworks:0.105, bdDisco:0.10, bdWildflowers:0.10, bdInkCat:0.10, bdWreath:0.49,
   bdKitten:0.105, bdShiba:0.11,
-  bdPaperCake:0.085, bdFireworksArt:0.10, bdCupcake:0.12, bdPuppy:0.13, bdSunCats:0.115, bdRoses:0.12 };
+  bdPaperCake:0.085, bdFireworksArt:0.10, bdCupcake:0.12, bdPuppy:0.13, bdSunCats:0.115, bdRoses:0.12,
+  tyBouquet:0.105, tyWreath:0.505, tyEnvelope:0.15, tyTea:0.12, tyTeacher:0.25, tyBear:0.12 };
 function renderCover(ctx,W,H,tm){
   var tpl=tplDef(), u=Math.min(W,H)/1000;
   COVER_T=(tm===undefined||tm===null)?(tpl.stillT||1.6):tm;
@@ -4758,6 +4902,7 @@ function renderCover(ctx,W,H,tm){
     ctx.font=headlineFont(size);
   }
   ctx.shadowColor=(tpl.light||tpl.scene==="hokkaido")?"rgba(255,255,255,0.85)":"rgba(0,0,0,0.5)"; ctx.shadowBlur=tpl.light?8*u:18*u; ctx.shadowOffsetY=4*u;
+  if (tpl.noHalo){ ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.shadowOffsetY=0; }
   ctx.fillStyle=tpl.text;
   lines.forEach(function(line,li){ ctx.fillText(line,titleX,ty+li*size*0.94); });
   ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
@@ -4819,11 +4964,12 @@ function renderInner(ctx,W,H,fxTime){
   circlePath(ctx,s,30*u); ctx.stroke();
   /* ribbon bow at the top of the ring, holly sprig at lower right */
   if (OCC_ID==="birthday") drawBdayInnerDecor(ctx,W,H,u,s,tpl);
+  else if (OCC_ID==="thankyou") drawTyInnerDecor(ctx,W,H,u,s);
   else {
     bow(ctx,W/2,s.y-22*u,0.72*u);
     hollySprig(ctx,s.x+s.w-52*u,s.y+s.h-58*u,0.72,u,777,-0.6);
   }
-  sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
+  if (OCC_ID!=="thankyou") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
   /* greetings */
   var ink=OCC.ink, muted=OCC.muted, wine=OCC.inkHead;
   ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -5003,6 +5149,8 @@ function drawInnerFx(ctx,W,H,t,alpha){
   if (state.fx.balloons) drawFxBalloons(ctx,W,H,u,t);
   if (state.fx.snow) drawFxSnow(ctx,W,H,u,t);
   if (state.fx.confetti) drawFxConfetti(ctx,W,H,u,t);
+  if (state.fx.petals) drawFxPetals(ctx,W,H,u,t);
+  if (state.fx.hearts) drawFxHearts(ctx,W,H,u,t);
   if (state.fx.lights) drawFxLights(ctx,W,H,u,t);
   ctx.restore();
 }
@@ -5035,7 +5183,7 @@ var CHORDS={
   C:{ bass:36, tones:[52,55,60] }, F:{ bass:41, tones:[53,57,60] },
   G:{ bass:43, tones:[55,59,62] }, Am:{ bass:45, tones:[52,57,60] },
   D:{ bass:38, tones:[54,57,62] }, Dm:{ bass:38, tones:[53,57,62] },
-  E:{ bass:40, tones:[52,56,59] }, Gm:{ bass:43, tones:[55,58,62] }
+  E:{ bass:40, tones:[52,56,59] }, Em:{ bass:40, tones:[52,55,59] }, Gm:{ bass:43, tones:[55,58,62] }
 };
 var SONGS={
   jingle:{ name:"Jingle Bells", beat:0.375, bar:4, style:"party", bells:"party", swing:0.167,
@@ -5170,6 +5318,39 @@ SONGS.twinkle={ name:t("song.twinkle"), short:t("song.twinkleShort"), beat:0.46,
   [67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2],
   [60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],
   [65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2]
+]};
+/* ---- thank-you songs (public domain melodies) ---- */
+SONGS.canon={ name:t("song.canon"), short:t("song.canonShort"), beat:0.46, bar:4, style:"soft", bells:"chime",
+  chords:(function(){ var c=[], i; for (i=0;i<4;i++) c=c.concat([["C",2],["G",2],["Am",2],["Em",2],["F",2],["C",2],["F",2],["G",2]]); return c; })(),
+  notes:[
+  [76,2],[74,2],[72,2],[71,2],[69,2],[67,2],[69,2],[71,2],
+  [72,2],[71,2],[69,2],[67,2],[65,2],[64,2],[65,2],[62,2],
+  [72,1],[76,1],[79,1],[77,1],[76,1],[72,1],[76,1],[74,1],
+  [72,1],[69,1],[72,1],[79,1],[77,1],[81,1],[79,1],[77,1],
+  [76,1],[72,1],[74,1],[79,1],[76,1],[72,1],[71,1],[67,1],
+  [69,1],[72,1],[67,1],[72,1],[69,1],[72,1],[74,1],[71,1]
+]};
+SONGS.auld={ name:t("song.auld"), short:t("song.auldShort"), beat:0.50, bar:4, style:"choral", bells:"none",
+  chords:[["G",4],["G",4],["D",4],["G",4],["C",4],["G",4],["D",4],["C",2],["D",2],["G",4],
+          ["G",4],["D",4],["G",4],["C",4],["G",4],["D",4],["C",2],["D",2],["G",4]], notes:[
+  [0,3],[62,1],
+  [67,1.5],[67,0.5],[67,1],[71,1], [69,1.5],[67,0.5],[69,1],[71,1],
+  [67,1.5],[67,0.5],[71,1],[74,1], [76,3],[76,1],
+  [74,1.5],[71,0.5],[71,1],[67,1], [69,1.5],[67,0.5],[69,1],[71,1],
+  [67,1.5],[64,0.5],[64,1],[62,1], [67,3],[76,1],
+  [74,1.5],[71,0.5],[71,1],[67,1], [69,1.5],[67,0.5],[69,1],[76,1],
+  [74,1.5],[71,0.5],[71,1],[74,1], [76,3],[79,1],
+  [74,1.5],[71,0.5],[71,1],[67,1], [69,1.5],[67,0.5],[69,1],[71,1],
+  [67,1.5],[64,0.5],[64,1],[62,1], [67,4]
+]};
+/* 6/8, counted in eighths: two waltz bars per written bar */
+SONGS.jolly={ name:t("song.jolly"), short:t("song.jollyShort"), beat:0.25, bar:3, style:"waltz", bells:"none",
+  chords:[["C",3],["C",6],["F",3],["C",3],["G",6],["C",6],["C",6],["F",6],["G",6],["C",6]], notes:[
+  [0,2],[72,1],
+  [76,2],[76,1],[76,1],[74,1],[76,1], [77,3],[76,2],[76,1],
+  [74,2],[74,1],[74,1],[72,1],[74,1], [76,3],[72,2],[72,1],
+  [76,2],[76,1],[76,1],[74,1],[76,1], [77,3],[81,2],[81,1],
+  [79,1],[79,1],[79,1],[77,2],[74,1], [72,6]
 ]};
 var MUSIC_ORDER=OCC.music;
 var audio={ ctx:null, master:null, timer:null, nextTime:0, index:0, playing:false, muted:false,
@@ -6025,6 +6206,24 @@ PRESETS.forEach(function(p){
   });
   presetWrap.appendChild(b);
 });
+/* ready-made messages (occasions that define msgPresets) */
+var msgWrap=document.getElementById("msgChips");
+function syncMsgPresets(){
+  if (!msgWrap) return;
+  Array.prototype.forEach.call(msgWrap.children,function(b,i){
+    b.setAttribute("aria-pressed",OCC.msgPresets[i][1]===state.message?"true":"false");
+  });
+}
+if (msgWrap) OCC.msgPresets.forEach(function(p){
+  var b=document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=p[0];
+  b.addEventListener("click",function(){
+    state.message=p[1];
+    document.getElementById("messageInput").value=p[1];
+    syncMsgPresets(); showInnerForEdit(); redraw();
+  });
+  msgWrap.appendChild(b);
+});
 function syncPresets(){
   Array.prototype.forEach.call(presetWrap.children,function(b){
     b.setAttribute("aria-pressed",b.textContent===state.headline?"true":"false");
@@ -6034,7 +6233,7 @@ document.getElementById("headlineInput").addEventListener("input",function(ev){
   state.headline=ev.target.value; syncPresets(); redraw();
 });
 document.getElementById("messageInput").addEventListener("input",function(ev){
-  state.message=ev.target.value; showInnerForEdit(); redraw();
+  state.message=ev.target.value; syncMsgPresets(); showInnerForEdit(); redraw();
 });
 document.getElementById("senderInput").addEventListener("input",function(ev){
   state.sender=ev.target.value; showInnerForEdit(); redraw();
@@ -6258,6 +6457,14 @@ function drawVideoParticles(ctx,W,H,parts,t,scene,fade){
       ctx.restore();
     });
     ctx.globalAlpha=1;
+    return;
+  }
+  if (OCC.particles==="petals"){
+    parts.forEach(function(p,k){
+      if (k%2) return;
+      var y=((p.y + t*p.speed) % 1.08 - 0.04) * H, x=(p.x + Math.sin(t*p.sway+p.phase)*0.02) * W;
+      tyPetal(ctx,x,y,(5+p.r*2.4)*(W/720),t*0.9+p.phase,0.45+0.5*Math.abs(Math.cos(t*1.3+p.phase)),TY_PETALS[k%4],Math.min(1,p.alpha+0.2)*fade);
+    });
     return;
   }
   parts.forEach(function(p){
@@ -6556,17 +6763,17 @@ function toast(msg,ms){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ el.classList.remove("show"); },ms||2800);
 }
-if (OCC_ID==="birthday"){
-  /* v1.7: the placeholder photo is a crop of the cupcake painting */
+if (OCC_ID==="birthday" || OCC_ID==="thankyou"){
+  /* the placeholder photo is a crop of one of the cover paintings */
   sampleImg=document.createElement("canvas"); sampleImg.width=900; sampleImg.height=900;
   (function(){ var sx=sampleImg.getContext("2d"); sx.fillStyle="#fbf3ec"; sx.fillRect(0,0,900,900);
     var im=new Image(); im.onload=function(){ sx.drawImage(im,0,0,900,900); try{ redraw(); }catch(e){} };
-    im.src=ASSET_BASE+"img/bdSample.webp"; })();
+    im.src=ASSET_BASE+(OCC_ID==="thankyou"?"img/tySample.webp":"img/bdSample.webp"); })();
 } else makeSample();
 document.getElementById("headlineInput").value=state.headline;
 document.getElementById("messageInput").value=state.message;
 document.getElementById("senderInput").value=state.sender;
-syncPresets(); syncFontChips(); syncFxChips(); syncDecoChips();
+syncPresets(); syncMsgPresets(); syncFontChips(); syncFxChips(); syncDecoChips();
 buildShowcase();
 buildTplGrid();
 buildMusicChips();

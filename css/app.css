@@ -398,6 +398,30 @@
   html[data-occasion="birthday"] .modal-backdrop{ background:rgba(30,6,30,.72); }
   html[data-occasion="birthday"] .face,
   html[data-occasion="birthday"] .record-canvas{ background:#3a1240; }
+  #msgChips{ margin:8px 0 12px; }
+  /* ---------- thank-you theme: deep teal + coral + gold ---------- */
+  html[data-occasion="thankyou"]{
+    --green:#143f49; --green2:#1c5460; --burgundy:#c04a5c; --burgundy2:#963446;
+    --cream:#fff8ef; --paper:#fffdf9; --ink:#26363a; --muted:#647377;
+    --gold:#c08a34; --gold2:#ebb95a; --line:#e8dccb;
+    --shadow:0 24px 60px rgba(6,32,40,.35);
+  }
+  html[data-occasion="thankyou"] .hero{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(235,185,90,.26), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(192,74,92,.5), transparent 60%),
+      linear-gradient(160deg, #1d5560 0%, var(--green) 55%, #0a252c 100%);
+  }
+  html[data-occasion="thankyou"] .hero .lede,
+  html[data-occasion="thankyou"] .hero .brand-sub,
+  html[data-occasion="thankyou"] .show-card span{ color:#f3ead9; }
+  html[data-occasion="thankyou"] .hero .privacy{ color:#cfdedf; }
+  html[data-occasion="thankyou"] .tpl.selected{ background:#fdf1e4; }
+  html[data-occasion="thankyou"] .upload-btn{ background:#f4f9f8; }
+  html[data-occasion="thankyou"] .upload-btn.drag{ background:#e3f1f0; }
+  html[data-occasion="thankyou"] .modal-backdrop{ background:rgba(6,28,34,.72); }
+  html[data-occasion="thankyou"] .face,
+  html[data-occasion="thankyou"] .record-canvas{ background:#143f49; }
   .occ-nav .occ-lang{ margin-left:auto; border-color:rgba(250,245,234,.6); }
   html[lang="en"] .hero h1{ font-family:"Cormorant Garamond","Noto Serif TC",serif; font-weight:700; letter-spacing:0; }
   html[lang="en"] .hero h1{ font-size:clamp(30px,5vw,46px); }

@@ -107,6 +107,7 @@ window.GZ_shellHTML = function(t, opts){
 '        <label class="field" for="headlineInput">'+t("headline")+'</label>'+
 '        <input type="text" id="headlineInput" maxlength="40">'+
 '        <label class="field" for="messageInput">'+t("message")+'</label>'+
+         (opts.msgPresets ? '<p class="music-note">'+t("msgPresetNote")+'</p><div class="chips" id="msgChips"></div>' : '')+
 '        <textarea id="messageInput" maxlength="120"></textarea>'+
 '        <label class="field" for="senderInput">'+t("sender")+'</label>'+
 '        <input type="text" id="senderInput" maxlength="30" placeholder="'+t("senderPh")+'">'+
