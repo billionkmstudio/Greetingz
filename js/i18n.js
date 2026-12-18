@@ -4,7 +4,7 @@
    most common strings are written once for every occasion.
    Language comes from <html lang>: "en..." -> "en", anything else -> "zh-HK".
    To add a language: copy a block, translate the values, add its pages.
-   To add an occasion: add a block beside "christmas" / "birthday" / "thankyou" in each
+   To add an occasion: add a block beside "christmas" / "birthday" / "thankyou" / "newyear" in each
    language and an entry in OCCASIONS (js/app.js). */
 window.GZ_I18N = {
  "zh-HK": {
@@ -374,6 +374,83 @@ window.GZ_I18N = {
    "tpl.tyCitrus": "檸檬橙片",
    "tpl.tyTropical": "熱帶花葉",
    "tpl.tyDog": "臘腸狗橫額"
+  },
+  "newyear": {
+   "card": "新年卡",
+   "music": "音樂",
+   "wish": "新年快樂",
+   "filePrefix": "new-year-card-2027",
+   "defaultHeadline": "Happy New Year",
+   "defaultMessage": "2027 新年快樂！願你新一年身體健康、心想事成，日日都有好事發生！",
+   "defaultSender": "阿明敬上",
+   "senderPh": "例如：大文一家敬上",
+   "citySuffix": "",
+   "msgPresetNote": "揀一段即刻填入，之後可以再改：",
+   "msgPresets": [
+    [
+     "家人",
+     "新一年，祝你哋身體健康、出入平安。多謝你哋一直嘅照顧，2027 我哋一齊開開心心！"
+    ],
+    [
+     "朋友",
+     "2027 新年快樂！多謝你今年陪我笑、陪我捱，新一年繼續一齊去玩、一齊食好嘢！"
+    ],
+    [
+     "同事",
+     "多謝你今年嘅幫手同合作！祝你 2027 工作順利、步步高升，假期玩得開心！"
+    ],
+    [
+     "老師",
+     "多謝老師過去一年嘅教導同鼓勵。祝您新年快樂、身體健康、萬事如意！"
+    ],
+    [
+     "客人",
+     "多謝你過去一年嘅支持同信任。祝你 2027 生意興隆、一切順利，期待新一年繼續合作！"
+    ],
+    [
+     "遠方",
+     "隔住好遠都想同你講聲新年快樂！2027 希望可以快啲見面，記得保重身體。"
+    ]
+   ],
+   "musicNote": "<strong>打開卡就會自動播放</strong>，合上卡就停。全部都係公有領域樂曲，即時合成編曲。",
+   "musicStylesList": [
+    "友誼萬歲 Auld Lang Syne：倒數必唱嘅經典",
+    "藍色多瑙河 The Blue Danube：維也納新年音樂會圓舞曲",
+    "歡樂頌 Ode to Joy：明亮開朗",
+    "卡農 Canon in D：溫柔鋼琴加弦樂"
+   ],
+   "footerScript": "Cheers to 2027",
+   "footerLine": "倒數完，記得同重要嘅人講聲新年快樂。",
+   "presets": [
+    "Happy New Year",
+    "新年快樂",
+    "2027 新年快樂",
+    "Hello 2027",
+    "萬事如意",
+    "Cheers to 2027"
+   ],
+   "fx.fireworks": "煙花綻放",
+   "fx.lasers": "激光掃射",
+   "deco.bursts": "煙花點綴",
+   "deco.streamers": "彩帶",
+   "song.canon": "卡農 Canon in D",
+   "song.canonShort": "卡農",
+   "song.auld": "友誼萬歲 Auld Lang Syne",
+   "song.auldShort": "友誼萬歲",
+   "song.danube": "藍色多瑙河 The Blue Danube",
+   "song.danubeShort": "藍色多瑙河",
+   "groupFireworks": "煙花夜空",
+   "groupLaser": "激光表演",
+   "groupParty": "倒數派對",
+   "tpl.nyHarbour": "海港煙花激光",
+   "tpl.nyRiver": "河畔摩天輪",
+   "tpl.nyGold": "金色 2027",
+   "tpl.nyStage": "激光演唱會",
+   "tpl.nySynth": "霓虹網格",
+   "tpl.nyTunnel": "雷射隧道",
+   "tpl.nyClock": "午夜倒數鐘",
+   "tpl.nyNeon": "霓虹燈牌",
+   "tpl.nyBall": "水晶球派對"
   }
  },
  "en": {
@@ -743,6 +820,83 @@ window.GZ_I18N = {
    "tpl.tyCitrus": "Citrus Pattern",
    "tpl.tyTropical": "Tropical Leaves",
    "tpl.tyDog": "Sausage Dog Banner"
+  },
+  "newyear": {
+   "card": "New Year card",
+   "music": "music",
+   "wish": "Happy New Year",
+   "filePrefix": "new-year-card-2027",
+   "defaultHeadline": "Happy New Year",
+   "defaultMessage": "Happy New Year! Wishing you health, happiness and lots of good things in 2027.",
+   "defaultSender": "With love, Alex",
+   "senderPh": "e.g. With love, the Smiths",
+   "citySuffix": "",
+   "msgPresetNote": "Tap one to fill it in, then edit as you like:",
+   "msgPresets": [
+    [
+     "Family",
+     "Wishing you good health and happiness in the new year. Thank you for everything, and here's to a wonderful 2027 together!"
+    ],
+    [
+     "Friend",
+     "Happy New Year! Thanks for all the laughs this year. Here's to more adventures and good food in 2027!"
+    ],
+    [
+     "Colleague",
+     "Thank you for all your help this year. Wishing you a great 2027 and a well-earned rest over the holidays!"
+    ],
+    [
+     "Teacher",
+     "Thank you for your guidance and encouragement this past year. Wishing you a happy and healthy New Year!"
+    ],
+    [
+     "Customer",
+     "Thank you for your support this year. Wishing you every success in 2027, and we look forward to working with you again."
+    ],
+    [
+     "Far away",
+     "Sending New Year wishes across the miles! I hope we can see each other soon in 2027. Take care."
+    ]
+   ],
+   "musicNote": "<strong>The music plays when the card opens</strong> and stops when it closes. All public-domain tunes, arranged live in your browser.",
+   "musicStylesList": [
+    "Auld Lang Syne: the midnight classic",
+    "The Blue Danube: the Vienna New Year's Concert waltz",
+    "Ode to Joy: bright and uplifting",
+    "Canon in D: gentle piano and strings"
+   ],
+   "footerScript": "Cheers to 2027",
+   "footerLine": "After the countdown, send a little love to the people who matter.",
+   "presets": [
+    "Happy New Year",
+    "Hello 2027",
+    "Cheers to 2027",
+    "Happy 2027",
+    "Best Wishes",
+    "新年快樂"
+   ],
+   "fx.fireworks": "Fireworks",
+   "fx.lasers": "Laser beams",
+   "deco.bursts": "Firework bursts",
+   "deco.streamers": "Streamers",
+   "song.canon": "Canon in D",
+   "song.canonShort": "Canon in D",
+   "song.auld": "Auld Lang Syne",
+   "song.auldShort": "Auld Lang Syne",
+   "song.danube": "The Blue Danube",
+   "song.danubeShort": "Blue Danube",
+   "groupFireworks": "Fireworks",
+   "groupLaser": "Laser shows",
+   "groupParty": "Countdown party",
+   "tpl.nyHarbour": "Harbour Lights",
+   "tpl.nyRiver": "Riverside Wheel",
+   "tpl.nyGold": "Gold 2027",
+   "tpl.nyStage": "Laser Concert",
+   "tpl.nySynth": "Neon Grid",
+   "tpl.nyTunnel": "Laser Tunnel",
+   "tpl.nyClock": "Midnight Clock",
+   "tpl.nyNeon": "Neon Sign",
+   "tpl.nyBall": "Mirror Ball Party"
   }
  }
 };

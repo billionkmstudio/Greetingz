@@ -422,6 +422,30 @@
   html[data-occasion="thankyou"] .modal-backdrop{ background:rgba(6,28,34,.72); }
   html[data-occasion="thankyou"] .face,
   html[data-occasion="thankyou"] .record-canvas{ background:#143f49; }
+  /* ---------- new year theme: midnight navy + neon magenta + gold ---------- */
+  html[data-occasion="newyear"]{
+    --green:#151338; --green2:#221d55; --burgundy:#b8327e; --burgundy2:#8e2462;
+    --cream:#f7f5ff; --paper:#fdfcff; --ink:#241f40; --muted:#6a6584;
+    --gold:#c9962f; --gold2:#f0c24f; --line:#e2dcf0;
+    --shadow:0 24px 60px rgba(10,6,40,.4);
+  }
+  html[data-occasion="newyear"] .hero{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(240,194,79,.26), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(184,50,126,.55), transparent 60%),
+      radial-gradient(600px 420px at 50% 120%, rgba(63,228,255,.18), transparent 65%),
+      linear-gradient(160deg, #2a1d5c 0%, var(--green) 55%, #07061a 100%);
+  }
+  html[data-occasion="newyear"] .hero .lede,
+  html[data-occasion="newyear"] .hero .brand-sub,
+  html[data-occasion="newyear"] .show-card span{ color:#ece8ff; }
+  html[data-occasion="newyear"] .hero .privacy{ color:#d4cfee; }
+  html[data-occasion="newyear"] .tpl.selected{ background:#f3efff; }
+  html[data-occasion="newyear"] .upload-btn{ background:#f7f5ff; }
+  html[data-occasion="newyear"] .upload-btn.drag{ background:#ebe6ff; }
+  html[data-occasion="newyear"] .modal-backdrop{ background:rgba(8,6,30,.76); }
+  html[data-occasion="newyear"] .face,
+  html[data-occasion="newyear"] .record-canvas{ background:#151338; }
   .occ-nav .occ-lang{ margin-left:auto; border-color:rgba(250,245,234,.6); }
   html[lang="en"] .hero h1{ font-family:"Cormorant Garamond","Noto Serif TC",serif; font-weight:700; letter-spacing:0; }
   html[lang="en"] .hero h1{ font-size:clamp(30px,5vw,46px); }

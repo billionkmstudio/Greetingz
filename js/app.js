@@ -106,6 +106,29 @@ var TEMPLATES_TY = [
     text:"#c4473f", sub:"#7a5a40", accent:"#4fb3d9", deco:TY_DECO }
 ];
 
+/* ---- new year covers (v1.9): fireworks, lasers, countdown, img/ny*.webp ---- */
+var NY_DECO={bursts:false,confetti:false,stars:false,streamers:false};
+var TEMPLATES_NY = [
+  { id:"nyHarbour", name:t("tpl.nyHarbour"), group:"fireworks", scene:"nyHarbour", layout:"arch", font:"classic", animated:true, stillT:2.0,
+    text:"#fff4e0", sub:"#ffd9e4", accent:"#ffd166", deco:NY_DECO },
+  { id:"nyRiver", name:t("tpl.nyRiver"), group:"fireworks", scene:"nyRiver", layout:"arch", font:"script", animated:true, stillT:2.1,
+    text:"#fff1dc", sub:"#e3dcff", accent:"#ffcf6b", deco:NY_DECO },
+  { id:"nyGold", name:t("tpl.nyGold"), group:"fireworks", scene:"nyGold", layout:"arch", font:"script", animated:true, stillT:1.5,
+    text:"#f6d88f", sub:"#e9d6b0", accent:"#e8b85a", deco:NY_DECO },
+  { id:"nyStage", name:t("tpl.nyStage"), group:"laser", scene:"nyStage", layout:"arch", font:"modern", animated:true, stillT:1.3,
+    text:"#ffffff", sub:"#d6d0ff", accent:"#ff4fd8", deco:NY_DECO },
+  { id:"nySynth", name:t("tpl.nySynth"), group:"laser", scene:"nySynth", layout:"arch", font:"modern", animated:true, stillT:1.2,
+    text:"#fff3fb", sub:"#ffd0f0", accent:"#4fe3ff", deco:NY_DECO },
+  { id:"nyTunnel", name:t("tpl.nyTunnel"), group:"laser", scene:"nyTunnel", layout:"arch", font:"classic", animated:true, stillT:1.6,
+    text:"#ffffff", sub:"#ffd0f6", accent:"#3fe4ff", deco:NY_DECO },
+  { id:"nyClock", name:t("tpl.nyClock"), group:"party", scene:"nyClock", layout:"arch", font:"classic", animated:true, stillT:10.35,
+    text:"#fbe7b0", sub:"#e6dcc0", accent:"#f3cf7a", deco:NY_DECO },
+  { id:"nyNeon", name:t("tpl.nyNeon"), group:"party", scene:"nyNeon", layout:"arch", font:"script", animated:true, stillT:3.0,
+    text:"#fff1fb", sub:"#ffd0ec", accent:"#3fe4ff", deco:NY_DECO },
+  { id:"nyBall", name:t("tpl.nyBall"), group:"party", scene:"nyBall", layout:"arch", font:"script", animated:true, stillT:1.6,
+    text:"#fff6e6", sub:"#f0d8ff", accent:"#ffd166", deco:NY_DECO }
+];
+
 /* Everything that differs between occasions. To add one (e.g. Valentine's):
    add its templates + scenes, an entry here, a strings block in js/i18n.js,
    and a page shell like birthday.html with data-occasion set. */
@@ -142,11 +165,22 @@ var OCCASIONS={
     fxOn:["petals"],
     deco:[{key:"petals",label:t("deco.petals")},{key:"hearts",label:t("deco.hearts")},{key:"stars",label:t("deco.stars")},{key:"ribbon",label:t("deco.ribbon")}],
     ageField:false, flipBg:["#1d5560","#143f49","#0a252c"], inkHead:"#a63c50", ink:"#2c4248", muted:"#566469", particles:"petals"
+  },
+  newyear:{
+    templates:TEMPLATES_NY, defaultTpl:"nyHarbour",
+    groups:[{ key:"fireworks", title:t("groupFireworks") },{ key:"laser", title:t("groupLaser") },{ key:"party", title:t("groupParty") }],
+    showcase:[["nyGold"],["nyHarbour"],["nyStage"]],
+    presets:t("presets"), msgPresets:t("msgPresets"),
+    music:["auld","danube","ode","canon","none"], defaultMusic:"auld",
+    fx:[{key:"fireworks",label:t("fx.fireworks")},{key:"lasers",label:t("fx.lasers")},{key:"confetti",label:t("fx.confetti")},{key:"stars",label:t("fx.stars")}],
+    fxOn:["fireworks"],
+    deco:[{key:"bursts",label:t("deco.bursts")},{key:"confetti",label:t("deco.confetti")},{key:"stars",label:t("deco.stars")},{key:"streamers",label:t("deco.streamers")}],
+    ageField:false, flipBg:["#2a1d5c","#151338","#07061a"], inkHead:"#a3246e", ink:"#241f40", muted:"#625d7e", particles:"sparks"
   }
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.8.1";
+var APP_VERSION="1.9.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -3528,6 +3562,7 @@ function drawDecorations(ctx,W,H){
   var u=Math.min(W,H)/1000, rnd, i;
   if (OCC_ID==="birthday") drawBdayDecorations(ctx,W,H,u);
   if (OCC_ID==="thankyou") drawTyDecorations(ctx,W,H,u);
+  if (OCC_ID==="newyear") drawNyDecorations(ctx,W,H,u);
   if (state.deco.baubles){
     rnd=mulberry(71);
     var cols=[["#e05260","#8c1220"],["#f2c14e","#a97c1f"],["#3fa7a0","#14524e"],["#e8e3d5","#a89f88"],["#b01e28","#5d0a14"]];
@@ -4567,6 +4602,489 @@ function drawFxHearts(ctx,W,H,u,t){
   tyHeartRise(ctx,W,H,u,t,882,8,0.85,0.94,0.03,0.98,"#ffc3c9","#d9566f",0.9);
 }
 
+
+/* ================= new year edition (v1.9) ================= */
+/* Covers are a painted back layer (img/ny*.webp) plus live effects drawn
+   here: fireworks, laser beams, the turning wheel, clock hands, neon flicker.
+   Some covers add a transparent layer on top (crowd, numerals, neon tubes). */
+var NY_IMG={};
+function nyImg(name){
+  var im=NY_IMG[name];
+  if (!im){
+    im=NY_IMG[name]=new Image();
+    im.onload=function(){ try{ buildShowcase(); buildTplGrid(); redraw(); }catch(e){} };
+    im.src=ASSET_BASE+"img/"+name+".webp";
+  }
+  return im.complete&&im.naturalWidth?im:null;
+}
+function nyLayer(ctx,W,H,name,alpha){
+  var im=nyImg(name); if (!im) return;
+  ctx.save(); if (alpha!==undefined) ctx.globalAlpha=alpha; ctx.drawImage(im,0,0,W,H); ctx.restore();
+}
+var NY_COLS=[["#ff4d8d","#ffd1e3"],["#ffd166","#fff4c8"],["#4cc9f0","#d6f6ff"],["#b388eb","#efe1ff"],["#06d6a0","#d2fff0"],["#ff9f43","#ffe2c2"]];
+var NY_GOLD=[["#f2b544","#fff1c4"],["#ffd98a","#ffffff"],["#e8a33a","#ffe7b0"]];
+/* one laser beam: faint wide haze + bright core, fading along its length */
+function nyBeam(ctx,x,y,ang,len,col,w,a,flat){
+  if (a<=0.01) return;
+  ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.globalAlpha=a;
+  var g=ctx.createLinearGradient(0,0,len,0);
+  g.addColorStop(0,col); g.addColorStop(0.7,col); g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;
+  ctx.globalAlpha=a*0.18; ctx.fillRect(0,-w*3.5,len,w*7);
+  ctx.globalAlpha=a*0.45; ctx.fillRect(0,-w*1.2,len,w*2.4);
+  if (!flat){ ctx.globalAlpha=a; ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.fillRect(0,-w*0.3,len*0.85,w*0.6); }
+  ctx.restore();
+}
+/* fireworks: o = { seed, n, P, x0,x1, y0,y1 (fractions), launchY (px/u), rmin,rmax, cols, water (px/u), willow, hush(x,y) } */
+function nyFireworks(ctx,W,H,u,tm,o){
+  var P=o.P||3.2, n=o.n||5, k, i, cols=o.cols||NY_COLS;
+  ctx.save(); ctx.globalCompositeOperation=o.flat?"source-over":"lighter"; ctx.lineCap="round";
+  for (k=0;k<n;k++){
+    var tt=tm+k*P/n+0.37, cyc=Math.floor(tt/P), a=tt-cyc*P;
+    var r=mulberry((o.seed||1)*977+k*131+cyc*17);
+    var bx=(o.x0+(o.x1-o.x0)*r())*W, by=(o.y0+(o.y1-o.y0)*r())*H;
+    var R=((o.rmin||130)+r()*((o.rmax||260)-(o.rmin||130)))*u, col=cols[Math.floor(r()*cols.length)];
+    var willow=o.willow||r()<0.22, ring=!willow&&r()<0.3;
+    var hush=o.hush?o.hush(bx/W,by/H):1;
+    var rise=o.launchY?0.7:0;
+    if (a<rise){
+      var p=a/rise, e=1-Math.pow(1-p,2), sy=o.launchY*u, cy=sy+(by-sy)*e, sx=bx+(1-e)*24*u;
+      var tg=ctx.createLinearGradient(0,cy,0,cy+100*u);
+      tg.addColorStop(0,"rgba(255,230,180,0.85)"); tg.addColorStop(1,"rgba(255,230,180,0)");
+      ctx.globalAlpha=hush; ctx.strokeStyle=tg; ctx.lineWidth=3*u; ctx.beginPath(); ctx.moveTo(sx,cy); ctx.lineTo(sx+7*u,cy+100*u); ctx.stroke();
+      ctx.fillStyle="#fff3d0"; circ(ctx,sx,cy,3.2*u);
+      continue;
+    }
+    var b=(a-rise)/(P-rise);
+    var ex=1-Math.pow(1-Math.min(1,b*1.8),3), fade=b<0.4?1:Math.max(0,1-(b-0.4)/0.6);
+    ctx.globalAlpha=hush;
+    if (o.flat) col=[col[0],col[0]];
+    else {
+      if (b<0.1) glow(ctx,bx,by,R*1.4,col[0],0.55*(1-b/0.1)*hush);
+      glow(ctx,bx,by,R*1.05*ex,col[0],0.1*fade*hush);
+    }
+    var m=willow?44:58, gravity=(willow?220:90)*u;
+    for (i=0;i<m;i++){
+      var ang=i/m*Math.PI*2+(r()-0.5)*0.1, spd=ring?1:(0.7+r()*0.3);
+      var rr=R*ex*spd, drop=b*b*gravity;
+      var px=bx+Math.cos(ang)*rr, py=by+Math.sin(ang)*rr+drop;
+      if (willow){
+        /* long drooping golden trails */
+        ctx.strokeStyle=col[0]; ctx.globalAlpha=0.5*fade*hush; ctx.lineWidth=2.2*u;
+        ctx.beginPath(); ctx.moveTo(bx+Math.cos(ang)*rr*0.35,by+Math.sin(ang)*rr*0.35+drop*0.15);
+        ctx.quadraticCurveTo(bx+Math.cos(ang)*rr*0.8,by+Math.sin(ang)*rr*0.8+drop*0.4,px,py); ctx.stroke();
+      } else {
+        var qx=bx+Math.cos(ang)*rr*0.7, qy=by+Math.sin(ang)*rr*0.7+drop*0.7;
+        ctx.strokeStyle=col[0]; ctx.globalAlpha=0.55*fade*hush; ctx.lineWidth=2.3*u;
+        ctx.beginPath(); ctx.moveTo(qx,qy); ctx.lineTo(px,py); ctx.stroke();
+      }
+      var tw=b>0.45?(Math.sin(tm*38+i*1.7)>0?1:0.25):1;
+      ctx.globalAlpha=fade*tw*hush; ctx.fillStyle=col[1]; circ(ctx,px,py,(willow?2.4:2.9)*u);
+    }
+    if (!willow){
+      for (i=0;i<20;i++){
+        var a2=i/20*Math.PI*2, r2=R*0.42*ex;
+        ctx.globalAlpha=0.8*fade*hush; ctx.fillStyle=col[0];
+        circ(ctx,bx+Math.cos(a2)*r2,by+Math.sin(a2)*r2+b*b*50*u,2.4*u);
+      }
+    }
+    if (o.water){
+      ctx.strokeStyle=col[0];
+      for (i=0;i<12;i++){
+        var ry=(o.water+12+i*17)*u, rw=R*ex*(0.5-i*0.028)*(0.7+0.3*Math.sin(tm*3+i*1.9));
+        ctx.globalAlpha=0.2*fade*(1-i/12)*hush; ctx.lineWidth=(5-i*0.25)*u;
+        ctx.beginPath(); ctx.moveTo(bx-rw+Math.sin(tm*2+i)*8*u,ry); ctx.lineTo(bx+rw+Math.sin(tm*2+i)*8*u,ry); ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+/* a still firework burst for decorations */
+function nyStaticBurst(ctx,x,y,R,col,u,seed){
+  var r=mulberry(seed), i, n=22;
+  ctx.save(); ctx.lineCap="round";
+  glow(ctx,x,y,R*1.2,col[0],0.25);
+  for (i=0;i<n;i++){
+    var a=i/n*Math.PI*2+(r()-0.5)*0.12, l=R*(0.75+r()*0.25);
+    ctx.strokeStyle=col[0]; ctx.globalAlpha=0.75; ctx.lineWidth=2.2*u;
+    ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*l*0.35,y+Math.sin(a)*l*0.35); ctx.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l); ctx.stroke();
+    ctx.globalAlpha=1; ctx.fillStyle=col[1]; circ(ctx,x+Math.cos(a)*l,y+Math.sin(a)*l,2.6*u);
+  }
+  ctx.restore();
+}
+function nyHue(h,l){ return "hsl("+Math.round(((h%360)+360)%360)+",100%,"+(l||60)+"%)"; }
+
+/* 1. harbour: rooftop lasers + fireworks over the water */
+BDAY_SCENES.nyHarbour={ animated:true, file:"nyHarbour", bgColor:"#060a1f",
+  fx:function(ctx,W,H,u,tm){
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,1000*u); ctx.clip();
+    ctx.globalCompositeOperation="lighter";
+    var src=[[307,446,"#5cff9a",0.0],[681,470,"#4fe3ff",1.7],[500,490,"#ff4fd8",3.1],[120,820,"#5cff9a",4.4],[880,800,"#ff4fd8",2.2]];
+    src.forEach(function(s,k){
+      for (var j=0;j<2;j++){
+        var ang=-Math.PI/2+Math.sin(tm*(0.55+k*0.07)+s[3]+j*1.2)*0.62+(j?0.16:-0.16);
+        nyBeam(ctx,s[0]*u,s[1]*u,ang,1300*u,s[2],2.2*u,0.5);
+      }
+      glow(ctx,s[0]*u,s[1]*u,26*u,s[2],0.8);
+    });
+    ctx.restore();
+    nyFireworks(ctx,W,H,u,tm,{ seed:11, n:6, P:3.2, x0:0.1, x1:0.9, y0:0.17, y1:0.42, launchY:1000, rmin:120, rmax:230, water:1000,
+      hush:function(x,y){ return y<0.16?0.4:1; } });
+  } };
+/* 2. riverside: fireworks behind a turning, colour-cycling observation wheel */
+BDAY_SCENES.nyRiver={ animated:true, file:"nyRiver", bgColor:"#070a1c",
+  fx:function(ctx,W,H,u,tm){
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,1030*u); ctx.clip();
+    nyFireworks(ctx,W,H,u,tm,{ seed:21, n:5, P:3.4, x0:0.12, x1:0.88, y0:0.16, y1:0.36, launchY:1030, rmin:120, rmax:220, water:1040 });
+    ctx.restore();
+    var cx=690*u, cy=700*u, R=292*u, rot=tm*0.12, i, n=32;
+    ctx.save(); ctx.lineCap="round";
+    ctx.strokeStyle="rgba(200,210,255,0.28)"; ctx.lineWidth=1.4*u;
+    for (i=0;i<n;i++){ var a=rot+i/n*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); ctx.stroke(); }
+    ctx.globalCompositeOperation="lighter";
+    for (i=0;i<96;i++){
+      var a1=rot+i/96*Math.PI*2, a2=rot+(i+1)/96*Math.PI*2, col=nyHue(i/96*360+tm*70,62);
+      ctx.strokeStyle=col; ctx.globalAlpha=0.35; ctx.lineWidth=10*u;
+      ctx.beginPath(); ctx.arc(cx,cy,R,a1,a2); ctx.stroke();
+      ctx.globalAlpha=0.95; ctx.lineWidth=3*u; ctx.beginPath(); ctx.arc(cx,cy,R,a1,a2); ctx.stroke();
+      ctx.globalAlpha=0.5; ctx.lineWidth=2*u; ctx.beginPath(); ctx.arc(cx,cy,R*0.93,a1,a2); ctx.stroke();
+    }
+    ctx.globalCompositeOperation="source-over"; ctx.globalAlpha=1;
+    for (i=0;i<n;i++){
+      var a3=rot+i/n*Math.PI*2, px=cx+Math.cos(a3)*(R+12*u), py=cy+Math.sin(a3)*(R+12*u);
+      ctx.fillStyle="#0c0d24"; ctx.beginPath(); ctx.ellipse(px,py+4*u,11*u,8*u,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="rgba(210,235,255,0.85)"; ctx.beginPath(); ctx.ellipse(px,py+3*u,7*u,4.5*u,0,0,Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle="#1a1c3a"; circ(ctx,cx,cy,16*u); glow(ctx,cx,cy,40*u,"rgba(200,220,255,1)",0.5);
+    /* the wheel's colours rippling on the river */
+    ctx.globalCompositeOperation="lighter";
+    for (i=0;i<18;i++){
+      var ry=(1050+i*18)*u, rw=(150-i*6)*u*(0.75+0.25*Math.sin(tm*2.4+i));
+      ctx.globalAlpha=0.16*(1-i/18); ctx.strokeStyle=nyHue(tm*70+i*20,60); ctx.lineWidth=4*u;
+      ctx.beginPath(); ctx.moveTo(cx-rw+Math.sin(tm*1.7+i)*10*u,ry); ctx.lineTo(cx+rw+Math.sin(tm*1.7+i)*10*u,ry); ctx.stroke();
+    }
+    ctx.restore();
+  } };
+/* 3. gold 2027: golden willows behind the numerals, a shine sweeping across */
+var NY_SHINE=null;
+BDAY_SCENES.nyGold={ animated:true, file:"nyGold", bgColor:"#07060c",
+  fx:function(ctx,W,H,u,tm){
+    nyFireworks(ctx,W,H,u,tm,{ seed:31, n:4, P:3.6, x0:0.18, x1:0.82, y0:0.25, y1:0.42, rmin:150, rmax:250, cols:NY_GOLD, willow:true,
+      hush:function(x,y){ return 0.95; } });
+    nyLayer(ctx,W,H,"nyGoldNum");
+    var im=nyImg("nyGoldNum"), p=(tm%4.2)/1.4;
+    if (im && p<1){
+      if (!NY_SHINE||NY_SHINE.width!==W||NY_SHINE.height!==H){ NY_SHINE=document.createElement("canvas"); NY_SHINE.width=W; NY_SHINE.height=H; }
+      var s=NY_SHINE.getContext("2d"); s.clearRect(0,0,W,H);
+      s.globalCompositeOperation="source-over"; s.drawImage(im,0,0,W,H);
+      s.globalCompositeOperation="source-in";
+      var x=(-200+p*1400)*u, g=s.createLinearGradient(x-120*u,0,x+120*u,0);
+      g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(0.5,"rgba(255,252,235,0.85)"); g.addColorStop(1,"rgba(255,255,255,0)");
+      s.fillStyle=g; s.fillRect(0,0,W,H);
+      ctx.save(); ctx.globalCompositeOperation="lighter"; ctx.drawImage(NY_SHINE,0,0); ctx.restore();
+    }
+    bdGlints(ctx,u,tm,32,14,180,640,820,960,"rgba(255,246,214,1)",20);
+    /* falling gold glitter */
+    var r=mulberry(33), i;
+    for (i=0;i<40;i++){
+      var x0=r(), sp=0.04+r()*0.05, ph=r()*6.28, y=((r()+tm*sp)%1.05)*H, x=(x0+Math.sin(tm*0.8+ph)*0.015)*W;
+      var tw=0.4+0.6*Math.max(0,Math.sin(tm*5+ph*3));
+      ctx.globalAlpha=tw*0.9; ctx.fillStyle=i%3?"#f6d58e":"#fff6dc"; circ(ctx,x,y,(1.4+r()*1.8)*u);
+    }
+    ctx.globalAlpha=1;
+  } };
+/* 4. laser concert: fans of beams from the stage, live LED wall, crowd in front */
+BDAY_SCENES.nyStage={ animated:true, file:"nyStage", bgColor:"#05040e",
+  fx:function(ctx,W,H,u,tm){
+    var i, k, pal=["#ff2bd6","#2bf0ff","#5cff5c","#ffe14d","#ff5a3d","#8a6bff"];
+    /* LED wall */
+    ctx.save(); ctx.beginPath(); ctx.rect(236*u,696*u,528*u,328*u); ctx.clip();
+    var h0=tm*40, g=ctx.createLinearGradient(236*u,696*u,764*u,1024*u);
+    g.addColorStop(0,nyHue(h0+260,22)); g.addColorStop(1,nyHue(h0+320,16));
+    ctx.fillStyle=g; ctx.fillRect(236*u,696*u,528*u,328*u);
+    for (i=0;i<22;i++){
+      var bh=(40+120*Math.abs(Math.sin(tm*(2+i*0.37)+i)))*u;
+      ctx.fillStyle=nyHue(h0+i*12,55); ctx.globalAlpha=0.55;
+      ctx.fillRect((244+i*24)*u,1018*u-bh,16*u,bh);
+    }
+    ctx.globalAlpha=1;
+    var pulse=0.85+0.15*Math.sin(tm*6.3);
+    ctx.font="900 "+(150*u)+"px 'Noto Sans TC',sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.shadowColor=nyHue(h0+180,60); ctx.shadowBlur=30*u; ctx.fillStyle="rgba(255,255,255,"+pulse.toFixed(3)+")";
+    ctx.fillText("2027",500*u,850*u);
+    ctx.shadowBlur=0;
+    ctx.fillStyle="rgba(0,0,0,0.35)";
+    for (i=0;i<82;i++) ctx.fillRect(236*u,(696+i*4)*u,528*u,1.3*u);
+    ctx.restore();
+    /* soft wash cones from the truss */
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    for (i=0;i<9;i++){
+      var fx=(130+i*92)*u, sw=Math.sin(tm*0.9+i*0.8)*0.35, tip=[fx+Math.sin(sw)*520*u, 1100*u];
+      var cg=ctx.createLinearGradient(fx,604*u,tip[0],tip[1]);
+      cg.addColorStop(0,"rgba(200,180,255,0.22)"); cg.addColorStop(1,"rgba(200,180,255,0)");
+      ctx.fillStyle=cg; ctx.beginPath(); ctx.moveTo(fx-5*u,604*u); ctx.lineTo(tip[0]-70*u,tip[1]); ctx.lineTo(tip[0]+70*u,tip[1]); ctx.lineTo(fx+5*u,604*u); ctx.closePath(); ctx.fill();
+    }
+    /* laser fans */
+    var heads=[150,320,500,680,850], seg=Math.floor(tm/2.4);
+    heads.forEach(function(x,k2){
+      var col=pal[(k2+seg)%pal.length], base=-Math.PI/2+Math.sin(tm*0.8+k2*1.3)*0.55, spread=0.07+0.05*Math.sin(tm*0.6+k2);
+      for (k=-3;k<=3;k++) nyBeam(ctx,x*u,1064*u,base+k*spread,1350*u,col,1.8*u,0.75);
+      glow(ctx,x*u,1064*u,46*u,col,0.9);
+    });
+    /* crossing beams from the side towers */
+    [[70,600,1],[930,600,-1]].forEach(function(s,k3){
+      var ang=(s[2]>0?0:Math.PI)+s[2]*(0.35+0.3*Math.sin(tm*0.7+k3*2));
+      for (k=0;k<3;k++) nyBeam(ctx,s[0]*u,(s[1]+k*12)*u,ang+s[2]*k*0.05,1200*u,pal[(seg+k3+3)%pal.length],1.5*u,0.55);
+    });
+    ctx.restore();
+    nyLayer(ctx,W,H,"nyStageFront");
+  } };
+/* 5. synthwave: a grid rolling towards you, lasers to the horizon */
+BDAY_SCENES.nySynth={ animated:true, file:"nySynth", bgColor:"#12052a",
+  fx:function(ctx,W,H,u,tm){
+    var vx=500*u, hy=880*u, i;
+    ctx.save(); ctx.beginPath(); ctx.rect(0,hy,W,H-hy); ctx.clip();
+    ctx.globalCompositeOperation="lighter"; ctx.lineCap="round";
+    function grid(alpha,lw){
+      ctx.globalAlpha=alpha; ctx.lineWidth=lw;
+      ctx.strokeStyle="#ff4fd8";
+      for (i=-16;i<=16;i++){ ctx.beginPath(); ctx.moveTo(vx+i*16*u,hy); ctx.lineTo(vx+i*190*u,H+40*u); ctx.stroke(); }
+      var ph=(tm*0.9)%1;
+      for (i=1;i<26;i++){
+        var z=i-ph; if (z<=0.05) continue;
+        var y=hy+430*u/z; if (y>H+10*u) continue;
+        ctx.strokeStyle=i%2?"#ff4fd8":"#4fe3ff"; ctx.globalAlpha=alpha*Math.min(1,(y-hy)/(60*u));
+        ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+      }
+    }
+    grid(0.25,8*u); grid(0.9,2*u);
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    /* sun breathing */
+    glow(ctx,500*u,740*u,330*u,"rgba(255,170,90,1)",0.12+0.08*Math.sin(tm*1.4));
+    /* lasers from the bottom corners to the horizon */
+    var cols=["#4fe3ff","#ff4fd8","#b4ff4f"];
+    [[0,1400],[1000,1400]].forEach(function(s,k){
+      for (var j=0;j<3;j++){
+        var tx=500+Math.sin(tm*0.7+k*2+j*1.1)*420, ang=Math.atan2((880-s[1]),(tx-s[0]));
+        nyBeam(ctx,s[0]*u,s[1]*u,ang+(j-1)*0.04,Math.hypot(tx-s[0],880-s[1])*u,cols[(j+k)%3],1.8*u,0.6);
+      }
+    });
+    /* a laser fan across the sky from the sun */
+    for (i=0;i<9;i++){
+      var a=-Math.PI/2+(i-4)*0.16+Math.sin(tm*0.5)*0.25;
+      nyBeam(ctx,500*u,700*u,a,900*u,i%2?"#ff4fd8":"#4fe3ff",1.4*u,0.28+0.2*Math.sin(tm*2+i));
+    }
+    /* shooting stars */
+    for (i=0;i<2;i++){
+      var P=4.5, q=((tm+i*2.3)%P)/0.9; if (q>1) continue;
+      var r=mulberry(500+Math.floor((tm+i*2.3)/P)*7+i), sx=(200+r()*600)*u, sy=(150+r()*250)*u;
+      nyBeam(ctx,sx+q*260*u,sy+q*120*u,Math.PI+0.43,160*u,"#ffffff",1.4*u,(1-q)*0.9);
+    }
+    ctx.restore();
+  } };
+/* 6. laser tunnel: neon frames rushing past, beams spinning out of the centre */
+BDAY_SCENES.nyTunnel={ animated:true,
+  bg:function(ctx,W,H,u){
+    var g=ctx.createRadialGradient(500*u,760*u,20*u,500*u,760*u,950*u);
+    g.addColorStop(0,"#1c0b3a"); g.addColorStop(0.5,"#0a0618"); g.addColorStop(1,"#020107");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    starField(ctx,W,H,u,6060,120,1);
+  },
+  fx:function(ctx,W,H,u,tm){
+    var vx=(500+Math.sin(tm*0.6)*40)*u, vy=(780+Math.cos(tm*0.45)*30)*u, i, N=16;
+    ctx.save(); ctx.globalCompositeOperation="lighter"; ctx.lineJoin="round";
+    /* spinning beams */
+    for (i=0;i<20;i++){
+      var a=i/20*Math.PI*2+tm*0.35;
+      nyBeam(ctx,vx,vy,a,1100*u,i%2?"#ff3fd0":"#3fe4ff",1.4*u,0.3);
+    }
+    /* frames, nearest last */
+    var ph=(tm*0.55)%1;
+    for (i=N;i>=1;i--){
+      var z=i-ph, s=1/(z*0.42); if (s>3.2) continue;
+      var w=600*u*s, h=800*u*s, rot=(i+Math.floor(tm*0.55))*0.13+tm*0.1;
+      var a2=Math.min(1,(3.2-s)/1.2)*Math.min(1,s*3);
+      ctx.save(); ctx.translate(vx,vy); ctx.rotate(rot);
+      ctx.strokeStyle=nyHue(200+i*24+tm*50,60);
+      ctx.globalAlpha=a2*0.3; ctx.lineWidth=14*u*s; rr(ctx,-w/2,-h/2,w,h,60*u*s); ctx.stroke();
+      ctx.globalAlpha=a2; ctx.lineWidth=3.2*u*s; rr(ctx,-w/2,-h/2,w,h,60*u*s); ctx.stroke();
+      ctx.restore();
+    }
+    glow(ctx,vx,vy,160*u,"rgba(255,140,230,1)",0.55+0.2*Math.sin(tm*3));
+    glow(ctx,vx,vy,40*u,"rgba(255,255,255,1)",0.9);
+    ctx.restore();
+  } };
+/* 7. midnight clock: ten-second countdown, then the clock strikes twelve */
+BDAY_SCENES.nyClock={ animated:true, file:"nyClock", bgColor:"#0a0b22",
+  fx:function(ctx,W,H,u,tm){
+    var cx=500*u, cy=800*u, R=310*u, P=12, lt=tm%P, boom=lt>=10?(lt-10):-1;
+    /* fireworks behind the clock (masked off the dial) */
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,H); ctx.arc(cx,cy,R+6*u,0,Math.PI*2,true); ctx.clip("evenodd");
+    nyFireworks(ctx,W,H,u,tm,{ seed:71, n:3, P:3.0, x0:0.12, x1:0.88, y0:0.2, y1:0.34, rmin:100, rmax:180,
+      hush:function(x,y){ return y<0.17?0.4:0.85; } });
+    if (boom>=0){
+      var bp=[[150,420],[850,430],[120,1200],[880,1180],[500,250]];
+      bp.forEach(function(p,k){
+        var b=boom/2+k*0.03, col=NY_COLS[(k*2)%NY_COLS.length];
+        if (b>1) return;
+        var ex=1-Math.pow(1-Math.min(1,b*2),3), fade=b<0.4?1:1-(b-0.4)/0.6;
+        ctx.save(); ctx.globalCompositeOperation="lighter";
+        if (b<0.12) glow(ctx,p[0]*u,p[1]*u,260*u,col[0],0.6*(1-b/0.12));
+        for (var i=0;i<40;i++){ var a=i/40*Math.PI*2, d=170*u*ex; ctx.globalAlpha=fade; ctx.fillStyle=col[1]; circ(ctx,p[0]*u+Math.cos(a)*d,p[1]*u+Math.sin(a)*d+b*b*60*u,3*u);
+          ctx.strokeStyle=col[0]; ctx.globalAlpha=0.5*fade; ctx.lineWidth=2.2*u; ctx.beginPath(); ctx.moveTo(p[0]*u+Math.cos(a)*d*0.6,p[1]*u+Math.sin(a)*d*0.6); ctx.lineTo(p[0]*u+Math.cos(a)*d,p[1]*u+Math.sin(a)*d+b*b*60*u); ctx.stroke(); }
+        ctx.restore();
+      });
+    }
+    ctx.restore();
+    /* countdown number on the dial */
+    ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle";
+    var sec=lt<10?Math.floor(lt)+Math.min(1,(lt%1)*9):10;
+    if (lt<10){
+      var num=10-Math.floor(lt), f=lt%1;
+      ctx.font="700 "+((92+20*(1-f))*u)+"px 'Cormorant Garamond','Noto Serif TC',serif";
+      ctx.globalAlpha=0.35+0.65*(1-f*0.7); ctx.fillStyle="#ffe7a8"; ctx.shadowColor="rgba(255,200,110,0.9)"; ctx.shadowBlur=20*u;
+      ctx.fillText(String(num),cx,cy-92*u);
+    } else {
+      glow(ctx,cx,cy,R,"rgba(255,230,160,1)",0.5*Math.max(0,1-boom));
+    }
+    ctx.restore();
+    /* hands: hour at 12, minute at 11:59 until midnight, second ticking 50→60 */
+    function hand(angle,len,tail,w,col){
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(angle);
+      ctx.shadowColor="rgba(0,0,0,0.55)"; ctx.shadowBlur=8*u; ctx.shadowOffsetY=4*u;
+      ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(-w,tail); ctx.lineTo(-w*0.45,-len); ctx.lineTo(0,-len-w*2.2); ctx.lineTo(w*0.45,-len); ctx.lineTo(w,tail); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    var minA=lt<10?-6*Math.PI/180:0;
+    hand(-0.6*Math.PI/180,150*u,26*u,11*u,"#f3cf7a");
+    hand(minA,215*u,30*u,8*u,"#f9e2a0");
+    hand((50+sec)/60*Math.PI*2,232*u,46*u,2.6*u,"#ff6b8b");
+    ctx.fillStyle="#f3cf7a"; circ(ctx,cx,cy,15*u); ctx.fillStyle="#7a4e14"; circ(ctx,cx,cy,5*u);
+    bdGlints(ctx,u,tm,72,14,210,510,790,1090,"rgba(255,246,214,1)",16);
+  } };
+/* 8. neon on brick: power-on flicker, steady hum, a laser scanning the wall */
+function nyFlick(t,seed){
+  var x=Math.sin(t*61.7+seed*12.9)*Math.sin(t*23.3+seed*4.1);
+  return x>0.82?0.25:(x<-0.9?0.6:1);
+}
+BDAY_SCENES.nyNeon={ animated:true, file:"nyNeon", bgColor:"#120d14",
+  fx:function(ctx,W,H,u,tm){
+    var P=9, lt=tm%P;
+    function onAt(t0,seed){
+      if (lt<t0) return 0;
+      var d=lt-t0; if (d<0.7) return (Math.sin(d*90+seed)>0.1?1:0.15)*Math.min(1,d*3+0.2);
+      return nyFlick(tm,seed)*(0.94+0.06*Math.sin(tm*120));
+    }
+    var deco=onAt(0.25,3), num=onAt(0.9,7);
+    if (lt>6.2&&lt<6.55) num*=Math.sin(lt*140)>0?0.2:0.9;
+    nyLayer(ctx,W,H,"nyNeonDeco",deco);
+    nyLayer(ctx,W,H,"nyNeonNum",num);
+    /* scanning lasers from the top corners hitting the wall */
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    [[0,0,"#ff3040",0],[1000,0,"#40ff70",2.2]].forEach(function(s){
+      var tx=500+Math.sin(tm*0.9+s[3])*420, ty=820+Math.sin(tm*1.4+s[3])*360;
+      var ang=Math.atan2(ty-s[1],tx-s[0]), len=Math.hypot(tx-s[0],ty-s[1]);
+      nyBeam(ctx,s[0]*u,s[1]*u,ang,len*u,s[2],1.3*u,0.45);
+      glow(ctx,tx*u,ty*u,28*u,s[2],0.9); ctx.fillStyle="#ffffff"; circ(ctx,tx*u,ty*u,2.6*u);
+    });
+    ctx.restore();
+  } };
+/* 9. mirror ball: turning beams, light spots sweeping the room, dance floor */
+BDAY_SCENES.nyBall={ animated:true, file:"nyBall", bgColor:"#0d0618",
+  fx:function(ctx,W,H,u,tm){
+    var cx=500*u, cy=280*u, i, r;
+    /* dance floor */
+    ctx.save();
+    var rows=[1000,1040,1092,1160,1250,1400], vpy=640;
+    for (var ro=0;ro<rows.length-1;ro++){
+      var y0=rows[ro], y1=rows[ro+1], w0=(y0-vpy)*0.42, w1=(y1-vpy)*0.42;
+      for (var c=-6;c<6;c++){
+        var lit=0.5+0.5*Math.sin(tm*3.2+c*1.7+ro*2.3+Math.floor(tm*1.5)*1.3);
+        ctx.fillStyle=nyHue(c*40+ro*60+tm*40,55); ctx.globalAlpha=0.08+0.34*lit*lit;
+        ctx.beginPath();
+        ctx.moveTo((500+c*w0+2)*u,(y0+2)*u); ctx.lineTo((500+(c+1)*w0-2)*u,(y0+2)*u);
+        ctx.lineTo((500+(c+1)*w1-2)*u,(y1-2)*u); ctx.lineTo((500+c*w1+2)*u,(y1-2)*u); ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    /* beams */
+    var cols=["#ff4fd8","#4fe3ff","#ffe14d","#8a6bff","#5cff9a"];
+    for (i=0;i<10;i++){
+      var a=tm*0.5+i/10*Math.PI*2, len=1500*u;
+      var g=ctx.createLinearGradient(cx,cy,cx+Math.cos(a)*len,cy+Math.sin(a)*len);
+      g.addColorStop(0,"rgba(255,255,255,0.32)"); g.addColorStop(0.15,cols[i%5]); g.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.globalAlpha=0.16; ctx.fillStyle=g;
+      ctx.beginPath(); ctx.moveTo(cx,cy);
+      ctx.lineTo(cx+Math.cos(a-0.05)*len,cy+Math.sin(a-0.05)*len); ctx.lineTo(cx+Math.cos(a+0.05)*len,cy+Math.sin(a+0.05)*len); ctx.closePath(); ctx.fill();
+    }
+    /* light spots drifting across the walls */
+    r=mulberry(91);
+    for (i=0;i<70;i++){
+      var x=((r()+tm*0.05)%1)*W, y=(40+r()*920)*u, sz=(4+r()*7)*u, edge=Math.sin(x/W*Math.PI);
+      ctx.globalAlpha=0.7*edge; ctx.fillStyle=i%4?"#ffffff":cols[i%5];
+      ctx.beginPath(); ctx.ellipse(x,y,sz*(0.6+0.4*edge),sz,0,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    glow(ctx,cx,cy,200*u,"rgba(220,210,255,1)",0.18+0.08*Math.sin(tm*2));
+    ctx.restore();
+    bdGlints(ctx,u,tm,92,16,380,160,620,400,"rgba(255,255,255,1)",18);
+    bdCoverConfetti(ctx,W,H,u,tm,26,["#ffd166","#ff4fd8","#4fe3ff","#fff0c2","#b388eb"],0.8);
+  } };
+
+/* cover decorations (step 3 checkboxes) */
+function drawNyDecorations(ctx,W,H,u){
+  if (state.deco.bursts){
+    nyStaticBurst(ctx,110*u,120*u,80*u,NY_GOLD[0],u,1);
+    nyStaticBurst(ctx,W-110*u,150*u,64*u,NY_COLS[0],u,2);
+    nyStaticBurst(ctx,W-120*u,H-130*u,72*u,NY_COLS[2],u,3);
+    nyStaticBurst(ctx,120*u,H-150*u,60*u,NY_GOLD[1],u,4);
+  }
+  if (state.deco.confetti) bdConfettiField(ctx,W,H,u,4646,90,["#f2c66d","#fff0c2","#c8902e","#ff7ab8","#7ad7ff"],0,1,0.9);
+  if (state.deco.streamers){
+    [[0,0,1],[W,0,-1]].forEach(function(s,k){
+      ctx.save(); ctx.translate(s[0],s[1]); ctx.scale(s[2],1);
+      for (var j=0;j<3;j++){
+        ctx.strokeStyle=["#f3cf7a","#ff7ab8","#7ad7ff"][j]; ctx.lineWidth=5*u; ctx.lineCap="round"; ctx.globalAlpha=0.9;
+        ctx.beginPath();
+        for (var q=0;q<=45;q++){ var x=(16+j*26+q*1.3+Math.sin(q*0.5+j)*10)*u, y=(q*6)*u; if (q) ctx.lineTo(x,y); else ctx.moveTo(x,y); }
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+  }
+}
+/* inner page: small bursts beside the photo ring, a star on top */
+function drawNyInnerDecor(ctx,W,H,u,s){
+  nyStaticBurst(ctx,s.x+40*u,s.y+60*u,58*u,NY_GOLD[0],u,11);
+  nyStaticBurst(ctx,s.x+s.w-30*u,s.y+s.h-70*u,70*u,NY_COLS[0],u,12);
+  nyStaticBurst(ctx,s.x+s.w+10*u,s.y+120*u,40*u,NY_COLS[2],u,13);
+  starShape(ctx,W/2,s.y-20*u,30*u,"#e0a93e",1);
+  starShape(ctx,W/2,s.y-20*u,18*u,"#ffe39a",1);
+}
+/* inner page effects */
+function nyInnerHush(x,y){ return (y>0.58&&y<0.84)?0.2:1; }
+function drawFxFireworks(ctx,W,H,u,t){
+  /* the inner page is light paper, so draw solid colours instead of adding light */
+  var cols=[["#e0447e"],["#e0a228"],["#2aa7d6"],["#8a5cd6"],["#18b38a"]];
+  nyFireworks(ctx,W,H,u,t,{ seed:41, n:3, P:2.8, x0:0.05, x1:0.13, y0:0.06, y1:0.92, rmin:50, rmax:72, cols:cols, flat:true, hush:nyInnerHush });
+  nyFireworks(ctx,W,H,u,t+1.4,{ seed:42, n:3, P:2.8, x0:0.87, x1:0.95, y0:0.06, y1:0.92, rmin:50, rmax:72, cols:cols, flat:true, hush:nyInnerHush });
+}
+function drawFxLasers(ctx,W,H,u,t){
+  /* beams sweep up the side margins and a scanner runs along the top border */
+  ctx.save();
+  var cols=["#e0309a","#1fa6d6","#2bb84a"];
+  for (var j=0;j<3;j++){
+    nyBeam(ctx,0,H,-Math.PI/2+0.025+(0.04+0.035*Math.sin(t*0.9+j*1.3))*(0.6+j*0.5),H*1.1,cols[j],1.8*u,0.55,true);
+    nyBeam(ctx,W,H,-Math.PI/2-0.025-(0.04+0.035*Math.sin(t*0.9+j*1.3+2))*(0.6+j*0.5),H*1.1,cols[(j+1)%3],1.8*u,0.55,true);
+  }
+  var x=(0.5+0.42*Math.sin(t*1.3))*W;
+  ctx.globalAlpha=0.7; ctx.fillStyle="#e0309a"; ctx.fillRect(60*u,45*u,W-120*u,2*u);
+  glow(ctx,x,46*u,26*u,"rgba(224,48,154,1)",0.8); ctx.fillStyle="#ffffff"; ctx.globalAlpha=1; circ(ctx,x,46*u,3*u);
+  ctx.restore();
+}
+
 /* ================= birthday decorations / inner page ================= */
 function drawBdayDecorations(ctx,W,H,u){
   if (state.deco.bunting) bdBunting(ctx,-10*u,W+10*u,18*u,26*u,u,2,["#ff5d8f","#ffd166","#4cc9f0","#06d6a0","#b388eb"],0.8);
@@ -4869,7 +5387,8 @@ var COVER_TITLE_Y={ wcTree:0.845, pugStocking:0.115, highlandDawn:0.105, penguin
   bdKitten:0.105, bdShiba:0.11,
   bdPaperCake:0.085, bdFireworksArt:0.10, bdCupcake:0.12, bdPuppy:0.13, bdSunCats:0.115, bdRoses:0.12,
   tyBouquet:0.105, tyWreath:0.505, tyEnvelope:0.15, tyTea:0.12, tyTeacher:0.25, tyBear:0.12,
-  tyCitrus:0.475, tyTropical:0.525, tyDog:0.42 };
+  tyCitrus:0.475, tyTropical:0.525, tyDog:0.42,
+  nyHarbour:0.10, nyRiver:0.10, nyGold:0.13, nyStage:0.10, nySynth:0.115, nyTunnel:0.115, nyClock:0.095, nyNeon:0.115, nyBall:0.565 };
 function renderCover(ctx,W,H,tm){
   var tpl=tplDef(), u=Math.min(W,H)/1000;
   COVER_T=(tm===undefined||tm===null)?(tpl.stillT||1.6):tm;
@@ -4985,11 +5504,12 @@ function renderInner(ctx,W,H,fxTime){
   /* ribbon bow at the top of the ring, holly sprig at lower right */
   if (OCC_ID==="birthday") drawBdayInnerDecor(ctx,W,H,u,s,tpl);
   else if (OCC_ID==="thankyou") drawTyInnerDecor(ctx,W,H,u,s);
+  else if (OCC_ID==="newyear") drawNyInnerDecor(ctx,W,H,u,s);
   else {
     bow(ctx,W/2,s.y-22*u,0.72*u);
     hollySprig(ctx,s.x+s.w-52*u,s.y+s.h-58*u,0.72,u,777,-0.6);
   }
-  if (OCC_ID!=="thankyou") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
+  if (OCC_ID!=="thankyou"&&OCC_ID!=="newyear") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
   /* greetings */
   var ink=OCC.ink, muted=OCC.muted, wine=OCC.inkHead;
   ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -5172,6 +5692,8 @@ function drawInnerFx(ctx,W,H,t,alpha){
   if (state.fx.petals) drawFxPetals(ctx,W,H,u,t);
   if (state.fx.hearts) drawFxHearts(ctx,W,H,u,t);
   if (state.fx.lights) drawFxLights(ctx,W,H,u,t);
+  if (state.fx.lasers) drawFxLasers(ctx,W,H,u,t);
+  if (state.fx.fireworks) drawFxFireworks(ctx,W,H,u,t);
   ctx.restore();
 }
 function renderSpread(ctx,W,H){
@@ -5371,6 +5893,18 @@ SONGS.jolly={ name:t("song.jolly"), short:t("song.jollyShort"), beat:0.25, bar:3
   [74,2],[74,1],[74,1],[72,1],[74,1], [76,3],[72,2],[72,1],
   [76,2],[76,1],[76,1],[74,1],[76,1], [77,3],[81,2],[81,1],
   [79,1],[79,1],[79,1],[77,2],[74,1], [72,6]
+]};
+/* ---- new year: The Blue Danube (Johann Strauss II, 1866), main waltz theme in C ---- */
+SONGS.danube={ name:t("song.danube"), short:t("song.danubeShort"), beat:0.36, bar:3, style:"waltz", bells:"chime",
+  chords:[["C",18],["G",27],["C",21],["F",6],["Dm",6],["G",9],["C",6]], notes:[
+  [60,1],[60,1],[64,1], [67,3], [0,1],[79,1],[79,1], [0,1],[76,1],[76,1],
+  [60,1],[60,1],[64,1], [67,3], [0,1],[79,1],[79,1], [0,1],[77,1],[77,1],
+  [59,1],[59,1],[62,1], [69,3], [0,1],[81,1],[81,1], [0,1],[77,1],[77,1],
+  [59,1],[59,1],[62,1], [69,3], [0,1],[81,1],[81,1], [0,1],[76,1],[76,1],
+  [60,1],[60,1],[64,1], [67,1],[72,2], [0,1],[84,1],[84,1], [0,1],[79,1],[79,1],
+  [60,1],[60,1],[64,1], [67,1],[72,2], [0,1],[84,1],[84,1], [0,1],[81,1],[81,1],
+  [62,1],[62,1],[65,1], [69,3], [67,1],[67,1],[71,1], [74,3], [76,1],[74,1],[71,1],
+  [72,3], [0,3]
 ]};
 var MUSIC_ORDER=OCC.music;
 var audio={ ctx:null, master:null, timer:null, nextTime:0, index:0, playing:false, muted:false,
@@ -6479,6 +7013,16 @@ function drawVideoParticles(ctx,W,H,parts,t,scene,fade){
     ctx.globalAlpha=1;
     return;
   }
+  if (OCC.particles==="sparks"){
+    parts.forEach(function(p,k){
+      var y=((p.y + t*p.speed*0.7) % 1.08 - 0.04) * H, x=(p.x + Math.sin(t*p.sway+p.phase)*0.012) * W;
+      var tw=0.35+0.65*Math.max(0,Math.sin(t*4+p.phase*3));
+      ctx.globalAlpha=Math.min(1,p.alpha+0.2)*fade*tw; ctx.fillStyle=k%3?"#f6d58e":"#fff6dc";
+      circ(ctx,x,y,p.r*0.8*(W/720));
+    });
+    ctx.globalAlpha=1;
+    return;
+  }
   if (OCC.particles==="petals"){
     parts.forEach(function(p,k){
       if (k%2) return;
@@ -6783,12 +7327,12 @@ function toast(msg,ms){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ el.classList.remove("show"); },ms||2800);
 }
-if (OCC_ID==="birthday" || OCC_ID==="thankyou"){
+if (OCC_ID==="birthday" || OCC_ID==="thankyou" || OCC_ID==="newyear"){
   /* the placeholder photo is a crop of one of the cover paintings */
   sampleImg=document.createElement("canvas"); sampleImg.width=900; sampleImg.height=900;
   (function(){ var sx=sampleImg.getContext("2d"); sx.fillStyle="#fbf3ec"; sx.fillRect(0,0,900,900);
     var im=new Image(); im.onload=function(){ sx.drawImage(im,0,0,900,900); try{ redraw(); }catch(e){} };
-    im.src=ASSET_BASE+(OCC_ID==="thankyou"?"img/tySample.webp":"img/bdSample.webp"); })();
+    im.src=ASSET_BASE+({thankyou:"img/tySample.webp",newyear:"img/nySample.webp"}[OCC_ID]||"img/bdSample.webp"); })();
 } else makeSample();
 document.getElementById("headlineInput").value=state.headline;
 document.getElementById("messageInput").value=state.message;
