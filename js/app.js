@@ -160,6 +160,29 @@ var TEMPLATES_CNY = [
     text:"#ffe9c0", sub:"#ffd0c4", accent:"#f2b544", deco:CNY_DECO }
 ];
 
+/* ---- anniversary covers (v1.12): img/ann*.webp, original paper-cut / night / gold-foil art ---- */
+var ANN_DECO={petals:false,hearts:false,stars:false,ribbon:false};
+var TEMPLATES_ANN = [
+  { id:"annRoseHeart", name:t("tpl.annRoseHeart"), group:"romance", scene:"annRoseHeart", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.4, titleW:440,
+    text:"#a3173a", sub:"#7a4a52", accent:"#c9405e", deco:ANN_DECO },
+  { id:"annRings", name:t("tpl.annRings"), group:"romance", scene:"annRings", layout:"arch", font:"script", animated:true, stillT:0.9,
+    text:"#f8dd9a", sub:"#f3d6dc", accent:"#e8b85a", deco:ANN_DECO },
+  { id:"annToast", name:t("tpl.annToast"), group:"romance", scene:"annToast", layout:"arch", font:"script", animated:true, stillT:1.3,
+    text:"#ffe7b0", sub:"#f6dcc4", accent:"#f2c066", deco:ANN_DECO },
+  { id:"annMoon", name:t("tpl.annMoon"), group:"story", scene:"annMoon", layout:"arch", font:"script", animated:true, stillT:2.6, ageX:0.2, ageY:0.3,
+    text:"#fff1c8", sub:"#e3dcff", accent:"#f6d98a", deco:ANN_DECO },
+  { id:"annBalloon", name:t("tpl.annBalloon"), group:"story", scene:"annBalloon", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.0, ageX:0.18, ageY:0.4,
+    text:"#b3233f", sub:"#8a4a52", accent:"#e2546f", deco:ANN_DECO },
+  { id:"annUmbrella", name:t("tpl.annUmbrella"), group:"story", scene:"annUmbrella", layout:"arch", font:"script", animated:true, stillT:1.1,
+    text:"#fff2e0", sub:"#dfe6ff", accent:"#ff6a7e", deco:ANN_DECO },
+  { id:"annLovebirds", name:t("tpl.annLovebirds"), group:"forever", scene:"annLovebirds", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.5,
+    text:"#b3233f", sub:"#7a4a52", accent:"#d23a5a", deco:ANN_DECO },
+  { id:"annGoldLeaf", name:t("tpl.annGoldLeaf"), group:"forever", scene:"annGoldLeaf", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.2, titleW:560,
+    text:"#9a7024", sub:"#7a6a58", accent:"#c99a3e", deco:ANN_DECO },
+  { id:"annTree", name:t("tpl.annTree"), group:"forever", scene:"annTree", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.8, ageX:0.83, ageY:0.79,
+    text:"#a3173a", sub:"#4f6b44", accent:"#e2546f", deco:ANN_DECO }
+];
+
 /* Everything that differs between occasions. To add one (e.g. Valentine's):
    add its templates + scenes, an entry here, a strings block in js/i18n.js,
    and a page shell like birthday.html with data-occasion set. */
@@ -218,11 +241,22 @@ var OCCASIONS={
     fxOn:["lanterns"],
     deco:[{key:"lanterns",label:t("deco.lanterns")},{key:"plum",label:t("deco.plum")},{key:"clouds",label:t("deco.clouds")},{key:"coins",label:t("deco.coins")}],
     ageField:false, flipBg:["#a3141e","#7a0b14","#3a050a"], inkHead:"#b3202a", ink:"#3a1d14", muted:"#7a5a48", particles:"sparks"
+  },
+  anniversary:{
+    templates:TEMPLATES_ANN, defaultTpl:"annRoseHeart",
+    groups:[{ key:"romance", title:t("groupRomance") },{ key:"story", title:t("groupStory") },{ key:"forever", title:t("groupForever") }],
+    showcase:[["annRings"],["annRoseHeart"],["annMoon"]],
+    presets:t("presets"), msgPresets:t("msgPresets"),
+    music:["bridal","canon","auld","ode","none"], defaultMusic:"canon",
+    fx:[{key:"petals",label:t("fx.petals")},{key:"hearts",label:t("fx.hearts")},{key:"stars",label:t("fx.stars")},{key:"lights",label:t("fx.lights")}],
+    fxOn:["petals"],
+    deco:[{key:"petals",label:t("deco.petals")},{key:"hearts",label:t("deco.hearts")},{key:"stars",label:t("deco.stars")},{key:"ribbon",label:t("deco.ribbon")}],
+    ageField:true, flipBg:["#7a1f3d","#5a1430","#2a0716"], inkHead:"#a3173a", ink:"#3a1f2a", muted:"#7a5a64", particles:"petals"
   }
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.11.0";
+var APP_VERSION="1.12.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -3606,6 +3640,7 @@ function drawDecorations(ctx,W,H){
   if (OCC_ID==="thankyou") drawTyDecorations(ctx,W,H,u);
   if (OCC_ID==="newyear") drawNyDecorations(ctx,W,H,u);
   if (OCC_ID==="cny") drawCnyDecorations(ctx,W,H,u);
+  if (OCC_ID==="anniversary") drawAnnDecorations(ctx,W,H,u);
   if (state.deco.baubles){
     rnd=mulberry(71);
     var cols=[["#e05260","#8c1220"],["#f2c14e","#a97c1f"],["#3fa7a0","#14524e"],["#e8e3d5","#a89f88"],["#b01e28","#5d0a14"]];
@@ -4522,6 +4557,9 @@ BDAY_SCENES.bdFireworksArt={ animated:true, file:"bdFireworks", bgColor:"#070818
 
 /* ================= thank-you edition (v1.8) ================= */
 var TY_PETALS=[["#fbd0d4","#e58f9f"],["#fde3c8","#efa98a"],["#fff4e4","#ecd2ae"],["#f8bcc6","#d76f86"]];
+/* anniversary uses deeper rose-red petals everywhere petals fall */
+var ANN_PETALS=[["#f26a84","#a3173a"],["#f8b3c0","#d2486a"],["#e23a5a","#8e1028"],["#ffd3dc","#e2788f"]];
+var PETAL_PAL=OCC_ID==="anniversary"?ANN_PETALS:TY_PETALS;
 function tyPetal(ctx,x,y,r,rot,flip,col,a){
   ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(1,flip); ctx.globalAlpha*=a;
   var g=ctx.createLinearGradient(-r,0,r,0); g.addColorStop(0,col[1]); g.addColorStop(1,col[0]); ctx.fillStyle=g;
@@ -4537,7 +4575,7 @@ function tyPetalFall(ctx,W,H,u,tm,seed,n,alpha,hush){
   for (i=0;i<n;i++){
     var x0=r(), y0=r(), sp=0.028+r()*0.034, ph=r()*6.28, sw=0.5+r()*0.8, sz=(11+r()*11)*u, spin=0.5+r()*0.9;
     var y=(((y0+tm*sp)%1.1)-0.05), x=x0+Math.sin(tm*sw+ph)*0.035;
-    tyPetal(ctx,x*W,y*H,sz,ph+tm*spin,0.45+0.5*Math.abs(Math.cos(tm*spin*1.4+ph)),TY_PETALS[i%4],alpha*(hush?hush(x,y):1));
+    tyPetal(ctx,x*W,y*H,sz,ph+tm*spin,0.45+0.5*Math.abs(Math.cos(tm*spin*1.4+ph)),PETAL_PAL[i%4],alpha*(hush?hush(x,y):1));
   }
 }
 function tyHeartRise(ctx,W,H,u,tm,seed,n,x0,x1,yTop,yBottom,c0,c1,alpha){
@@ -4643,6 +4681,142 @@ function drawFxPetals(ctx,W,H,u,t){
 function drawFxHearts(ctx,W,H,u,t){
   tyHeartRise(ctx,W,H,u,t,881,8,0.06,0.15,0.03,0.98,"#ffc3c9","#d9566f",0.9);
   tyHeartRise(ctx,W,H,u,t,882,8,0.85,0.94,0.03,0.98,"#ffc3c9","#d9566f",0.9);
+}
+
+
+/* ================= anniversary edition (v1.12) ================= */
+/* Covers are painted back layers (img/ann*.webp) plus live effects drawn here:
+   falling rose petals, a shine across the gold rings and gold-foil frame,
+   candle flames and champagne bubbles, shooting stars, the bobbing heart
+   balloon (its own layer), rain on the umbrella street, falling heart leaves. */
+function annRot(cx,cy,ang,x,y){ var c=Math.cos(ang), s=Math.sin(ang); return [cx+x*c-y*s, cy+x*s+y*c]; }
+BDAY_SCENES.annRoseHeart={ animated:true, file:"annRoseHeart", bgColor:"#f6dcd6",
+  fx:function(ctx,W,H,u,tm){
+    tyPetalFall(ctx,W,H,u,tm,1201,18,0.9,function(x,y){ return (x>0.24&&x<0.76&&y>0.36&&y<0.66)?0.12:1; });
+    bdGlints(ctx,u,tm,1202,16,120,260,880,1100,"rgba(255,246,230,1)",15);
+  } };
+BDAY_SCENES.annRings={ animated:true, file:"annRings", bgColor:"#3e1330",
+  fx:function(ctx,W,H,u,tm){
+    nyLayer(ctx,W,H,"annRingsGold");
+    cnyShine(ctx,W,H,u,"annRingsGold",(tm%3.6)/1.5);
+    var tw=Math.max(0,Math.sin(tm*2.3)); sparkle(ctx,312*u,660*u,(26+30*tw*tw)*u,"rgba(255,255,255,1)",0.4+0.6*tw*tw);
+    bdGlints(ctx,u,tm,1211,18,180,560,820,1000,"rgba(255,236,190,1)",16);
+    bdGlints(ctx,u,tm,1212,14,40,60,960,520,"rgba(255,210,225,1)",12);
+  } };
+BDAY_SCENES.annToast={ animated:true, file:"annToast", bgColor:"#2d1716",
+  fx:function(ctx,W,H,u,tm){
+    [[170,785],[255,880],[830,765],[745,890]].forEach(function(p,k){ bdFlame(ctx,p[0]*u,p[1]*u,u,tm,k*1.7+0.4,0.9); });
+    /* bubbles inside the two tilted flutes */
+    [[345,0.19,1221],[655,-0.19,1222]].forEach(function(g){
+      var r=mulberry(g[2]), i;
+      for (i=0;i<14;i++){
+        var lx=(r()-0.5)*48, sp=0.25+r()*0.35, off=r(), p=(tm*sp+off)%1;
+        var ly=-285-p*205, q=annRot(g[0]*u,1110*u,g[1],lx*u,ly*u);
+        ctx.globalAlpha=0.75*(p<0.1?p/0.1:1)*(p>0.9?(1-p)/0.1:1); ctx.fillStyle="#fff8e0";
+        circ(ctx,q[0],q[1],(1.6+r()*2.2)*u);
+      }
+    });
+    ctx.globalAlpha=1;
+    var c=Math.max(0,Math.sin(tm*1.9)); sparkle(ctx,500*u,560*u,(22+30*c*c)*u,"rgba(255,248,220,1)",0.35+0.65*c*c);
+    bdGlints(ctx,u,tm,1223,12,40,120,960,340,"rgba(255,232,170,1)",13);
+  } };
+BDAY_SCENES.annMoon={ animated:true, file:"annMoon", bgColor:"#1c2160",
+  fx:function(ctx,W,H,u,tm){
+    bdGlints(ctx,u,tm,1231,34,20,20,980,980,"rgba(255,250,235,1)",11);
+    /* a shooting star every 4.5 s */
+    var p=(tm%4.5)/1.1;
+    if (p<1){
+      var x0=170*u, y0=170*u, x1=470*u, y1=330*u, x=x0+(x1-x0)*p, y=y0+(y1-y0)*p, a=Math.sin(p*Math.PI);
+      var g=ctx.createLinearGradient(x-150*u,y-80*u,x,y); g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(1,"rgba(255,250,230,"+(0.9*a).toFixed(3)+")");
+      ctx.strokeStyle=g; ctx.lineWidth=3*u; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(x-150*u,y-80*u); ctx.lineTo(x,y); ctx.stroke();
+      sparkle(ctx,x,y,12*u,"rgba(255,255,255,1)",a);
+    }
+    /* fireflies drifting over the hill */
+    var r=mulberry(1232), i;
+    for (i=0;i<16;i++){
+      var fx=(40+r()*920+Math.sin(tm*0.5+i)*22)*u, fy=(1070+r()*280+Math.cos(tm*0.4+i*1.3)*14)*u, fa=0.3+0.7*Math.max(0,Math.sin(tm*1.6+i*2.1));
+      glow(ctx,fx,fy,16*u,"rgba(255,242,168,1)",0.55*fa); ctx.globalAlpha=fa; ctx.fillStyle="#fff6c4"; circ(ctx,fx,fy,2.4*u);
+    }
+    ctx.globalAlpha=1;
+  } };
+BDAY_SCENES.annBalloon={ animated:true, file:"annBalloon", bgColor:"#fbe0c2",
+  fx:function(ctx,W,H,u,tm){
+    var im=nyImg("annBalloonShip");
+    if (im){
+      ctx.save(); ctx.translate(500*u,700*u+Math.sin(tm*1.1)*16*u); ctx.rotate(Math.sin(tm*0.8)*0.03); ctx.translate(-500*u,-700*u);
+      ctx.drawImage(im,0,0,W,H); ctx.restore();
+    }
+    tyHeartRise(ctx,W,H,u,tm,1241,6,0.42,0.58,0.30,0.50,"#ffc3c9","#e0606f",0.85);
+    bdGlints(ctx,u,tm,1242,12,60,200,940,1000,"rgba(255,255,255,1)",14);
+  } };
+BDAY_SCENES.annUmbrella={ animated:true, file:"annUmbrella", bgColor:"#4a5d80",
+  fx:function(ctx,W,H,u,tm){
+    var r=mulberry(1251), i;
+    ctx.save(); ctx.lineCap="round";
+    for (i=0;i<150;i++){
+      var x0=r()*1.1-0.05, sp=1.1+r()*0.6, off=r(), len=(26+r()*30)*u, y=((off+tm*sp)%1.05-0.05)*H, x=(x0-0.08*((off+tm*sp)%1.05))*W;
+      /* drops stop on the umbrella canopy */
+      if (x>250*u&&x<740*u&&y>560*u&&y<1150*u) continue;
+      ctx.strokeStyle="rgba(220,230,255,"+(0.22+r()*0.3).toFixed(3)+")"; ctx.lineWidth=(1.2+r()*1.3)*u;
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-len*0.18,y+len); ctx.stroke();
+    }
+    /* ripples on the wet street */
+    for (i=0;i<14;i++){
+      var rx=(40+r()*920)*u, ry=(1010+r()*370)*u, rp=(tm*0.9+r())%1;
+      ctx.strokeStyle="rgba(220,230,255,"+(0.4*(1-rp)).toFixed(3)+")"; ctx.lineWidth=1.6*u;
+      ctx.beginPath(); ctx.ellipse(rx,ry,(4+30*rp)*u,(1.5+8*rp)*u,0,0,Math.PI*2); ctx.stroke();
+    }
+    /* drips off the umbrella rim */
+    for (i=0;i<6;i++){
+      var dx=(270+i*85)*u, dp=(tm*0.7+i*0.37)%1, dy=(610+Math.abs(i-2.5)*8)*u+dp*dp*540*u;
+      ctx.fillStyle="rgba(225,235,255,"+(0.7*(1-dp)).toFixed(3)+")"; circ(ctx,dx,dy,2.6*u);
+    }
+    ctx.restore();
+    glow(ctx,150*u,676*u,(120+8*Math.sin(tm*3))*u,"rgba(255,217,138,1)",0.18);
+    glow(ctx,860*u,696*u,(120+8*Math.sin(tm*3+1))*u,"rgba(255,217,138,1)",0.18);
+  } };
+BDAY_SCENES.annLovebirds={ animated:true, file:"annLovebirds", bgColor:"#f2b7be",
+  fx:function(ctx,W,H,u,tm){
+    tyHeartRise(ctx,W,H,u,tm,1261,7,0.44,0.56,0.30,0.56,"#ffd0da","#e0506e",0.9);
+    bdGlints(ctx,u,tm,1262,14,60,330,940,1200,"rgba(255,255,255,1)",14);
+  } };
+BDAY_SCENES.annGoldLeaf={ animated:true, file:"annGoldLeaf", bgColor:"#f6efe4",
+  fx:function(ctx,W,H,u,tm){
+    cnyShine(ctx,W,H,u,"annGoldLeafLines",(tm%4.2)/1.8);
+    bdGlints(ctx,u,tm,1271,16,60,60,940,1340,"rgba(222,178,86,1)",14);
+  } };
+BDAY_SCENES.annTree={ animated:true, file:"annTree", bgColor:"#f6efe2",
+  fx:function(ctx,W,H,u,tm){
+    var r=mulberry(1281), i, cols=[["#f7a8b8","#e2546f"],["#ffc7d1","#ef7d95"],["#ef7d95","#d23a5a"]];
+    for (i=0;i<16;i++){
+      var x0=0.2+r()*0.6, y0=0.25+r()*0.35, sp=0.06+r()*0.05, off=r(), ph=r()*6.28, p=(tm*sp+off)%1;
+      var x=(x0+Math.sin(tm*1.1+ph)*0.03+p*0.08)*W, y=(y0+p*(0.88-y0))*H, a=p<0.1?p/0.1:(p>0.85?(1-p)/0.15:1);
+      ctx.save(); ctx.translate(x,y); ctx.rotate(Math.sin(tm*1.7+ph)*0.8);
+      bdHeart(ctx,0,0,(9+r()*7)*u,cols[i%3][0],cols[i%3][1],0.95*a); ctx.restore();
+    }
+    bdGlints(ctx,u,tm,1282,12,160,150,840,860,"rgba(255,255,255,1)",14);
+  } };
+function drawAnnDecorations(ctx,W,H,u){
+  if (state.deco.petals) tyPetalFall(ctx,W,H,u,3.1,1290,30,0.95,function(x,y){ return (x>0.2&&x<0.8&&y>0.05&&y<0.22)?0.3:1; });
+  if (state.deco.hearts){
+    var r=mulberry(1291), i;
+    for (i=0;i<22;i++){
+      var left=i%2===0, x=(left?0.03+r()*0.13:0.84+r()*0.13)*W, y=(0.03+0.94*((i+r()*0.8)/22))*H;
+      bdHeart(ctx,x,y,(11+r()*13)*u,"#ff9fb2","#c41f45",0.92);
+    }
+  }
+}
+/* inner page: a rose posy on the photo ring, a few hearts opposite */
+function drawAnnInnerDecor(ctx,W,H,u,s){
+  var im=nyImg("annPosy");
+  if (im){
+    var k=im.naturalHeight/im.naturalWidth;
+    ctx.save(); ctx.translate(s.x+s.w-70*u,s.y+s.h-80*u); ctx.rotate(-0.25); ctx.drawImage(im,-150*u,-150*u*k,300*u,300*u*k); ctx.restore();
+    ctx.save(); ctx.translate(s.x+80*u,s.y+70*u); ctx.rotate(2.6); ctx.drawImage(im,-95*u,-95*u*k,190*u,190*u*k); ctx.restore();
+  }
+  bdHeart(ctx,W/2,s.y-24*u,22*u,"#ff9fb2","#c41f45",1);
+  bdHeart(ctx,W/2-40*u,s.y-14*u,12*u,"#ffc3c9","#d9566f",0.9);
+  bdHeart(ctx,W/2+40*u,s.y-14*u,12*u,"#ffc3c9","#d9566f",0.9);
 }
 
 
@@ -5726,7 +5900,9 @@ var COVER_TITLE_Y={ wcTree:0.845, pugStocking:0.115, highlandDawn:0.105, penguin
   nyHarbour:0.10, nyRiver:0.10, nyGold:0.13, nyStage:0.10, nySynth:0.115, nyTunnel:0.115, nyClock:0.095, nyNeon:0.115, nyBall:0.565,
   cnyLanterns:0.535, cnyFu:0.835, cnyPacket:0.10, cnyGoat:0.115, cnyPlum:0.575, cnyNight:0.105,
   cnyInk:0.115, cnyWoolly:0.135, cnyGoldGoat:0.115,
-  cnyGoldRam:0.105, cnyGoldFlower:0.10, cnyRedFlow:0.105, cny2027:0.10 };
+  cnyGoldRam:0.105, cnyGoldFlower:0.10, cnyRedFlow:0.105, cny2027:0.10,
+  annRoseHeart:0.45, annRings:0.12, annToast:0.115, annMoon:0.105, annBalloon:0.11, annUmbrella:0.115,
+  annLovebirds:0.12, annGoldLeaf:0.42, annTree:0.905 };
 function renderCover(ctx,W,H,tm){
   var tpl=tplDef(), u=Math.min(W,H)/1000;
   COVER_T=(tm===undefined||tm===null)?(tpl.stillT||1.6):tm;
@@ -5844,11 +6020,12 @@ function renderInner(ctx,W,H,fxTime){
   else if (OCC_ID==="thankyou") drawTyInnerDecor(ctx,W,H,u,s);
   else if (OCC_ID==="newyear") drawNyInnerDecor(ctx,W,H,u,s);
   else if (OCC_ID==="cny") drawCnyInnerDecor(ctx,W,H,u,s);
+  else if (OCC_ID==="anniversary") drawAnnInnerDecor(ctx,W,H,u,s);
   else {
     bow(ctx,W/2,s.y-22*u,0.72*u);
     hollySprig(ctx,s.x+s.w-52*u,s.y+s.h-58*u,0.72,u,777,-0.6);
   }
-  if (OCC_ID!=="thankyou"&&OCC_ID!=="newyear"&&OCC_ID!=="cny") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
+  if (OCC_ID!=="thankyou"&&OCC_ID!=="newyear"&&OCC_ID!=="cny"&&OCC_ID!=="anniversary") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
   /* greetings */
   var ink=OCC.ink, muted=OCC.muted, wine=OCC.inkHead;
   ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -6261,6 +6438,15 @@ SONGS.jasmine={ name:t("song.jasmine"), short:t("song.jasmineShort"), beat:0.50,
   chords:JASMINE_CHORDS, notes:JASMINE_NOTES };
 SONGS.jasmineFest={ name:t("song.jasmineFest"), short:t("song.jasmineFestShort"), beat:0.31, bar:4, style:"bright", bells:"beat",
   chords:JASMINE_CHORDS, notes:JASMINE_NOTES };
+/* ---- anniversary: Bridal Chorus "Here Comes the Bride" (Wagner, Lohengrin, 1850) in C ---- */
+SONGS.bridal={ name:t("song.bridal"), short:t("song.bridalShort"), beat:0.56, bar:4, style:"soft", bells:"chime",
+  chords:[["C",4],["C",4],["G",2],["C",2],["F",4],["G",2],["C",2],["G",4],["C",4],["G",2],["C",2],["G",4],["C",4]], notes:[
+  [0,3],[67,1],
+  [72,1.5],[72,0.5],[72,1],[67,1], [74,1.5],[71,0.5],[72,1],[67,1],
+  [72,1],[77,1.5],[77,0.5],[76,1], [74,1],[72,1],[71,1],[72,1], [74,3],[67,1],
+  [72,1.5],[72,0.5],[72,1],[67,1], [74,1.5],[71,0.5],[72,1],[67,1],
+  [76,1],[74,1],[72,1],[71,1], [72,4]
+]};
 var MUSIC_ORDER=OCC.music;
 var audio={ ctx:null, master:null, timer:null, nextTime:0, index:0, playing:false, muted:false,
   bus:null, verbSend:null, verb:null, verbReturn:null, noiseBuf:null,
@@ -7382,7 +7568,7 @@ function drawVideoParticles(ctx,W,H,parts,t,scene,fade){
     parts.forEach(function(p,k){
       if (k%2) return;
       var y=((p.y + t*p.speed) % 1.08 - 0.04) * H, x=(p.x + Math.sin(t*p.sway+p.phase)*0.02) * W;
-      tyPetal(ctx,x,y,(5+p.r*2.4)*(W/720),t*0.9+p.phase,0.45+0.5*Math.abs(Math.cos(t*1.3+p.phase)),TY_PETALS[k%4],Math.min(1,p.alpha+0.2)*fade);
+      tyPetal(ctx,x,y,(5+p.r*2.4)*(W/720),t*0.9+p.phase,0.45+0.5*Math.abs(Math.cos(t*1.3+p.phase)),PETAL_PAL[k%4],Math.min(1,p.alpha+0.2)*fade);
     });
     return;
   }
@@ -7682,12 +7868,12 @@ function toast(msg,ms){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ el.classList.remove("show"); },ms||2800);
 }
-if (OCC_ID==="birthday" || OCC_ID==="thankyou" || OCC_ID==="newyear" || OCC_ID==="cny"){
+if (OCC_ID==="birthday" || OCC_ID==="thankyou" || OCC_ID==="newyear" || OCC_ID==="cny" || OCC_ID==="anniversary"){
   /* the placeholder photo is a crop of one of the cover paintings */
   sampleImg=document.createElement("canvas"); sampleImg.width=900; sampleImg.height=900;
   (function(){ var sx=sampleImg.getContext("2d"); sx.fillStyle="#fbf3ec"; sx.fillRect(0,0,900,900);
     var im=new Image(); im.onload=function(){ sx.drawImage(im,0,0,900,900); try{ redraw(); }catch(e){} };
-    im.src=ASSET_BASE+({thankyou:"img/tySample.webp",newyear:"img/nySample.webp",cny:"img/cnySample.webp"}[OCC_ID]||"img/bdSample.webp"); })();
+    im.src=ASSET_BASE+({thankyou:"img/tySample.webp",newyear:"img/nySample.webp",cny:"img/cnySample.webp",anniversary:"img/annSample.webp"}[OCC_ID]||"img/bdSample.webp"); })();
 } else makeSample();
 document.getElementById("headlineInput").value=state.headline;
 document.getElementById("messageInput").value=state.message;

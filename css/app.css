@@ -469,6 +469,29 @@
   html[data-occasion="cny"] .modal-backdrop{ background:rgba(40,4,8,.74); }
   html[data-occasion="cny"] .face,
   html[data-occasion="cny"] .record-canvas{ background:#7a0b14; }
+  /* ---------- anniversary theme: deep wine + rose + gold ---------- */
+  html[data-occasion="anniversary"]{
+    --green:#5a1430; --green2:#7a1f3d; --burgundy:#c41f45; --burgundy2:#951733;
+    --cream:#fff6f3; --paper:#fffcfb; --ink:#3a1f2a; --muted:#7a5a64;
+    --gold:#b8873a; --gold2:#eec27a; --line:#f0d8d8;
+    --shadow:0 24px 60px rgba(50,6,24,.38);
+  }
+  html[data-occasion="anniversary"] .hero{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(238,194,122,.28), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(240,106,132,.45), transparent 60%),
+      linear-gradient(160deg, #8a2448 0%, var(--green) 55%, #2a0716 100%);
+  }
+  html[data-occasion="anniversary"] .hero .lede,
+  html[data-occasion="anniversary"] .hero .brand-sub,
+  html[data-occasion="anniversary"] .show-card span{ color:#ffe9ee; }
+  html[data-occasion="anniversary"] .hero .privacy{ color:#f3d3dc; }
+  html[data-occasion="anniversary"] .tpl.selected{ background:#fff0f2; }
+  html[data-occasion="anniversary"] .upload-btn{ background:#fff7f8; }
+  html[data-occasion="anniversary"] .upload-btn.drag{ background:#ffe6eb; }
+  html[data-occasion="anniversary"] .modal-backdrop{ background:rgba(40,4,18,.74); }
+  html[data-occasion="anniversary"] .face,
+  html[data-occasion="anniversary"] .record-canvas{ background:#5a1430; }
   .occ-nav .occ-lang{ margin-left:auto; border-color:rgba(250,245,234,.6); }
   html[lang="en"] .hero h1{ font-family:"Cormorant Garamond","Noto Serif TC",serif; font-weight:700; letter-spacing:0; }
   html[lang="en"] .hero h1{ font-size:clamp(30px,5vw,46px); }

@@ -4,7 +4,7 @@
    most common strings are written once for every occasion.
    Language comes from <html lang>: "en..." -> "en", anything else -> "zh-HK".
    To add a language: copy a block, translate the values, add its pages.
-   To add an occasion: add a block beside "christmas" / "birthday" / "thankyou" / "newyear" / "cny" in each
+   To add an occasion: add a block beside "christmas" / "birthday" / "thankyou" / "newyear" / "cny" / "anniversary" in each
    language and an entry in OCCASIONS (js/app.js). */
 window.GZ_I18N = {
  "zh-HK": {
@@ -535,6 +535,88 @@ window.GZ_I18N = {
    "tpl.cnyWoolly": "水彩綿羊",
    "tpl.cnyGoldGoat": "金線羊頭",
    "groupGoats": "羊羊造型"
+  },
+  "anniversary": {
+   "card": "周年紀念卡",
+   "music": "音樂",
+   "wish": "周年快樂",
+   "filePrefix": "anniversary-card",
+   "defaultHeadline": "周年快樂",
+   "defaultMessage": "多謝你一直喺我身邊，陪我行過每一個平凡同唔平凡嘅日子。周年快樂，未來嘅每一年都想同你一齊過！",
+   "defaultSender": "愛你的阿明",
+   "senderPh": "例如：永遠愛你的阿明",
+   "citySuffix": "",
+   "age": "第幾周年（可選）",
+   "agePh": "例如：10",
+   "ageNote": "填咗就會喺封面加一個周年徽章；留空就唔顯示。",
+   "ageUnit": "周年",
+   "ageUnitRing": "周年",
+   "msgPresetNote": "揀一段即刻填入，之後可以再改：",
+   "msgPresets": [
+    [
+     "老公老婆",
+     "結婚周年快樂！多謝你一直包容我、照顧我，同你一齊嘅每一日都係我最大嘅幸福。下一個十年、廿年，都要繼續拖住手行落去。"
+    ],
+    [
+     "男女朋友",
+     "拍拖周年快樂！由第一次約會到今日，同你一齊嘅每一刻我都記得。多謝你出現喺我嘅生命，愛你！"
+    ],
+    [
+     "爸爸媽媽",
+     "祝爸爸媽媽結婚周年快樂！多謝你哋用愛撐起呢個屋企，你哋係我心目中最好嘅榜樣。祝你哋身體健康、永遠恩愛！"
+    ],
+    [
+     "爺爺嫲嫲",
+     "祝爺爺嫲嫲、公公婆婆金婚快樂！幾十年風雨同路，真係令人好感動。祝你哋福壽綿長、白頭偕老！"
+    ],
+    [
+     "朋友夫婦",
+     "祝你哋結婚周年快樂！睇住你哋一路走嚟，越嚟越甜。祝你哋幸福美滿，得閒一齊食飯慶祝！"
+    ],
+    [
+     "遠距離",
+     "雖然今年唔可以喺你身邊，但我嘅心一直同你一齊。周年快樂，好快見！"
+    ]
+   ],
+   "musicNote": "<strong>打開卡就會自動播放</strong>，合上卡就停。全部都係公有領域樂曲，即時合成編曲。",
+   "musicStylesList": [
+    "卡農 Canon in D：溫柔鋼琴加弦樂，經典婚禮音樂",
+    "婚禮進行曲（華格納）：Here Comes the Bride，莊重溫馨",
+    "友誼萬歲 Auld Lang Syne：細水長流、舊情綿綿",
+    "歡樂頌 Ode to Joy：明亮開朗"
+   ],
+   "footerScript": "Happy Anniversary",
+   "footerLine": "執子之手，與子偕老。",
+   "presets": [
+    "周年快樂",
+    "Happy Anniversary",
+    "愛你每一天",
+    "執子之手，與子偕老",
+    "Forever & Always",
+    "結婚周年快樂"
+   ],
+   "fx.petals": "玫瑰花瓣",
+   "fx.hearts": "愛心上升",
+   "deco.petals": "玫瑰花瓣",
+   "deco.hearts": "愛心",
+   "song.bridal": "婚禮進行曲（華格納）",
+   "song.bridalShort": "婚禮進行曲",
+   "song.canon": "卡農 Canon in D",
+   "song.canonShort": "卡農",
+   "song.auld": "友誼萬歲 Auld Lang Syne",
+   "song.auldShort": "友誼萬歲",
+   "groupRomance": "浪漫心意",
+   "groupStory": "愛情故事",
+   "groupForever": "細水長流",
+   "tpl.annRoseHeart": "玫瑰心花環",
+   "tpl.annRings": "金色對戒",
+   "tpl.annToast": "燭光碰杯",
+   "tpl.annMoon": "月下相依",
+   "tpl.annBalloon": "心形熱氣球",
+   "tpl.annUmbrella": "雨中同傘",
+   "tpl.annLovebirds": "比翼雙飛",
+   "tpl.annGoldLeaf": "金箔花框",
+   "tpl.annTree": "愛心大樹"
   }
  },
  "en": {
@@ -1065,6 +1147,88 @@ window.GZ_I18N = {
    "tpl.cnyWoolly": "Watercolour Sheep",
    "tpl.cnyGoldGoat": "Gold Line Goat",
    "groupGoats": "Goats in many styles"
+  },
+  "anniversary": {
+   "card": "anniversary card",
+   "music": "music",
+   "wish": "Happy Anniversary",
+   "filePrefix": "anniversary-card",
+   "defaultHeadline": "Happy Anniversary",
+   "defaultMessage": "Thank you for walking beside me through every ordinary and extraordinary day. Happy anniversary — here's to every year still to come, together.",
+   "defaultSender": "All my love, Alex",
+   "senderPh": "e.g. Forever yours, Alex",
+   "citySuffix": "",
+   "age": "Which anniversary? (optional)",
+   "agePh": "e.g. 10",
+   "ageNote": "Adds a years badge to the cover; leave it empty to hide it.",
+   "ageUnit": "YRS",
+   "ageUnitRing": "YEARS",
+   "msgPresetNote": "Tap one to fill it in, then edit as you like:",
+   "msgPresets": [
+    [
+     "Husband / wife",
+     "Happy anniversary, my love. Thank you for your patience, your care and your laughter — every day with you is my favourite. Here's to the next ten, twenty, fifty years, hand in hand."
+    ],
+    [
+     "Partner",
+     "Happy anniversary! From our very first date to today, I remember every moment with you. Thank you for coming into my life. I love you!"
+    ],
+    [
+     "Mum & Dad",
+     "Happy anniversary, Mum and Dad! Thank you for building our home with so much love — you are the best example I know. Wishing you good health and many more happy years together."
+    ],
+    [
+     "Grandparents",
+     "Happy golden anniversary! Decades side by side through every storm — you inspire us all. Wishing you good health, happiness and many more years together."
+    ],
+    [
+     "Friends",
+     "Happy anniversary to you both! It's been wonderful watching you grow sweeter every year. Let's get together and celebrate soon!"
+    ],
+    [
+     "Long distance",
+     "I can't be with you this year, but my heart is right beside you. Happy anniversary — see you very soon!"
+    ]
+   ],
+   "musicNote": "<strong>Plays automatically when the card opens</strong> and stops when it closes. All public-domain tunes, arranged live in your browser.",
+   "musicStylesList": [
+    "Canon in D: gentle piano and strings, a wedding classic",
+    "Bridal Chorus (Wagner): Here Comes the Bride, warm and stately",
+    "Auld Lang Syne: for old times and lasting love",
+    "Ode to Joy: bright and cheerful"
+   ],
+   "footerScript": "Happy Anniversary",
+   "footerLine": "To have and to hold, every year.",
+   "presets": [
+    "Happy Anniversary",
+    "Forever & Always",
+    "Love You More",
+    "Still the One",
+    "Here's to Us",
+    "周年快樂"
+   ],
+   "fx.petals": "Rose petals",
+   "fx.hearts": "Rising hearts",
+   "deco.petals": "Rose petals",
+   "deco.hearts": "Hearts",
+   "song.bridal": "Bridal Chorus (Wagner)",
+   "song.bridalShort": "Bridal Chorus",
+   "song.canon": "Canon in D",
+   "song.canonShort": "Canon in D",
+   "song.auld": "Auld Lang Syne",
+   "song.auldShort": "Auld Lang Syne",
+   "groupRomance": "Romance",
+   "groupStory": "Love stories",
+   "groupForever": "Growing together",
+   "tpl.annRoseHeart": "Rose Heart Wreath",
+   "tpl.annRings": "Golden Rings",
+   "tpl.annToast": "Candlelit Toast",
+   "tpl.annMoon": "Under the Moon",
+   "tpl.annBalloon": "Heart Balloon",
+   "tpl.annUmbrella": "Sharing an Umbrella",
+   "tpl.annLovebirds": "Lovebirds",
+   "tpl.annGoldLeaf": "Gold Leaf Frame",
+   "tpl.annTree": "Tree of Hearts"
   }
  }
 };
