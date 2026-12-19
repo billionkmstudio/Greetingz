@@ -327,6 +327,10 @@
   .music-note{ font-size:13px; color:var(--muted); margin:9px 0 0; }
   .sign-wrap{ position:relative; }
   .sign-pad{ display:block; width:100%; aspect-ratio:3/1; background:#fffdf7; border:1.5px dashed rgba(0,0,0,0.28); border-radius:12px; touch-action:none; cursor:crosshair; }
+  .sign-colors .chip{ display:inline-flex; align-items:center; gap:7px; }
+  .swatch{ width:14px; height:14px; border-radius:50%; flex:none; box-shadow:0 0 0 1.5px rgba(255,255,255,0.9), 0 0 0 2.5px rgba(0,0,0,0.18); }
+  .sw-ink{ background:#3a2a2e; } .sw-navy{ background:#1f2f5c; } .sw-wine{ background:#7d1f35; }
+  .sw-gold{ background:linear-gradient(135deg,#9a6f12,#e2bc55 55%,#a0751a); }
   .sign-hint{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:15px; pointer-events:none; opacity:0.7; }
   .music-note strong{ color:var(--burgundy); }
   .music-status{ font-size:13.5px; font-weight:700; color:var(--green2); margin:10px 0 0; min-height:20px; }

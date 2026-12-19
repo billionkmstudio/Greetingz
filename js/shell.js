@@ -124,6 +124,12 @@ window.GZ_shellHTML = function(t, opts){
 '          <button class="btn" id="signClearBtn" type="button" disabled>'+t("signClear")+'</button>'+
 '        </div>'+
 '        <p class="music-note">'+t("signNote")+'</p>'+
+'        <label class="field">'+t("signColor")+'</label>'+
+'        <div class="chips sign-colors" id="signColorChips">'+
+           [["ink","signInk"],["navy","signNavy"],["gold","signGold"],["wine","signWine"]].map(function(c,i){
+             return '<button class="chip" type="button" data-sign-color="'+c[0]+'" aria-pressed="'+(i?"false":"true")+'"><span class="swatch sw-'+c[0]+'"></span>'+t(c[1])+'</button>';
+           }).join("")+
+'        </div>'+
          ageField+
 '        <label class="field">'+t("fontStyle")+'</label>'+
 '        <div class="chips" id="fontChips">'+

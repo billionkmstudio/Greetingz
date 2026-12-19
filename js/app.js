@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.14.0";
+var APP_VERSION="1.14.1";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -273,7 +273,7 @@ var state = {
   message:t("defaultMessage"),
   sender:t("defaultSender"),
   to:"",
-  sign:[],
+  sign:[], signColor:"ink",
   age:"",
   deco:copyDeco(null),
   photos:[], transforms:[freshT(),freshT(),freshT()], activeSlot:0,
@@ -5998,6 +5998,17 @@ function hollyCorner(ctx,x,y,u,fx,fy){
    state.sign = strokes, each an array of [x,y] in pad units (0..1 wide,
    0..1/3 tall). Kept as points, not a bitmap, so it is redrawn sharp at
    any size (preview, PNG, video) and in the occasion's ink colour. */
+var SIGN_COLORS={ navy:"#1f2f5c", gold:"gold", wine:"#7d1f35" };
+/* the colour for the signature; gold is a metallic gradient across the box */
+function signStroke(ctx,x0,y0,x1,y1){
+  var c=state.signColor;
+  if (c==="gold"){
+    var g=ctx.createLinearGradient(x0,y0,x1,y1);
+    g.addColorStop(0,"#9a6f12"); g.addColorStop(0.45,"#c9982e"); g.addColorStop(0.6,"#e2bc55"); g.addColorStop(1,"#a0751a");
+    return g;
+  }
+  return SIGN_COLORS[c]||OCC.ink;
+}
 function signHasInk(){
   for (var i=0;i<state.sign.length;i++) if (state.sign[i].length) return true;
   return false;
@@ -6025,8 +6036,8 @@ function drawSignature(ctx,cx,top,maxW,maxH,color,u){
   var ox=cx-(x0+bw/2)*k, oy=top+maxH/2-(y0+bh/2)*k;
   var map=function(q){ return [ox+q[0]*k, oy+q[1]*k]; };
   ctx.save();
-  ctx.strokeStyle=color; ctx.lineCap="round"; ctx.lineJoin="round";
-  ctx.lineWidth=Math.max(2.2*u,Math.min(5.5*u,k*0.0075));
+  ctx.strokeStyle=signStroke(ctx,ox+x0*k,oy+y0*k,ox+x1*k,oy+y1*k); ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.lineWidth=Math.max(2.8*u,Math.min(6.8*u,k*0.0095));
   for (i=0;i<state.sign.length;i++) if (state.sign[i].length){ signStrokePath(ctx,state.sign[i],map); ctx.stroke(); }
   ctx.restore();
 }
@@ -7416,7 +7427,7 @@ document.getElementById("senderInput").addEventListener("input",function(ev){
   function paint(){
     var w=pad.width, h=pad.height;
     pctx.clearRect(0,0,w,h);
-    pctx.strokeStyle=OCC.ink; pctx.lineCap="round"; pctx.lineJoin="round"; pctx.lineWidth=Math.max(2,w*0.006);
+    pctx.strokeStyle=signStroke(pctx,0,0,w,h); pctx.lineCap="round"; pctx.lineJoin="round"; pctx.lineWidth=Math.max(2.5,w*0.0075);
     var map=function(q){ return [q[0]*w, q[1]*w]; };
     state.sign.forEach(function(st){ if (st.length){ signStrokePath(pctx,st,map); pctx.stroke(); } });
     var ink=signHasInk();
@@ -7448,6 +7459,12 @@ document.getElementById("senderInput").addEventListener("input",function(ev){
   pad.addEventListener("pointercancel",end);
   undoBtn.addEventListener("click",function(){ state.sign.pop(); paint(); changed(); });
   clearBtn.addEventListener("click",function(){ state.sign=[]; paint(); changed(); });
+  document.getElementById("signColorChips").addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-sign-color]"); if (!b) return;
+    state.signColor=b.getAttribute("data-sign-color");
+    Array.prototype.forEach.call(this.children,function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); });
+    paint(); if (signHasInk()) changed();
+  });
   window.addEventListener("resize",size);
   if (window.ResizeObserver) new ResizeObserver(size).observe(pad);
   size();
