@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.12.1";
+var APP_VERSION="1.13.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -272,6 +272,7 @@ var state = {
   headline:t("defaultHeadline"),
   message:t("defaultMessage"),
   sender:t("defaultSender"),
+  to:"",
   age:"",
   deco:copyDeco(null),
   photos:[], transforms:[freshT(),freshT(),freshT()], activeSlot:0,
@@ -307,7 +308,7 @@ var fontWaitKey="";
 function ensureCanvasFonts(){
   if (!document.fonts || !document.fonts.load) return;
   var names=TEMPLATES.map(function(t){ return t.name; }).join("");
-  var text=(state.headline||"")+(state.message||"")+(state.sender||"")+names+t("wish")+t("ageUnit")+"·25 0123456789";
+  var text=(state.headline||"")+(state.to||"")+"：，"+(state.message||"")+(state.sender||"")+names+t("wish")+t("ageUnit")+"·25 0123456789";
   var saved=state.font, specs=[];
   ["script","modern","classic","festive"].forEach(function(f){ state.font=f; specs.push(headlineFont(60)); });
   state.font=saved;
@@ -5856,6 +5857,12 @@ function fitHeadline(ctx,text,maxW,baseSize,u){
   while (ctx.measureText(text).width>maxW && size>26*u){ size-=4*u; ctx.font=headlineFont(size); }
   return size;
 }
+/* "To" line: adds a colon after Chinese, a comma after Latin, unless typed */
+function toText(){
+  var v=(state.to||"").trim(); if (!v) return "";
+  if (/[：:，,。.!！~～…]$/.test(v)) return v;
+  return /[\u3400-\u9fff\uf900-\ufaff]$/.test(v)?v+"：":v+",";
+}
 function wrapText(ctx,text,maxW){
   /* CJK breaks between any two characters; Latin text breaks between words
      (a single word wider than the line still breaks by character). */
@@ -6029,27 +6036,42 @@ function renderInner(ctx,W,H,fxTime){
   /* greetings */
   var ink=OCC.ink, muted=OCC.muted, wine=OCC.inkHead;
   ctx.textAlign="center"; ctx.textBaseline="middle";
-  var curY=932*u;
-  var headline=(state.headline||"").trim();
-  if (headline){
-    var size=fitHeadline(ctx,headline,W-230*u,(state.font==="script"?118:104)*u,u);
-    ctx.font=headlineFont(size); ctx.fillStyle=wine;
-    ctx.fillText(headline,W/2,curY);
-    curY+=size*0.68;
-    ornament(ctx,W/2,curY,u,tpl.accent);
-    curY+=52*u;
+  /* Text block under the photo: headline, ornament, optional "To" line,
+     message, sender. Long messages (or a "To" line) step down through
+     tighter layouts so nothing is cut off; the last resort ends with "…". */
+  var headline=(state.headline||"").trim(), msg=(state.message||"").trim(), sender=(state.sender||"").trim();
+  var toLine=toText(), maxW=W-260*u, bottom=1300*u;
+  var LAYOUTS=[{y:932,hk:1,fs:39,lh:60,max:3},{y:918,hk:0.9,fs:35,lh:53,max:4},{y:908,hk:0.82,fs:32,lh:48,max:5},{y:900,hk:0.76,fs:29,lh:43,max:6}];
+  var L, lines=[], hSize=0, i;
+  for (i=0;i<LAYOUTS.length;i++){
+    L=LAYOUTS[i];
+    if (headline){ hSize=fitHeadline(ctx,headline,W-230*u,(state.font==="script"?118:104)*u*L.hk,u); }
+    ctx.font=bodyFont(L.fs*u,500);
+    lines=msg?wrapText(ctx,msg,maxW):[];
+    var y=L.y*u+(headline?hSize*0.68+(L.hk<1?44:52)*u:0)+(toLine?L.lh*u*0.95:0);
+    var end=y+Math.max(0,Math.min(lines.length,L.max)-1)*L.lh*u+(lines.length?L.lh*u+14*u:0);
+    if (lines.length<=L.max && (!sender||end<=bottom) && (sender||end-L.lh*u<=bottom)) break;
   }
-  var msg=(state.message||"").trim();
-  if (msg){
-    ctx.font=bodyFont(39*u,500); ctx.fillStyle=muted;
-    wrapText(ctx,msg,W-260*u).slice(0,3).forEach(function(line){
-      ctx.fillText(line,W/2,curY); curY+=60*u;
-    });
+  if (lines.length>L.max){ lines=lines.slice(0,L.max); lines[L.max-1]=lines[L.max-1].replace(/.$/,"")+"…"; }
+  var curY=L.y*u;
+  if (headline){
+    ctx.font=headlineFont(hSize); ctx.fillStyle=wine;
+    ctx.fillText(headline,W/2,curY);
+    curY+=hSize*0.68;
+    ornament(ctx,W/2,curY,u,tpl.accent);
+    curY+=(L.hk<1?44:52)*u;
+  }
+  if (toLine){
+    ctx.font=bodyFont(L.fs*u,700); ctx.fillStyle=ink;
+    ctx.fillText(toLine,W/2,curY); curY+=L.lh*u*0.95;
+  }
+  if (lines.length){
+    ctx.font=bodyFont(L.fs*u,500); ctx.fillStyle=muted;
+    lines.forEach(function(line){ ctx.fillText(line,W/2,curY); curY+=L.lh*u; });
     curY+=14*u;
   }
-  var sender=(state.sender||"").trim();
   if (sender){
-    ctx.font=bodyFont(39*u,700); ctx.fillStyle=ink;
+    ctx.font=bodyFont(Math.max(L.fs,33)*u,700); ctx.fillStyle=ink;
     ctx.fillText(sender,W/2,curY);
   }
   /* PNG / spread freeze one frame of the chosen effects */
@@ -7329,6 +7351,9 @@ document.getElementById("headlineInput").addEventListener("input",function(ev){
 });
 document.getElementById("messageInput").addEventListener("input",function(ev){
   state.message=ev.target.value; syncMsgPresets(); showInnerForEdit(); redraw();
+});
+document.getElementById("toInput").addEventListener("input",function(ev){
+  state.to=ev.target.value; showInnerForEdit(); redraw();
 });
 document.getElementById("senderInput").addEventListener("input",function(ev){
   state.sender=ev.target.value; showInnerForEdit(); redraw();
