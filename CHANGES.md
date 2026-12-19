@@ -1,3 +1,12 @@
+# Greetingz v1.15.0
+
+- 匯出短片最後 2 秒，頂部會淡入一個細標籤「用 Greetingz 製作 · greetingz.billionstudio.app」（英文版係 Made with Greetingz），等收到短片嘅人知道去邊度整卡。
+- 新增匿名製卡統計：下載 PNG、分享同匯出短片時，送一次計數去 /api/event（Cloudflare Pages Function），只記日期、卡款、格式同語言，唔記任何內容或識別資料。
+- 新增 /api/stats（要 STATS_KEY），畀 workshub.me 儀表板讀每日數字。
+- 私隱政策加入「匿名製卡統計」一節，更新日期改為 2026 年 12 月 19 日。
+- 設定：要喺 Cloudflare 開一個 D1 資料庫（行 schema.sql），喺 Pages project 綁定做 DB，再加 STATS_KEY secret。未設定之前計數會自動略過，網站照常運作。
+- 版本號 ?v=1.15.0。
+
 # Greetingz v1.14.1
 
 - 簽名筆劃加粗約兩成，手機睇同短片匯出都清楚啲。

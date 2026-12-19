@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.14.1";
+var APP_VERSION="1.15.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -7522,6 +7522,15 @@ function exportCanvas(kind){
 }
 var KIND_LABEL={ cover:t("pageCover"), inner:t("pageInner"), spread:t("kindSpread") };
 var FILE_PREFIX=t("filePrefix");
+/* anonymous card counter: date, card type and format only (see privacy.html).
+   Fire-and-forget; a failure never affects the card. */
+function logCard(kind){
+  try {
+    if (!navigator.sendBeacon || location.protocol!=="https:") return;
+    var lang=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0?"en":"zh";
+    navigator.sendBeacon("/api/event",JSON.stringify({o:OCC_ID,k:kind,l:lang}));
+  } catch(e){}
+}
 var KIND_FILE={ cover:FILE_PREFIX+"-cover.png", inner:FILE_PREFIX+"-inside.png", spread:FILE_PREFIX+"-open.png" };
 var exportBlob=null, exportUrl=null, exportName=FILE_PREFIX+"-open.png", exportKind="spread";
 function setExportStatus(msg){
@@ -7535,6 +7544,7 @@ function openExport(kind){
   c.toBlob(function(blob){
     if (!blob){ toast(tr("imgFail")); return; }
     exportBlob=blob; exportKind=kind;
+    logCard("png-"+kind);
     if (exportUrl) URL.revokeObjectURL(exportUrl);
     exportUrl=URL.createObjectURL(blob);
     exportName=KIND_FILE[kind];
@@ -7596,6 +7606,7 @@ document.getElementById("shareBtn").addEventListener("click",function(){
   exportCanvas("spread").toBlob(function(blob){
     if (!blob){ toast(tr("imgFail")); return; }
     var file=new File([blob],KIND_FILE.spread,{type:"image/png"});
+    logCard("share");
     if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
       navigator.share({files:[file],title:t("wish"),text:state.headline}).then(function(){
         toast(tr("doneShareSpread"),4500);
@@ -7771,6 +7782,24 @@ function drawVideoFrame(ctx,W,H,cover,inner,parts,scene,t){
       ctx.restore();
     }
   }
+  /* small brand tag at the top for the last 2 seconds, so a shared video
+     says where it was made; at the top so it never covers a signature */
+  var tagIn=t-(total-2);
+  if (tagIn>0) drawVideoTag(ctx,W,H,Math.min(1,tagIn/0.5));
+}
+function drawVideoTag(ctx,W,H,alpha){
+  var u=W/720, label=t("madeWith"), fs=17*u;
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.font=bodyFont(fs,700);
+  var tw=ctx.measureText(label).width, pw=tw+36*u, ph=36*u, x=(W-pw)/2, y=14*u;
+  ctx.fillStyle="rgba(12,43,30,0.82)";
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x,y,pw,ph,ph/2); else ctx.rect(x,y,pw,ph);
+  ctx.fill();
+  ctx.fillStyle="#faf5ea"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(label,W/2,y+ph/2+1*u);
+  ctx.restore();
 }
 
 var recording=null;
@@ -7939,6 +7968,7 @@ document.getElementById("recordCancel").addEventListener("click",function(){
 
 function openVideoResult(blob,fmt,musicRecorded){
   videoBlob=blob; videoFmt=fmt;
+  logCard("video");
   videoName=FILE_PREFIX+"."+fmt.ext;
   if (videoUrl) URL.revokeObjectURL(videoUrl);
   videoUrl=URL.createObjectURL(blob);
