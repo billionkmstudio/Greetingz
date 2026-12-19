@@ -4,7 +4,7 @@
    most common strings are written once for every occasion.
    Language comes from <html lang>: "en..." -> "en", anything else -> "zh-HK".
    To add a language: copy a block, translate the values, add its pages.
-   To add an occasion: add a block beside "christmas" / "birthday" / "thankyou" / "newyear" in each
+   To add an occasion: add a block beside "christmas" / "birthday" / "thankyou" / "newyear" / "cny" in each
    language and an entry in OCCASIONS (js/app.js). */
 window.GZ_I18N = {
  "zh-HK": {
@@ -451,6 +451,90 @@ window.GZ_I18N = {
    "tpl.nyClock": "午夜倒數鐘",
    "tpl.nyNeon": "霓虹燈牌",
    "tpl.nyBall": "水晶球派對"
+  },
+  "cny": {
+   "card": "新春卡",
+   "music": "音樂",
+   "wish": "恭喜發財",
+   "filePrefix": "lunar-new-year-card-2027",
+   "defaultHeadline": "恭喜發財",
+   "defaultMessage": "祝你羊年身體健康、萬事如意，新一年三陽開泰、喜氣洋洋！",
+   "defaultSender": "阿明敬賀",
+   "senderPh": "例如：大文一家敬賀",
+   "citySuffix": "",
+   "msgPresetNote": "揀一段即刻填入，之後可以再改：",
+   "msgPresets": [
+    [
+     "長輩",
+     "祝爺爺嫲嫲、公公婆婆身體健康、福壽綿長！羊年得閒多啲飲茶，我哋好掛住你哋。"
+    ],
+    [
+     "家人",
+     "新年快樂！祝屋企人羊年身體健康、出入平安，一家人開開心心、齊齊整整。"
+    ],
+    [
+     "朋友",
+     "恭喜發財！祝你羊年行大運，搵多啲、食好啲、玩得開心，得閒約飲茶！"
+    ],
+    [
+     "同事",
+     "新春愉快！多謝你過去一年嘅幫手，祝你羊年工作順利、步步高升。"
+    ],
+    [
+     "客人",
+     "恭賀新禧！多謝你一直嘅支持，祝你羊年生意興隆、財源廣進，萬事順利。"
+    ],
+    [
+     "遠方",
+     "隔住千山萬水都想同你講聲恭喜發財！祝你羊年身體健康，希望好快可以團聚。"
+    ]
+   ],
+   "musicNote": "<strong>打開卡就會自動播放</strong>，合上卡就停。全部都係公有領域樂曲，即時合成編曲。",
+   "musicStylesList": [
+    "茉莉花・喜慶版：輕快拜年感",
+    "茉莉花・悠揚版：慢板鋼琴加弦樂",
+    "歡樂頌 Ode to Joy：明亮開朗",
+    "卡農 Canon in D：溫柔鋼琴加弦樂"
+   ],
+   "footerScript": "Happy Lunar New Year",
+   "footerLine": "三陽開泰，喜氣洋洋。",
+   "presets": [
+    "恭喜發財",
+    "新年快樂",
+    "羊年大吉",
+    "萬事如意",
+    "三陽開泰",
+    "Happy Lunar New Year"
+   ],
+   "fx.fireworks": "新春煙花",
+   "fx.lanterns": "燈籠搖曳",
+   "fx.petals": "梅花飄落",
+   "deco.lanterns": "燈籠",
+   "deco.plum": "梅花",
+   "deco.clouds": "金色祥雲",
+   "deco.coins": "金錢",
+   "song.jasmine": "茉莉花・悠揚版",
+   "song.jasmineShort": "茉莉花（悠揚）",
+   "song.jasmineFest": "茉莉花・喜慶版",
+   "song.jasmineFestShort": "茉莉花（喜慶）",
+   "song.canon": "卡農 Canon in D",
+   "song.canonShort": "卡農",
+   "groupFestive": "喜慶紅",
+   "groupPaperArt": "水墨・夜景",
+   "tpl.cnyLanterns": "紅燈籠",
+   "tpl.cnyFu": "金福揮春",
+   "tpl.cnyPacket": "利是大吉",
+   "tpl.cnyGoat": "剪紙羊",
+   "tpl.cnyPlum": "梅花報春",
+   "tpl.cnyNight": "新春夜煙花",
+   "tpl.cnyGoldRam": "金線行羊",
+   "tpl.cnyGoldFlower": "金羊花紋",
+   "tpl.cnyRedFlow": "紅韻羊頭",
+   "tpl.cny2027": "金字 2027",
+   "tpl.cnyInk": "水墨山羊",
+   "tpl.cnyWoolly": "水彩綿羊",
+   "tpl.cnyGoldGoat": "金線羊頭",
+   "groupGoats": "羊羊造型"
   }
  },
  "en": {
@@ -897,6 +981,90 @@ window.GZ_I18N = {
    "tpl.nyClock": "Midnight Clock",
    "tpl.nyNeon": "Neon Sign",
    "tpl.nyBall": "Mirror Ball Party"
+  },
+  "cny": {
+   "card": "Lunar New Year card",
+   "music": "music",
+   "wish": "Happy Lunar New Year",
+   "filePrefix": "lunar-new-year-card-2027",
+   "defaultHeadline": "Happy Lunar New Year",
+   "defaultMessage": "Wishing you good health, happiness and good fortune in the Year of the Goat!",
+   "defaultSender": "With love, Alex",
+   "senderPh": "e.g. With love, the Wongs",
+   "citySuffix": "",
+   "msgPresetNote": "Tap one to fill it in, then edit as you like:",
+   "msgPresets": [
+    [
+     "Grandparents",
+     "Wishing you good health and a long, happy life. We miss you — let's have dim sum together soon!"
+    ],
+    [
+     "Family",
+     "Happy Lunar New Year! Wishing our family health, safety and lots of happy times together in the Year of the Goat."
+    ],
+    [
+     "Friend",
+     "Gong Hei Fat Choy! May the Year of the Goat bring you luck, good food and great times. Let's catch up soon!"
+    ],
+    [
+     "Colleague",
+     "Happy Lunar New Year! Thank you for your help this past year — wishing you success in the Year of the Goat."
+    ],
+    [
+     "Customer",
+     "Happy Lunar New Year! Thank you for your support. Wishing you prosperity and a smooth year ahead."
+    ],
+    [
+     "Far away",
+     "Even from far away, I wanted to wish you Gong Hei Fat Choy! Stay well — I hope we can celebrate together soon."
+    ]
+   ],
+   "musicNote": "<strong>Plays automatically when the card opens</strong> and stops when it closes. All public-domain tunes, arranged live in your browser.",
+   "musicStylesList": [
+    "Jasmine Flower · Festive: bright and bouncy",
+    "Jasmine Flower · Gentle: slow piano and strings",
+    "Ode to Joy: bright and cheerful",
+    "Canon in D: gentle piano and strings"
+   ],
+   "footerScript": "Happy Lunar New Year",
+   "footerLine": "Good fortune and joy in the Year of the Goat.",
+   "presets": [
+    "Happy Lunar New Year",
+    "Gong Hei Fat Choy",
+    "恭喜發財",
+    "Year of the Goat",
+    "Good Fortune",
+    "新年快樂"
+   ],
+   "fx.fireworks": "Fireworks",
+   "fx.lanterns": "Swinging lanterns",
+   "fx.petals": "Plum petals",
+   "deco.lanterns": "Lanterns",
+   "deco.plum": "Plum blossom",
+   "deco.clouds": "Gold clouds",
+   "deco.coins": "Gold coins",
+   "song.jasmine": "Jasmine Flower · Gentle",
+   "song.jasmineShort": "Jasmine (gentle)",
+   "song.jasmineFest": "Jasmine Flower · Festive",
+   "song.jasmineFestShort": "Jasmine (festive)",
+   "song.canon": "Canon in D",
+   "song.canonShort": "Canon in D",
+   "groupFestive": "Festive red",
+   "groupPaperArt": "Ink & night",
+   "tpl.cnyLanterns": "Red Lanterns",
+   "tpl.cnyFu": "Golden Fu",
+   "tpl.cnyPacket": "Lucky Red Packet",
+   "tpl.cnyGoat": "Paper-cut Goat",
+   "tpl.cnyPlum": "Plum Blossom",
+   "tpl.cnyNight": "Spring Night Fireworks",
+   "tpl.cnyGoldRam": "Golden Line Ram",
+   "tpl.cnyGoldFlower": "Golden Flower Ram",
+   "tpl.cnyRedFlow": "Flowing Red Ram",
+   "tpl.cny2027": "Golden 2027",
+   "tpl.cnyInk": "Ink-wash Goat",
+   "tpl.cnyWoolly": "Watercolour Sheep",
+   "tpl.cnyGoldGoat": "Gold Line Goat",
+   "groupGoats": "Goats in many styles"
   }
  }
 };

@@ -129,6 +129,37 @@ var TEMPLATES_NY = [
     text:"#fff6e6", sub:"#f0d8ff", accent:"#ffd166", deco:NY_DECO }
 ];
 
+/* ---- lunar new year covers (v1.10): Year of the Goat 2027, img/cny*.webp ---- */
+var CNY_DECO={lanterns:false,plum:false,clouds:false,coins:false};
+var TEMPLATES_CNY = [
+  { id:"cnyLanterns", name:t("tpl.cnyLanterns"), group:"festive", scene:"cnyLanterns", layout:"arch", font:"script", animated:true, stillT:1.2,
+    text:"#ffe9b0", sub:"#ffd9a8", accent:"#f2c55c", deco:CNY_DECO },
+  { id:"cnyFu", name:t("tpl.cnyFu"), group:"festive", scene:"cnyFu", layout:"arch", font:"script", animated:true, stillT:1.0,
+    text:"#ffe39a", sub:"#ffd9a8", accent:"#f2c55c", deco:CNY_DECO },
+  { id:"cnyPacket", name:t("tpl.cnyPacket"), group:"festive", scene:"cnyPacket", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.4,
+    text:"#b3202a", sub:"#8a5a3c", accent:"#c9902e", deco:CNY_DECO },
+  { id:"cnyGoldRam", name:t("tpl.cnyGoldRam"), group:"goats", scene:"cnyGoldRam", layout:"arch", font:"script", animated:true, stillT:1.1,
+    text:"#f6d88f", sub:"#ffd9a8", accent:"#f2c55c", deco:CNY_DECO },
+  { id:"cnyGoldFlower", name:t("tpl.cnyGoldFlower"), group:"goats", scene:"cnyGoldFlower", layout:"arch", font:"script", animated:true, stillT:1.3,
+    text:"#ffe39a", sub:"#ffd9a8", accent:"#f2c55c", deco:CNY_DECO },
+  { id:"cnyRedFlow", name:t("tpl.cnyRedFlow"), group:"goats", scene:"cnyRedFlow", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.2,
+    text:"#c8161f", sub:"#8a4a3a", accent:"#ff6a3d", deco:CNY_DECO },
+  { id:"cny2027", name:t("tpl.cny2027"), group:"goats", scene:"cny2027", layout:"arch", font:"script", animated:true, stillT:1.6,
+    text:"#ffe39a", sub:"#ffd9a8", accent:"#f2c55c", deco:CNY_DECO },
+  { id:"cnyInk", name:t("tpl.cnyInk"), group:"goats", scene:"cnyInk", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.5,
+    text:"#2a2522", sub:"#5c544c", accent:"#c0262d", deco:CNY_DECO },
+  { id:"cnyWoolly", name:t("tpl.cnyWoolly"), group:"goats", scene:"cnyWoolly", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:0.7,
+    text:"#c2414f", sub:"#5f7f4e", accent:"#e9b443", deco:CNY_DECO },
+  { id:"cnyGoldGoat", name:t("tpl.cnyGoldGoat"), group:"goats", scene:"cnyGoldGoat", layout:"arch", font:"script", animated:true, stillT:1.2,
+    text:"#f6d88f", sub:"#e9d6b0", accent:"#e8b85a", deco:CNY_DECO },
+  { id:"cnyGoat", name:t("tpl.cnyGoat"), group:"goats", scene:"cnyGoat", layout:"arch", font:"script", animated:true, stillT:1.6,
+    text:"#ffe9b0", sub:"#ffd9a8", accent:"#f2c55c", deco:CNY_DECO },
+  { id:"cnyPlum", name:t("tpl.cnyPlum"), group:"art", scene:"cnyPlum", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:2.0,
+    text:"#a3202c", sub:"#6e5444", accent:"#c42239", deco:CNY_DECO },
+  { id:"cnyNight", name:t("tpl.cnyNight"), group:"art", scene:"cnyNight", layout:"arch", font:"script", animated:true, stillT:2.1,
+    text:"#ffe9c0", sub:"#ffd0c4", accent:"#f2b544", deco:CNY_DECO }
+];
+
 /* Everything that differs between occasions. To add one (e.g. Valentine's):
    add its templates + scenes, an entry here, a strings block in js/i18n.js,
    and a page shell like birthday.html with data-occasion set. */
@@ -176,11 +207,22 @@ var OCCASIONS={
     fxOn:["fireworks"],
     deco:[{key:"bursts",label:t("deco.bursts")},{key:"confetti",label:t("deco.confetti")},{key:"stars",label:t("deco.stars")},{key:"streamers",label:t("deco.streamers")}],
     ageField:false, flipBg:["#2a1d5c","#151338","#07061a"], inkHead:"#a3246e", ink:"#241f40", muted:"#625d7e", particles:"sparks"
+  },
+  cny:{
+    templates:TEMPLATES_CNY, defaultTpl:"cnyLanterns",
+    groups:[{ key:"goats", title:t("groupGoats") },{ key:"festive", title:t("groupFestive") },{ key:"art", title:t("groupPaperArt") }],
+    showcase:[["cnyFu"],["cnyLanterns"],["cnyGoldFlower"]],
+    presets:t("presets"), msgPresets:t("msgPresets"),
+    music:["jasmine","jasmineFest","ode","canon","none"], defaultMusic:"jasmineFest",
+    fx:[{key:"fireworks",label:t("fx.fireworks")},{key:"lanterns",label:t("fx.lanterns")},{key:"petals",label:t("fx.petals")},{key:"stars",label:t("fx.stars")}],
+    fxOn:["lanterns"],
+    deco:[{key:"lanterns",label:t("deco.lanterns")},{key:"plum",label:t("deco.plum")},{key:"clouds",label:t("deco.clouds")},{key:"coins",label:t("deco.coins")}],
+    ageField:false, flipBg:["#a3141e","#7a0b14","#3a050a"], inkHead:"#b3202a", ink:"#3a1d14", muted:"#7a5a48", particles:"sparks"
   }
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.9.0";
+var APP_VERSION="1.11.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -3563,6 +3605,7 @@ function drawDecorations(ctx,W,H){
   if (OCC_ID==="birthday") drawBdayDecorations(ctx,W,H,u);
   if (OCC_ID==="thankyou") drawTyDecorations(ctx,W,H,u);
   if (OCC_ID==="newyear") drawNyDecorations(ctx,W,H,u);
+  if (OCC_ID==="cny") drawCnyDecorations(ctx,W,H,u);
   if (state.deco.baubles){
     rnd=mulberry(71);
     var cols=[["#e05260","#8c1220"],["#f2c14e","#a97c1f"],["#3fa7a0","#14524e"],["#e8e3d5","#a89f88"],["#b01e28","#5d0a14"]];
@@ -5067,7 +5110,7 @@ function drawNyInnerDecor(ctx,W,H,u,s){
 function nyInnerHush(x,y){ return (y>0.58&&y<0.84)?0.2:1; }
 function drawFxFireworks(ctx,W,H,u,t){
   /* the inner page is light paper, so draw solid colours instead of adding light */
-  var cols=[["#e0447e"],["#e0a228"],["#2aa7d6"],["#8a5cd6"],["#18b38a"]];
+  var cols=OCC_ID==="cny"?[["#d62a2a"],["#e0a228"],["#e0602a"],["#c8161f"],["#d9a441"]]:[["#e0447e"],["#e0a228"],["#2aa7d6"],["#8a5cd6"],["#18b38a"]];
   nyFireworks(ctx,W,H,u,t,{ seed:41, n:3, P:2.8, x0:0.05, x1:0.13, y0:0.06, y1:0.92, rmin:50, rmax:72, cols:cols, flat:true, hush:nyInnerHush });
   nyFireworks(ctx,W,H,u,t+1.4,{ seed:42, n:3, P:2.8, x0:0.87, x1:0.95, y0:0.06, y1:0.92, rmin:50, rmax:72, cols:cols, flat:true, hush:nyInnerHush });
 }
@@ -5083,6 +5126,298 @@ function drawFxLasers(ctx,W,H,u,t){
   ctx.globalAlpha=0.7; ctx.fillStyle="#e0309a"; ctx.fillRect(60*u,45*u,W-120*u,2*u);
   glow(ctx,x,46*u,26*u,"rgba(224,48,154,1)",0.8); ctx.fillStyle="#ffffff"; ctx.globalAlpha=1; circ(ctx,x,46*u,3*u);
   ctx.restore();
+}
+
+/* ================= lunar new year edition (v1.10) ================= */
+/* 2027 is the Year of the Goat (丁未). Covers are painted back layers
+   (img/cny*.webp, drawn as original paper-cut / ink artwork) plus live
+   effects: swaying lanterns, a shine across the gold 福, plum petals,
+   red-and-gold fireworks, tumbling coins. */
+var CNY_GOLD=[["#f2b544","#fff1c4"],["#ffd98a","#ffffff"],["#e8a33a","#ffe7b0"]];
+var CNY_FIRE=[["#ff3b3b","#ffd0c4"],["#f2b544","#fff1c4"],["#ff7a3d","#ffe0c2"],["#ffd98a","#ffffff"]];
+var CNY_PLUM=[["#f7b8c4","#d9344a"],["#fbd0d8","#e2536a"],["#ffe1e6","#ec7a8c"],["#f39aab","#c42239"]];
+/* a red silk lantern hanging from (x,y): cord, gold caps, ribs, tassel.
+   r = body radius; sway = angle in radians about the hanging point. */
+function cnyLantern(ctx,x,y,cord,r,u,sway,tm,ph,fu){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(sway||0);
+  ctx.strokeStyle="#d9a441"; ctx.lineWidth=Math.max(1.2,2.4*u*(r/(100*u)));
+  ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,cord); ctx.stroke();
+  var cy=cord+r*0.92+r*0.16, flick=0.85+0.15*Math.sin((tm||0)*7+(ph||0))*Math.sin((tm||0)*3.1+(ph||0)*2);
+  glow(ctx,0,cy,r*2.6,"rgba(255,140,70,1)",0.32*flick);
+  /* caps */
+  ctx.fillStyle="#e0a93e";
+  rr(ctx,-r*0.46,cord,r*0.92,r*0.22,r*0.05); ctx.fill();
+  rr(ctx,-r*0.46,cy+r*0.72,r*0.92,r*0.22,r*0.05); ctx.fill();
+  /* body */
+  ctx.save(); ctx.translate(0,cy); ctx.scale(1,0.86);
+  var g=ctx.createRadialGradient(-r*0.22,-r*0.2,r*0.05,0,0,r);
+  g.addColorStop(0,"rgb(255,"+Math.round(170+30*flick)+",110)"); g.addColorStop(0.5,"#e3262e"); g.addColorStop(1,"#7e0a13");
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2); ctx.fill();
+  /* ribs */
+  ctx.strokeStyle="rgba(120,10,18,0.55)"; ctx.lineWidth=Math.max(1,2*u*(r/(100*u)));
+  [0.33,0.66].forEach(function(k){ ctx.beginPath(); ctx.ellipse(0,0,r*k,r,0,0,Math.PI*2); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(0,r); ctx.stroke();
+  ctx.restore();
+  if (fu){
+    ctx.fillStyle="#f6d27a"; ctx.globalAlpha=0.95; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font=Math.round(r*0.95)+"px 'Ma Shan Zheng','Noto Serif TC',serif"; ctx.fillText("福",0,cy+r*0.04);
+    ctx.globalAlpha=1;
+  }
+  /* tassel, swinging a little behind the body */
+  var ty=cy+r*0.94, tw=Math.sin((tm||0)*1.6+(ph||0))*0.12;
+  ctx.save(); ctx.translate(0,ty); ctx.rotate(tw);
+  ctx.fillStyle="#e0a93e"; circ(ctx,0,r*0.08,r*0.09);
+  ctx.strokeStyle="#c8161f"; ctx.lineWidth=Math.max(1,2.2*u*(r/(100*u)));
+  for (var i=-4;i<=4;i++){ ctx.beginPath(); ctx.moveTo(i*r*0.02,r*0.14); ctx.lineTo(i*r*0.045,r*0.95); ctx.stroke(); }
+  ctx.fillStyle="#e0a93e"; ctx.fillRect(-r*0.11,r*0.14,r*0.22,r*0.1);
+  ctx.restore();
+  ctx.restore();
+}
+/* gold flakes drifting down */
+function cnyGlitter(ctx,W,H,u,tm,seed,n,hush){
+  var r=mulberry(seed), i;
+  for (i=0;i<n;i++){
+    var x0=r(), sp=0.035+r()*0.05, ph=r()*6.28, y=((r()+tm*sp)%1.05)*H, x=(x0+Math.sin(tm*0.8+ph)*0.015)*W;
+    var tw=0.4+0.6*Math.max(0,Math.sin(tm*5+ph*3)), h=hush?hush(x/W,y/H):1;
+    ctx.globalAlpha=tw*0.9*h; ctx.fillStyle=i%3?"#f6d58e":"#fff6dc"; circ(ctx,x,y,(1.4+r()*1.8)*u);
+  }
+  ctx.globalAlpha=1;
+}
+/* a square-holed gold coin seen at an angle (spin = cos of its turn) */
+function cnyCoin(ctx,x,y,r,spin,a){
+  ctx.save(); ctx.translate(x,y); ctx.scale(Math.max(0.08,Math.abs(spin)),1); ctx.globalAlpha=a===undefined?1:a;
+  var g=ctx.createLinearGradient(-r,-r,r,r); g.addColorStop(0,"#fff0b8"); g.addColorStop(0.45,"#f2c55c"); g.addColorStop(1,"#c98a24");
+  ctx.fillStyle=g; circ(ctx,0,0,r);
+  ctx.strokeStyle="#b8801f"; ctx.lineWidth=r*0.07; ctx.beginPath(); ctx.arc(0,0,r*0.82,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle="#8a5a12"; ctx.fillRect(-r*0.24,-r*0.24,r*0.48,r*0.48);
+  ctx.fillStyle="#fbe7a8"; ctx.fillRect(-r*0.17,-r*0.17,r*0.34,r*0.34);
+  ctx.restore();
+}
+/* sweep a soft shine across a transparent layer (only where it is painted) */
+var CNY_SHINE=null;
+function cnyShine(ctx,W,H,u,name,p){
+  var im=nyImg(name); if (!im||p<0||p>1) return;
+  if (!CNY_SHINE||CNY_SHINE.width!==W||CNY_SHINE.height!==H){ CNY_SHINE=document.createElement("canvas"); CNY_SHINE.width=W; CNY_SHINE.height=H; }
+  var s=CNY_SHINE.getContext("2d"); s.clearRect(0,0,W,H);
+  s.globalCompositeOperation="source-over"; s.drawImage(im,0,0,W,H);
+  s.globalCompositeOperation="source-in";
+  var x=(-250+p*1500)*u, g=s.createLinearGradient(x-110*u,x*0.4-60*u,x+110*u,x*0.4+60*u);
+  g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(0.5,"rgba(255,250,228,0.9)"); g.addColorStop(1,"rgba(255,255,255,0)");
+  s.fillStyle=g; s.fillRect(0,0,W,H);
+  ctx.save(); ctx.globalCompositeOperation="lighter"; ctx.drawImage(CNY_SHINE,0,0); ctx.restore();
+}
+/* plum petals: drift + tumble */
+function cnyPetals(ctx,W,H,u,tm,seed,n,alpha,hush){
+  var r=mulberry(seed), i;
+  for (i=0;i<n;i++){
+    var x0=r(), y0=r(), sp=0.03+r()*0.035, ph=r()*6.28, sw=0.5+r()*0.8, sz=(9+r()*9)*u, spin=0.5+r()*0.9, col=CNY_PLUM[i%4];
+    var y=((y0+tm*sp)%1.1-0.05)*H, x=(x0+Math.sin(tm*sw+ph)*0.03+tm*0.006)%1*W;
+    var h=hush?hush(x/W,y/H):1;
+    tyPetal(ctx,x,y,sz,tm*spin+ph,0.35+0.6*Math.abs(Math.cos(tm*1.3+ph)),col,alpha*h);
+  }
+}
+
+/* 1. lanterns: three big lanterns sway from a gold beam above layered clouds */
+BDAY_SCENES.cnyLanterns={ animated:true, file:"cnyLanterns", bgColor:"#7a0b14",
+  fx:function(ctx,W,H,u,tm){
+    [[205,190,98,0.0,false],[500,250,128,1.7,true],[795,170,92,3.1,false]].forEach(function(l){
+      var sway=Math.sin(tm*1.05+l[3])*0.055+Math.sin(tm*2.3+l[3]*2)*0.012;
+      cnyLantern(ctx,l[0]*u,74*u,l[1]*u,l[2]*u,u,sway,tm,l[3],l[4]);
+    });
+    bdGlints(ctx,u,tm,701,16,60,620,940,1060,"rgba(255,232,170,1)",18);
+    cnyGlitter(ctx,W,H,u,tm,703,34,function(x,y){ return y>0.78?0.3:1; });
+  } };
+/* 2. paper-cut goat in a scalloped medallion */
+BDAY_SCENES.cnyGoat={ animated:true, file:"cnyGoat", bgColor:"#8a0f18",
+  fx:function(ctx,W,H,u,tm){
+    /* a slow warm light turning around the medallion */
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    var a=tm*0.55; glow(ctx,(500+Math.cos(a)*385)*u,(790+Math.sin(a)*385)*u,90*u,"rgba(255,226,150,1)",0.45);
+    ctx.restore();
+    bdGlints(ctx,u,tm,711,14,60,330,940,1340,"rgba(255,238,190,1)",20);
+    bdGlints(ctx,u,tm,712,6,330,560,700,960,"rgba(214,160,60,1)",14);
+    cnyGlitter(ctx,W,H,u,tm,713,26,function(x,y){ var dx=x-0.5, dy=(y-0.564)*1.4; return dx*dx+dy*dy<0.15?0:1; });
+  } };
+/* 3. gold 福 on a red diamond: shine sweeps across, gold falls */
+BDAY_SCENES.cnyFu={ animated:true, file:"cnyFu", bgColor:"#6a0910",
+  fx:function(ctx,W,H,u,tm){
+    nyLayer(ctx,W,H,"cnyFuMark");
+    cnyShine(ctx,W,H,u,"cnyFuMark",(tm%3.8)/1.5);
+    glow(ctx,500*u,600*u,430*u,"rgba(255,200,120,1)",0.07+0.05*Math.sin(tm*1.6));
+    bdGlints(ctx,u,tm,721,18,80,200,920,1060,"rgba(255,240,200,1)",18);
+    cnyGlitter(ctx,W,H,u,tm,723,40);
+  } };
+/* 4. ink plum branch, red sun, seal: petals drift down */
+BDAY_SCENES.cnyPlum={ animated:true, file:"cnyPlum", bgColor:"#f8efdf",
+  fx:function(ctx,W,H,u,tm){
+    cnyPetals(ctx,W,H,u,tm,731,22,0.9,function(x,y){ return (y>0.5&&y<0.66&&x>0.12&&x<0.88)?0.35:1; });
+    bdGlints(ctx,u,tm,732,8,90,40,860,520,"rgba(222,170,80,1)",14);
+  } };
+/* 5. spring night: red & gold fireworks over pagoda roofs, lantern string flickers */
+var CNY_STRING=null;
+BDAY_SCENES.cnyNight={ animated:true, file:"cnyNight", bgColor:"#120818",
+  fx:function(ctx,W,H,u,tm){
+    ctx.save(); ctx.beginPath(); ctx.rect(0,0,W,960*u); ctx.clip();
+    nyFireworks(ctx,W,H,u,tm,{ seed:741, n:5, P:3.3, x0:0.12, x1:0.88, y0:0.2, y1:0.45, launchY:1000, rmin:110, rmax:210, cols:CNY_FIRE,
+      hush:function(x,y){ return y<0.24?0.55:1; } });
+    ctx.restore();
+    if (!CNY_STRING){ CNY_STRING=[]; for (var i=0;i<9;i++){ var t=(i+0.5)/9, q=1-t;
+      CNY_STRING.push([q*q*q*-20+3*q*q*t*300+3*q*t*t*700+t*t*t*1020, q*q*q*1120+3*q*q*t*1230+3*q*t*t*1230+t*t*t*1120+26]); } }
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    CNY_STRING.forEach(function(p,k){
+      var f=0.55+0.45*Math.sin(tm*5+k*1.9)*Math.sin(tm*2.3+k);
+      glow(ctx,p[0]*u,p[1]*u,70*u,"rgba(255,120,60,1)",0.25+0.2*f);
+    });
+    ctx.restore();
+  } };
+/* 6. red packet: medallion glows, coins tumble down past it */
+BDAY_SCENES.cnyPacket={ animated:true, file:"cnyPacket", bgColor:"#f6e3c8",
+  fx:function(ctx,W,H,u,tm){
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    glow(ctx,500*u,660*u,150*u,"rgba(255,214,120,1)",0.18+0.14*Math.sin(tm*2));
+    ctx.restore();
+    var r=mulberry(751), i;
+    for (i=0;i<9;i++){
+      var x=(0.08+r()*0.84)*W, sp=0.09+r()*0.06, ph=r(), rad=(16+r()*14)*u, y=((ph+tm*sp)%1.15-0.08)*H;
+      if (x>270*u&&x<730*u&&y>400*u&&y<1120*u) continue; /* stays clear of the packet */
+      cnyCoin(ctx,x,y,rad,Math.cos(tm*(2+r()*2)+ph*6),0.95);
+    }
+    bdGlints(ctx,u,tm,752,12,300,420,700,1100,"rgba(255,236,170,1)",18);
+  } };
+
+/* ---- v1.11: more goats — gold line ram, gold flower ram, flowing red ram, gold 2027, ink wash, watercolour sheep, gold line head ---- */
+/* gold line ram walking on red: lines drawn live so a shine can run along them */
+BDAY_SCENES.cnyGoldRam={ animated:true, file:"cnyGoldRam", bgColor:"#6a0810",
+  fx:function(ctx,W,H,u,tm){
+    nyLayer(ctx,W,H,"cnyGoldRamLines");
+    cnyShine(ctx,W,H,u,"cnyGoldRamLines",(tm%4.0)/1.7);
+    bdGlints(ctx,u,tm,801,16,60,300,940,1300,"rgba(255,236,180,1)",18);
+    cnyGlitter(ctx,W,H,u,tm,802,26);
+  } };
+/* gold ram silhouette patterned with flowers, paper chrysanthemums behind */
+BDAY_SCENES.cnyGoldFlower={ animated:true, file:"cnyGoldFlower", bgColor:"#8a0f18",
+  fx:function(ctx,W,H,u,tm){
+    cnyShine(ctx,W,H,u,"cnyGoldFlowerGoat",(tm%3.8)/1.6);
+    bdGlints(ctx,u,tm,811,10,260,480,860,1060,"rgba(255,246,214,1)",18);
+    cnyGlitter(ctx,W,H,u,tm,812,30);
+  } };
+/* flowing red ram head: silk ribbons ripple, warm light drifts */
+BDAY_SCENES.cnyRedFlow={ animated:true, file:"cnyRedFlow", bgColor:"#ffeadb",
+  fx:function(ctx,W,H,u,tm){
+    ctx.save(); ctx.lineCap="round";
+    for (var k=0;k<4;k++){
+      ctx.strokeStyle=k%2?"rgba(255,236,200,0.55)":"rgba(255,255,255,0.45)"; ctx.lineWidth=(3-k*0.4)*u;
+      ctx.beginPath();
+      for (var x=-20;x<=1020;x+=20){
+        var y=1080+k*55+42*Math.sin(x/170+tm*0.9+k*1.3)+10*Math.sin(x/60-tm*1.7);
+        if (x===-20) ctx.moveTo(x*u,y*u); else ctx.lineTo(x*u,y*u);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation="lighter";
+    glow(ctx,(640+Math.sin(tm*0.5)*60)*u,(560+Math.cos(tm*0.4)*40)*u,300*u,"rgba(255,170,120,1)",0.10);
+    ctx.restore();
+    cnyPetals(ctx,W,H,u,tm,821,10,0.8);
+    bdGlints(ctx,u,tm,822,8,560,380,940,860,"rgba(255,255,255,1)",16);
+  } };
+/* brush-gold 2027 with a little gold ram on the zero */
+BDAY_SCENES.cny2027={ animated:true, file:"cny2027", bgColor:"#7a0b14",
+  fx:function(ctx,W,H,u,tm){
+    nyFireworks(ctx,W,H,u,tm,{ seed:831, n:3, P:3.8, x0:0.15, x1:0.85, y0:0.2, y1:0.3, rmin:90, rmax:150, cols:CNY_GOLD, willow:true,
+      hush:function(){ return 0.75; } });
+    cnyShine(ctx,W,H,u,"cny2027Gold",(tm%4.0)/1.6);
+    bdGlints(ctx,u,tm,832,14,150,560,860,1180,"rgba(255,246,214,1)",18);
+    cnyGlitter(ctx,W,H,u,tm,833,34);
+  } };
+/* ink wash: mist drifts across, a few red plum petals */
+BDAY_SCENES.cnyInk={ animated:true, file:"cnyInk", bgColor:"#f3ecdd",
+  fx:function(ctx,W,H,u,tm){
+    for (var k=0;k<3;k++){
+      var y=(760+k*170)*u, x=((tm*(14+k*6)+k*380)%1600-300)*u;
+      var g=ctx.createRadialGradient(x,y,10*u,x,y,320*u);
+      g.addColorStop(0,"rgba(250,247,238,0.55)"); g.addColorStop(1,"rgba(250,247,238,0)");
+      ctx.save(); ctx.translate(x,y); ctx.scale(1,0.28); ctx.translate(-x,-y);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,320*u,0,Math.PI*2); ctx.fill(); ctx.restore();
+    }
+    cnyPetals(ctx,W,H,u,tm,771,8,0.8);
+  } };
+/* watercolour sheep: clouds drift, the bell glints, petals flutter */
+BDAY_SCENES.cnyWoolly={ animated:true, file:"cnyWoolly", bgColor:"#fbf2e6",
+  fx:function(ctx,W,H,u,tm){
+    [[0.0,330,1.0,9],[0.45,470,0.75,13],[0.8,250,0.6,7]].forEach(function(c){
+      var x=((c[0]+tm*c[3]/1400)%1.3-0.15)*W, y=c[1]*u, s=c[2]*u;
+      ctx.save(); ctx.globalAlpha=0.75; ctx.fillStyle="#ffffff";
+      ctx.beginPath(); ctx.arc(x,y,48*s,0,Math.PI*2); ctx.arc(x+58*s,y-18*s,62*s,0,Math.PI*2); ctx.arc(x+124*s,y+4*s,44*s,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    });
+    var a=Math.max(0,Math.sin(tm*2.2)); sparkle(ctx,318*u,962*u,(10+18*a*a)*u,"#ffffff",0.4+0.6*a*a);
+    cnyPetals(ctx,W,H,u,tm,781,10,0.85,function(x,y){ return y<0.5?0.4:1; });
+  } };
+/* gold line-art goat head: lines drawn live so a shine can sweep along them */
+BDAY_SCENES.cnyGoldGoat={ animated:true, file:"cnyGoldGoat", bgColor:"#0b1230",
+  fx:function(ctx,W,H,u,tm){
+    nyLayer(ctx,W,H,"cnyGoldLines");
+    cnyShine(ctx,W,H,u,"cnyGoldLines",(tm%4.2)/1.8);
+    var e=Math.max(0,Math.sin(tm*1.7)); e=e*e*e;
+    sparkle(ctx,424*u,692*u,(8+22*e)*u,"#fff3cf",0.3+0.7*e); sparkle(ctx,576*u,692*u,(8+22*e)*u,"#fff3cf",0.3+0.7*e);
+    bdGlints(ctx,u,tm,791,22,60,60,940,1340,"rgba(255,240,200,1)",16);
+  } };
+
+/* cover decorations (step 3 checkboxes) */
+function drawCnyDecorations(ctx,W,H,u){
+  if (state.deco.clouds){
+    [[60,H/u-120,0.9,1],[W/u-60,H/u-130,0.85,-1],[90,170,0.6,1],[W/u-90,190,0.55,-1]].forEach(function(c){
+      cnyCloud(ctx,c[0]*u,c[1]*u,c[2]*u,c[3]);
+    });
+  }
+  if (state.deco.plum){
+    cnySprig(ctx,40*u,H-60*u,u,1,-0.5);
+    cnySprig(ctx,W-40*u,150*u,u,-1,0.5);
+  }
+  if (state.deco.coins){
+    var r=mulberry(4747);
+    for (var i=0;i<10;i++){ var x=(r()<0.5?0.03+r()*0.14:0.83+r()*0.14)*W, y=(0.2+r()*0.75)*H; cnyCoin(ctx,x,y,(14+r()*12)*u,0.4+r()*0.6,0.95); }
+  }
+  if (state.deco.lanterns){
+    cnyLantern(ctx,110*u,0,90*u,46*u,u,0,COVER_T,0.3,false);
+    cnyLantern(ctx,W-110*u,0,120*u,46*u,u,0,COVER_T,1.4,false);
+  }
+}
+function cnyCloud(ctx,x,y,s,flip){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s*flip,s);
+  var g=ctx.createLinearGradient(0,-50,0,30); g.addColorStop(0,"#fff0b8"); g.addColorStop(0.5,"#f2c55c"); g.addColorStop(1,"#c98a24");
+  ctx.fillStyle=g; ctx.shadowColor="rgba(40,0,0,0.35)"; ctx.shadowBlur=8; ctx.shadowOffsetY=4;
+  ctx.beginPath(); ctx.arc(0,0,30,0,Math.PI*2); ctx.arc(42,-14,36,0,Math.PI*2); ctx.arc(88,2,28,0,Math.PI*2); ctx.fill();
+  ctx.fillRect(-10,0,110,30);
+  ctx.restore();
+}
+/* a short ink twig with three blossoms */
+function cnySprig(ctx,x,y,u,flip,rot){
+  ctx.save(); ctx.translate(x,y); ctx.scale(flip,1); ctx.rotate(rot);
+  ctx.strokeStyle="#3b2a22"; ctx.lineCap="round";
+  ctx.lineWidth=9*u; ctx.beginPath(); ctx.moveTo(0,0); ctx.quadraticCurveTo(70*u,-10*u,150*u,10*u); ctx.stroke();
+  ctx.lineWidth=5*u; ctx.beginPath(); ctx.moveTo(80*u,-2*u); ctx.quadraticCurveTo(110*u,-40*u,150*u,-55*u); ctx.stroke();
+  [[150,10,22],[118,-38,18],[60,-4,16],[160,-56,12]].forEach(function(b,k){ cnyBlossom(ctx,b[0]*u,b[1]*u,b[2]*u,["#d9344a","#e2536a","#c42239","#ec7a8c"][k]); });
+  ctx.restore();
+}
+function cnyBlossom(ctx,x,y,r,col){
+  ctx.save(); ctx.translate(x,y); ctx.fillStyle=col;
+  for (var i=0;i<5;i++){ var a=i/5*Math.PI*2; circ(ctx,Math.cos(a-Math.PI/2)*r*0.55,Math.sin(a-Math.PI/2)*r*0.55,r*0.5); }
+  ctx.fillStyle="#f8d36a"; circ(ctx,0,0,r*0.22);
+  ctx.restore();
+}
+/* inner page: a lantern pair above the photo ring, plum sprig lower right */
+function drawCnyInnerDecor(ctx,W,H,u,s){
+  cnyLantern(ctx,s.x+40*u,s.y-70*u,30*u,34*u,u,0,0,0.5,false);
+  cnyLantern(ctx,s.x+s.w-40*u,s.y-70*u,30*u,34*u,u,0,0,1.2,false);
+  cnySprig(ctx,s.x+s.w-80*u,s.y+s.h-20*u,u*0.85,1,-0.4);
+  cnyBlossom(ctx,s.x+30*u,s.y+s.h-40*u,20*u,"#d9344a");
+}
+/* inner page effect: two little lanterns swing in the side margins */
+function drawFxLanterns(ctx,W,H,u,t){
+  cnyLantern(ctx,72*u,40*u,60*u+Math.sin(t*0.7)*4*u,30*u,u,Math.sin(t*1.2)*0.08,t,0.2,false);
+  cnyLantern(ctx,W-72*u,40*u,110*u,30*u,u,Math.sin(t*1.2+1.4)*0.08,t,1.9,false);
 }
 
 /* ================= birthday decorations / inner page ================= */
@@ -5388,7 +5723,10 @@ var COVER_TITLE_Y={ wcTree:0.845, pugStocking:0.115, highlandDawn:0.105, penguin
   bdPaperCake:0.085, bdFireworksArt:0.10, bdCupcake:0.12, bdPuppy:0.13, bdSunCats:0.115, bdRoses:0.12,
   tyBouquet:0.105, tyWreath:0.505, tyEnvelope:0.15, tyTea:0.12, tyTeacher:0.25, tyBear:0.12,
   tyCitrus:0.475, tyTropical:0.525, tyDog:0.42,
-  nyHarbour:0.10, nyRiver:0.10, nyGold:0.13, nyStage:0.10, nySynth:0.115, nyTunnel:0.115, nyClock:0.095, nyNeon:0.115, nyBall:0.565 };
+  nyHarbour:0.10, nyRiver:0.10, nyGold:0.13, nyStage:0.10, nySynth:0.115, nyTunnel:0.115, nyClock:0.095, nyNeon:0.115, nyBall:0.565,
+  cnyLanterns:0.535, cnyFu:0.835, cnyPacket:0.10, cnyGoat:0.115, cnyPlum:0.575, cnyNight:0.105,
+  cnyInk:0.115, cnyWoolly:0.135, cnyGoldGoat:0.115,
+  cnyGoldRam:0.105, cnyGoldFlower:0.10, cnyRedFlow:0.105, cny2027:0.10 };
 function renderCover(ctx,W,H,tm){
   var tpl=tplDef(), u=Math.min(W,H)/1000;
   COVER_T=(tm===undefined||tm===null)?(tpl.stillT||1.6):tm;
@@ -5505,11 +5843,12 @@ function renderInner(ctx,W,H,fxTime){
   if (OCC_ID==="birthday") drawBdayInnerDecor(ctx,W,H,u,s,tpl);
   else if (OCC_ID==="thankyou") drawTyInnerDecor(ctx,W,H,u,s);
   else if (OCC_ID==="newyear") drawNyInnerDecor(ctx,W,H,u,s);
+  else if (OCC_ID==="cny") drawCnyInnerDecor(ctx,W,H,u,s);
   else {
     bow(ctx,W/2,s.y-22*u,0.72*u);
     hollySprig(ctx,s.x+s.w-52*u,s.y+s.h-58*u,0.72,u,777,-0.6);
   }
-  if (OCC_ID!=="thankyou"&&OCC_ID!=="newyear") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
+  if (OCC_ID!=="thankyou"&&OCC_ID!=="newyear"&&OCC_ID!=="cny") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
   /* greetings */
   var ink=OCC.ink, muted=OCC.muted, wine=OCC.inkHead;
   ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -5694,6 +6033,7 @@ function drawInnerFx(ctx,W,H,t,alpha){
   if (state.fx.lights) drawFxLights(ctx,W,H,u,t);
   if (state.fx.lasers) drawFxLasers(ctx,W,H,u,t);
   if (state.fx.fireworks) drawFxFireworks(ctx,W,H,u,t);
+  if (state.fx.lanterns) drawFxLanterns(ctx,W,H,u,t);
   ctx.restore();
 }
 function renderSpread(ctx,W,H){
@@ -5906,6 +6246,21 @@ SONGS.danube={ name:t("song.danube"), short:t("song.danubeShort"), beat:0.36, ba
   [62,1],[62,1],[65,1], [69,3], [67,1],[67,1],[71,1], [74,3], [76,1],[74,1],[71,1],
   [72,3], [0,3]
 ]};
+/* ---- lunar new year: 茉莉花 Mo Li Hua (Jasmine Flower), Chinese folk song, pentatonic in C ---- */
+var JASMINE_NOTES=[
+  [64,1],[64,0.5],[67,0.5],[69,0.5],[72,0.5],[72,0.5],[69,0.5], [67,1],[67,0.5],[69,0.5],[67,2],
+  [64,1],[64,0.5],[67,0.5],[69,0.5],[72,0.5],[72,0.5],[69,0.5], [67,1],[67,0.5],[69,0.5],[67,2],
+  [67,1],[67,1],[67,1],[64,0.5],[67,0.5], [69,1],[69,1],[67,2],
+  [64,1],[62,0.5],[64,0.5],[67,1],[64,0.5],[62,0.5], [60,1],[60,0.5],[62,0.5],[60,2],
+  [64,0.5],[62,0.5],[60,0.5],[64,0.5],[62,1.5],[64,0.5], [67,1],[69,0.5],[72,0.5],[67,2],
+  [62,1],[64,0.5],[67,0.5],[62,0.5],[64,0.5],[60,0.5],[57,0.5], [55,4],
+  [57,0.5],[60,0.5],[62,1],[64,0.5],[60,0.5],[62,0.5],[60,0.5], [57,0.5],[55,3.5]
+];
+var JASMINE_CHORDS=[["C",2],["F",2],["C",4],["C",2],["F",2],["C",4],["C",2],["Am",2],["F",2],["C",2],["Am",2],["C",2],["F",2],["C",2],["Am",2],["G",2],["C",4],["G",2],["Am",2],["C",4],["Am",2],["F",2],["C",4]];
+SONGS.jasmine={ name:t("song.jasmine"), short:t("song.jasmineShort"), beat:0.50, bar:4, style:"soft", bells:"chime",
+  chords:JASMINE_CHORDS, notes:JASMINE_NOTES };
+SONGS.jasmineFest={ name:t("song.jasmineFest"), short:t("song.jasmineFestShort"), beat:0.31, bar:4, style:"bright", bells:"beat",
+  chords:JASMINE_CHORDS, notes:JASMINE_NOTES };
 var MUSIC_ORDER=OCC.music;
 var audio={ ctx:null, master:null, timer:null, nextTime:0, index:0, playing:false, muted:false,
   bus:null, verbSend:null, verb:null, verbReturn:null, noiseBuf:null,
@@ -7327,12 +7682,12 @@ function toast(msg,ms){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ el.classList.remove("show"); },ms||2800);
 }
-if (OCC_ID==="birthday" || OCC_ID==="thankyou" || OCC_ID==="newyear"){
+if (OCC_ID==="birthday" || OCC_ID==="thankyou" || OCC_ID==="newyear" || OCC_ID==="cny"){
   /* the placeholder photo is a crop of one of the cover paintings */
   sampleImg=document.createElement("canvas"); sampleImg.width=900; sampleImg.height=900;
   (function(){ var sx=sampleImg.getContext("2d"); sx.fillStyle="#fbf3ec"; sx.fillRect(0,0,900,900);
     var im=new Image(); im.onload=function(){ sx.drawImage(im,0,0,900,900); try{ redraw(); }catch(e){} };
-    im.src=ASSET_BASE+({thankyou:"img/tySample.webp",newyear:"img/nySample.webp"}[OCC_ID]||"img/bdSample.webp"); })();
+    im.src=ASSET_BASE+({thankyou:"img/tySample.webp",newyear:"img/nySample.webp",cny:"img/cnySample.webp"}[OCC_ID]||"img/bdSample.webp"); })();
 } else makeSample();
 document.getElementById("headlineInput").value=state.headline;
 document.getElementById("messageInput").value=state.message;
