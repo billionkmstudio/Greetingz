@@ -325,6 +325,9 @@
   }
   #musicChips .chip[data-music="none"]{ grid-column:1 / -1; min-height:40px; }
   .music-note{ font-size:13px; color:var(--muted); margin:9px 0 0; }
+  .sign-wrap{ position:relative; }
+  .sign-pad{ display:block; width:100%; aspect-ratio:3/1; background:#fffdf7; border:1.5px dashed rgba(0,0,0,0.28); border-radius:12px; touch-action:none; cursor:crosshair; }
+  .sign-hint{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:15px; pointer-events:none; opacity:0.7; }
   .music-note strong{ color:var(--burgundy); }
   .music-status{ font-size:13.5px; font-weight:700; color:var(--green2); margin:10px 0 0; min-height:20px; }
   .download-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }

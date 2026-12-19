@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.13.0";
+var APP_VERSION="1.14.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -273,6 +273,7 @@ var state = {
   message:t("defaultMessage"),
   sender:t("defaultSender"),
   to:"",
+  sign:[],
   age:"",
   deco:copyDeco(null),
   photos:[], transforms:[freshT(),freshT(),freshT()], activeSlot:0,
@@ -5993,6 +5994,42 @@ function hollyCorner(ctx,x,y,u,fx,fy){
   ctx.fillStyle="rgba(255,255,255,0.65)"; circ(ctx,7*u,9*u,2.6*u);
   ctx.restore();
 }
+/* ---------- handwritten signature ----------
+   state.sign = strokes, each an array of [x,y] in pad units (0..1 wide,
+   0..1/3 tall). Kept as points, not a bitmap, so it is redrawn sharp at
+   any size (preview, PNG, video) and in the occasion's ink colour. */
+function signHasInk(){
+  for (var i=0;i<state.sign.length;i++) if (state.sign[i].length) return true;
+  return false;
+}
+function signStrokePath(ctx,pts,map){
+  var p=map(pts[0]);
+  ctx.beginPath(); ctx.moveTo(p[0],p[1]);
+  if (pts.length===1){ ctx.lineTo(p[0]+0.01,p[1]); return; }
+  for (var i=1;i<pts.length-1;i++){
+    var a=map(pts[i]), b=map(pts[i+1]);
+    ctx.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);
+  }
+  var l=map(pts[pts.length-1]); ctx.lineTo(l[0],l[1]);
+}
+function drawSignature(ctx,cx,top,maxW,maxH,color,u){
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,i,j,pt;
+  for (i=0;i<state.sign.length;i++) for (j=0;j<state.sign[i].length;j++){
+    pt=state.sign[i][j];
+    if (pt[0]<x0) x0=pt[0]; if (pt[0]>x1) x1=pt[0];
+    if (pt[1]<y0) y0=pt[1]; if (pt[1]>y1) y1=pt[1];
+  }
+  if (x0>x1) return;
+  var bw=Math.max(x1-x0,0.02), bh=Math.max(y1-y0,0.02);
+  var k=Math.min(maxW/bw,maxH/bh,maxW/0.55);   /* a tiny scribble is not blown up huge */
+  var ox=cx-(x0+bw/2)*k, oy=top+maxH/2-(y0+bh/2)*k;
+  var map=function(q){ return [ox+q[0]*k, oy+q[1]*k]; };
+  ctx.save();
+  ctx.strokeStyle=color; ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.lineWidth=Math.max(2.2*u,Math.min(5.5*u,k*0.0075));
+  for (i=0;i<state.sign.length;i++) if (state.sign[i].length){ signStrokePath(ctx,state.sign[i],map); ctx.stroke(); }
+  ctx.restore();
+}
 function renderInner(ctx,W,H,fxTime){
   var tpl=tplDef(), u=Math.min(W,H)/1000;
   ctx.clearRect(0,0,W,H);
@@ -6040,7 +6077,9 @@ function renderInner(ctx,W,H,fxTime){
      message, sender. Long messages (or a "To" line) step down through
      tighter layouts so nothing is cut off; the last resort ends with "…". */
   var headline=(state.headline||"").trim(), msg=(state.message||"").trim(), sender=(state.sender||"").trim();
-  var toLine=toText(), maxW=W-260*u, bottom=1300*u;
+  var toLine=toText(), maxW=W-260*u, hasSign=signHasInk();
+  /* a handwritten signature sits under the sender, so the text block must end higher */
+  var bottom=(hasSign?(sender?1170:1220):1300)*u, signer=sender||hasSign;
   var LAYOUTS=[{y:932,hk:1,fs:39,lh:60,max:3},{y:918,hk:0.9,fs:35,lh:53,max:4},{y:908,hk:0.82,fs:32,lh:48,max:5},{y:900,hk:0.76,fs:29,lh:43,max:6}];
   var L, lines=[], hSize=0, i;
   for (i=0;i<LAYOUTS.length;i++){
@@ -6050,7 +6089,7 @@ function renderInner(ctx,W,H,fxTime){
     lines=msg?wrapText(ctx,msg,maxW):[];
     var y=L.y*u+(headline?hSize*0.68+(L.hk<1?44:52)*u:0)+(toLine?L.lh*u*0.95:0);
     var end=y+Math.max(0,Math.min(lines.length,L.max)-1)*L.lh*u+(lines.length?L.lh*u+14*u:0);
-    if (lines.length<=L.max && (!sender||end<=bottom) && (sender||end-L.lh*u<=bottom)) break;
+    if (lines.length<=L.max && (!signer||end<=bottom) && (signer||end-L.lh*u<=bottom)) break;
   }
   if (lines.length>L.max){ lines=lines.slice(0,L.max); lines[L.max-1]=lines[L.max-1].replace(/.$/,"")+"…"; }
   var curY=L.y*u;
@@ -6073,6 +6112,11 @@ function renderInner(ctx,W,H,fxTime){
   if (sender){
     ctx.font=bodyFont(Math.max(L.fs,33)*u,700); ctx.fillStyle=ink;
     ctx.fillText(sender,W/2,curY);
+  }
+  if (hasSign){
+    /* box under the sender line (or in its place); kept inside the inner border */
+    var sTop=sender?curY+26*u:curY-30*u, sBot=Math.min(sTop+118*u,H-70*u);
+    drawSignature(ctx,W/2,sTop,380*u,sBot-sTop,ink,u);
   }
   /* PNG / spread freeze one frame of the chosen effects */
   if (fxTime!==null && fxTime!==undefined) drawInnerFx(ctx,W,H,fxTime,1);
@@ -7358,6 +7402,57 @@ document.getElementById("toInput").addEventListener("input",function(ev){
 document.getElementById("senderInput").addEventListener("input",function(ev){
   state.sender=ev.target.value; showInnerForEdit(); redraw();
 });
+/* signature pad: draws live in the editor, then the card redraws from state.sign */
+(function(){
+  var pad=document.getElementById("signPad"); if (!pad) return;
+  var hint=document.getElementById("signHint"), undoBtn=document.getElementById("signUndoBtn"), clearBtn=document.getElementById("signClearBtn");
+  var pctx=pad.getContext("2d"), cur=null, dpr=1;
+  function size(){
+    var r=pad.getBoundingClientRect(); if (!r.width) return;
+    dpr=Math.min(window.devicePixelRatio||1,3);
+    pad.width=Math.round(r.width*dpr); pad.height=Math.round(r.width/3*dpr);
+    paint();
+  }
+  function paint(){
+    var w=pad.width, h=pad.height;
+    pctx.clearRect(0,0,w,h);
+    pctx.strokeStyle=OCC.ink; pctx.lineCap="round"; pctx.lineJoin="round"; pctx.lineWidth=Math.max(2,w*0.006);
+    var map=function(q){ return [q[0]*w, q[1]*w]; };
+    state.sign.forEach(function(st){ if (st.length){ signStrokePath(pctx,st,map); pctx.stroke(); } });
+    var ink=signHasInk();
+    hint.style.display=ink||cur?"none":"";
+    undoBtn.disabled=clearBtn.disabled=!ink;
+  }
+  function pos(ev){
+    var r=pad.getBoundingClientRect();
+    return [clamp((ev.clientX-r.left)/r.width,0,1), clamp((ev.clientY-r.top)/r.width,0,1/3)];
+  }
+  function changed(){ showInnerForEdit(); redraw(); }
+  pad.addEventListener("pointerdown",function(ev){
+    if (ev.button>0) return;
+    ev.preventDefault(); pad.setPointerCapture(ev.pointerId);
+    cur=[pos(ev)]; state.sign.push(cur); paint();
+  });
+  pad.addEventListener("pointermove",function(ev){
+    if (!cur) return; ev.preventDefault();
+    var evs=ev.getCoalescedEvents?ev.getCoalescedEvents():[ev];
+    if (!evs.length) evs=[ev];
+    evs.forEach(function(e){
+      var p=pos(e), last=cur[cur.length-1];
+      if (Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])>0.002) cur.push(p);
+    });
+    paint();
+  });
+  function end(){ if (!cur) return; cur=null; paint(); changed(); }
+  pad.addEventListener("pointerup",end);
+  pad.addEventListener("pointercancel",end);
+  undoBtn.addEventListener("click",function(){ state.sign.pop(); paint(); changed(); });
+  clearBtn.addEventListener("click",function(){ state.sign=[]; paint(); changed(); });
+  window.addEventListener("resize",size);
+  if (window.ResizeObserver) new ResizeObserver(size).observe(pad);
+  size();
+})();
+
 var ageInput=document.getElementById("ageInput");
 if (ageInput) ageInput.addEventListener("input",function(ev){
   var v=ev.target.value.replace(/[^0-9]/g,"").slice(0,3);

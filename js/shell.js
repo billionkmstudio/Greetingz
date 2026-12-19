@@ -114,6 +114,16 @@ window.GZ_shellHTML = function(t, opts){
 '        <textarea id="messageInput" maxlength="120"></textarea>'+
 '        <label class="field" for="senderInput">'+t("sender")+'</label>'+
 '        <input type="text" id="senderInput" maxlength="30" placeholder="'+t("senderPh")+'">'+
+'        <label class="field" id="signLabel">'+t("signLabel")+'</label>'+
+'        <div class="sign-wrap">'+
+'          <canvas id="signPad" class="sign-pad" role="img" aria-labelledby="signLabel" aria-label="'+t("signAria")+'"></canvas>'+
+'          <span class="sign-hint" id="signHint" aria-hidden="true">'+t("signHint")+'</span>'+
+'        </div>'+
+'        <div class="tool-row">'+
+'          <button class="btn" id="signUndoBtn" type="button" disabled>'+t("signUndo")+'</button>'+
+'          <button class="btn" id="signClearBtn" type="button" disabled>'+t("signClear")+'</button>'+
+'        </div>'+
+'        <p class="music-note">'+t("signNote")+'</p>'+
          ageField+
 '        <label class="field">'+t("fontStyle")+'</label>'+
 '        <div class="chips" id="fontChips">'+
