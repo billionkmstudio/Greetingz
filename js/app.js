@@ -163,7 +163,7 @@ var TEMPLATES_CNY = [
 /* ---- anniversary covers (v1.12): img/ann*.webp, original paper-cut / night / gold-foil art ---- */
 var ANN_DECO={petals:false,hearts:false,stars:false,ribbon:false};
 var TEMPLATES_ANN = [
-  { id:"annRoseHeart", name:t("tpl.annRoseHeart"), group:"romance", scene:"annRoseHeart", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.4, titleW:440,
+  { id:"annRoseHeart", name:t("tpl.annRoseHeart"), group:"romance", scene:"annRoseHeart", layout:"arch", font:"script", light:true, noHalo:true, animated:true, stillT:1.4, titleW:440, noOrnament:true,
     text:"#a3173a", sub:"#7a4a52", accent:"#c9405e", deco:ANN_DECO },
   { id:"annRings", name:t("tpl.annRings"), group:"romance", scene:"annRings", layout:"arch", font:"script", animated:true, stillT:0.9,
     text:"#f8dd9a", sub:"#f3d6dc", accent:"#e8b85a", deco:ANN_DECO },
@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.15.0";
+var APP_VERSION="1.15.1";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -5909,7 +5909,7 @@ var COVER_TITLE_Y={ wcTree:0.845, pugStocking:0.115, highlandDawn:0.105, penguin
   cnyLanterns:0.535, cnyFu:0.835, cnyPacket:0.10, cnyGoat:0.115, cnyPlum:0.575, cnyNight:0.105,
   cnyInk:0.115, cnyWoolly:0.135, cnyGoldGoat:0.115,
   cnyGoldRam:0.105, cnyGoldFlower:0.10, cnyRedFlow:0.105, cny2027:0.10,
-  annRoseHeart:0.45, annRings:0.12, annToast:0.115, annMoon:0.105, annBalloon:0.11, annUmbrella:0.115,
+  annRoseHeart:0.50, annRings:0.12, annToast:0.115, annMoon:0.105, annBalloon:0.11, annUmbrella:0.115,
   annLovebirds:0.12, annGoldLeaf:0.42, annTree:0.905 };
 function renderCover(ctx,W,H,tm){
   var tpl=tplDef(), u=Math.min(W,H)/1000;
@@ -5968,7 +5968,7 @@ function renderCover(ctx,W,H,tm){
   lines.forEach(function(line,li){ ctx.fillText(line,titleX,ty+li*size*0.94); });
   ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
   var ornY=ty+(lines.length-1)*size*0.94+size*0.72;
-  if (ornY<H-34*u) ornament(ctx,isTokyo?232*u:titleX,ornY,u,tpl.accent);
+  if (ornY<H-34*u && !tpl.noOrnament) ornament(ctx,isTokyo?232*u:titleX,ornY,u,tpl.accent);
   if (OCC.ageField) drawAgeBadge(ctx,W,H,u,tpl,ornY);
   if (tpl.group==="city"){
     ctx.font=bodyFont(34*u,700);

@@ -1,3 +1,8 @@
+# Greetingz v1.15.1
+
+- 週年卡「玫瑰心形」封面：標題由 45% 移低到 50% 高度，唔會再被心形中間嘅玫瑰遮住；拎走標題下面嘅橫線裝飾。
+- 版本號 ?v=1.15.1。
+
 # Greetingz v1.15.0
 
 - 匯出短片最後 2 秒，頂部會淡入一個細標籤「用 Greetingz 製作 · greetingz.billionstudio.app」（英文版係 Made with Greetingz），等收到短片嘅人知道去邊度整卡。
