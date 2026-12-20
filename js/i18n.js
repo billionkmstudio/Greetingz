@@ -347,6 +347,10 @@ window.GZ_I18N = {
      "多謝你哋無條件嘅愛同照顧，有你哋先有今日嘅我。我愛你哋！"
     ],
     [
+     "多謝另一半",
+     "多謝你一直喺我身邊，包容我、照顧我，陪我行過每一日。有你真好，我會好好珍惜你。"
+    ],
+    [
      "多謝客人",
      "多謝你一直以嚟嘅信任同支持，期待繼續為你服務。祝你一切順利！"
     ]
@@ -984,6 +988,10 @@ window.GZ_I18N = {
     [
      "Family",
      "Thank you for your love and care, always. I wouldn't be who I am without you."
+    ],
+    [
+     "Partner",
+     "Thank you for always being by my side, for your patience, your care and every little thing you do. I'm so lucky to have you."
     ],
     [
      "Customer",
