@@ -407,6 +407,10 @@ window.GZ_I18N = {
      "新一年，祝你哋身體健康、出入平安。多謝你哋一直嘅照顧，2027 我哋一齊開開心心！"
     ],
     [
+     "情侶／夫婦",
+     "2027 新年快樂！多謝你今年一直喺我身邊，新一年繼續手拖手，一齊去更多地方、食更多好嘢。愛你！"
+    ],
+    [
      "朋友",
      "2027 新年快樂！多謝你今年陪我笑、陪我捱，新一年繼續一齊去玩、一齊食好嘢！"
     ],
@@ -486,6 +490,10 @@ window.GZ_I18N = {
     [
      "家人",
      "新年快樂！祝屋企人羊年身體健康、出入平安，一家人開開心心、齊齊整整。"
+    ],
+    [
+     "情侶／夫婦",
+     "新春快樂！羊年祝我哋身體健康、事事順利，一齊開開心心過每一日。有你喺身邊，就係最好嘅福氣。"
     ],
     [
      "朋友",
@@ -1036,6 +1044,10 @@ window.GZ_I18N = {
      "Wishing you good health and happiness in the new year. Thank you for everything, and here's to a wonderful 2027 together!"
     ],
     [
+     "Partner",
+     "Happy New Year, my love! Thank you for being by my side all year. Here's to more adventures, more good food and more of us in 2027."
+    ],
+    [
      "Friend",
      "Happy New Year! Thanks for all the laughs this year. Here's to more adventures and good food in 2027!"
     ],
@@ -1115,6 +1127,10 @@ window.GZ_I18N = {
     [
      "Family",
      "Happy Lunar New Year! Wishing our family health, safety and lots of happy times together in the Year of the Goat."
+    ],
+    [
+     "Partner",
+     "Happy Lunar New Year, my love! Wishing us health, luck and lots of happy days together in the Year of the Goat. Having you is my greatest blessing."
     ],
     [
      "Friend",
