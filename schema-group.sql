@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS group_cards (id TEXT PRIMARY KEY, recv_id TEXT NOT NULL UNIQUE, admin_hash TEXT NOT NULL, occasion TEXT NOT NULL, tpl TEXT NOT NULL, lang TEXT NOT NULL, to_name TEXT NOT NULL, title TEXT NOT NULL, organiser TEXT NOT NULL, deadline TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open', created_at TEXT NOT NULL, sent_at TEXT, reply TEXT, reply_sign TEXT, reply_color TEXT, reply_at TEXT, notify_email TEXT, expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS group_messages (id TEXT PRIMARY KEY, card_id TEXT NOT NULL, name TEXT NOT NULL, body TEXT NOT NULL, sign TEXT, sign_color TEXT, edit_hash TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_group_messages_card ON group_messages (card_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_group_cards_expires ON group_cards (expires_at);
