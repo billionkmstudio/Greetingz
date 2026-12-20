@@ -8023,6 +8023,18 @@ document.getElementById("videoDownload").addEventListener("click",function(){
   toast(tr("downloaded"),6000);
 });
 document.getElementById("videoClose").addEventListener("click",closeVideoModal);
+/* finished: close the result and go back to the top of the page, where the
+   occasion menu is, so people can leave or start another card */
+function doneToTop(){
+  var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  var nav=document.querySelector(".occ-nav a");
+  if (nav) setTimeout(function(){ nav.focus({preventScroll:true}); },reduce?0:400);
+}
+document.getElementById("videoCloseDone").addEventListener("click",function(){ closeVideoModal(); doneToTop(); });
+document.getElementById("exportCloseDone").addEventListener("click",function(){
+  document.getElementById("exportModal").classList.remove("open"); doneToTop();
+});
 document.getElementById("videoModal").addEventListener("click",function(ev){
   if (ev.target===this) closeVideoModal();
 });

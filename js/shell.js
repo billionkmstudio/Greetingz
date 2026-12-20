@@ -195,7 +195,7 @@ window.GZ_shellHTML = function(t, opts){
 '        <li>'+t("helpImg3")+'</li>'+
 '      </ul>'+
 '    </div>'+
-'    <div class="modal-btns"><button class="btn" id="exportClose" type="button">'+t("backEdit")+'</button></div>'+
+'    <div class="modal-btns"><button class="btn wine stack" id="exportCloseDone" type="button">'+t("doneHome")+'<small>'+t("doneHomeSub")+'</small></button><button class="btn" id="exportClose" type="button">'+t("backEdit")+'</button></div>'+
 '  </div>'+
 '</div>'+
 
@@ -235,7 +235,7 @@ window.GZ_shellHTML = function(t, opts){
 '        <li>'+t("helpVid5")+'</li>'+
 '      </ul>'+
 '    </div>'+
-'    <div class="modal-btns"><button class="btn" id="videoClose" type="button">'+t("backEdit")+'</button></div>'+
+'    <div class="modal-btns"><button class="btn wine stack" id="videoCloseDone" type="button">'+t("doneHome")+'<small>'+t("doneHomeSub")+'</small></button><button class="btn" id="videoClose" type="button">'+t("backEdit")+'</button></div>'+
 '  </div>'+
 '</div>'+
 '<div class="toast" id="toast" role="status"></div>';
