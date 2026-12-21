@@ -1,3 +1,10 @@
+# Greetingz v1.16.4
+
+- 「Greetingz」字款改用 Lobster（粗體連筆，SIL OFL），微微斜；漸變色慢慢流動（裝置開咗「減少動態效果」就會停）。
+- 修正字型快取問題：/fonts/* 會快取一年，所以新字款嘅 @font-face 改放 css/app.css；fonts/fonts.css 連結亦加咗 ?v= 版本號，以後改字型清單都會即時生效。
+- 移除 Fredoka 字型檔。
+- 版本號 ?v=1.16.4。
+
 # Greetingz v1.16.3
 
 - 「Greetingz」字款改用圓角 Fredoka（SIL OFL），配金 → 珊瑚橙 → 粉紅 → 淡紫漸變色。

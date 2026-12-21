@@ -591,22 +591,30 @@
   .hero .brand-link:focus-visible{ outline:3px solid var(--gold2); outline-offset:4px; }
   .hero .top-brand .brand-name{ font-size:34px; }
   @media (min-width:940px){ .hero .top-brand{ padding:22px 24px 4px; } }
-  /* Greetingz wordmark: rounded Fredoka with a warm festive gradient */
+  /* Greetingz wordmark: Lobster with a slowly flowing festive gradient.
+     The @font-face lives here, not in fonts/fonts.css, because /fonts/* is
+     cached for a year and a new face there would not reach returning visitors. */
+  @font-face{ font-family:"Lobster"; font-style:normal; font-weight:400; font-display:swap;
+    src:url(../fonts/lobster/lobster-latin-400-normal.woff2) format("woff2"); unicode-range:U+0000-00FF; }
   .hero .top-brand{ display:flex; align-items:center; flex-wrap:nowrap; }
   .hero .top-brand .brand-name{
-    font-family:"Fredoka","Noto Sans TC",sans-serif; font-weight:700; font-size:40px; line-height:1.1; letter-spacing:.01em;
+    display:inline-block; font-family:"Lobster","Noto Sans TC",cursive; font-weight:400; font-size:44px;
+    line-height:1.15; letter-spacing:.01em; padding:0 .08em .12em 0; transform:rotate(-3deg);
     color:var(--gold2);
   }
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
     .hero .top-brand .brand-name{
-      background:linear-gradient(100deg,#ffd36e 0%,#ffa26b 35%,#ff6f9f 68%,#c9a0ff 100%);
-      -webkit-background-clip:text; background-clip:text; color:transparent;
+      background:linear-gradient(100deg,#ffd36e 0%,#ffa26b 22%,#ff6f9f 45%,#c9a0ff 62%,#ff6f9f 80%,#ffd36e 100%);
+      background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation:gz-flow 7s ease-in-out infinite alternate;
     }
   }
+  @keyframes gz-flow{ from{ background-position:0% 50%; } to{ background-position:100% 50%; } }
+  @media (prefers-reduced-motion:reduce){ .hero .top-brand .brand-name{ animation:none; } }
   .hero .top-brand .brand-sub{ white-space:nowrap; letter-spacing:.08em; }
   .hero .brand-sub .bs-short{ display:none; }
   @media (max-width:560px){
-    .hero .top-brand .brand-name{ font-size:30px; }
+    .hero .top-brand .brand-name{ font-size:34px; }
     .hero .top-brand .brand-sub{ font-size:12px; letter-spacing:.04em; padding-left:10px; }
     .hero .top-brand{ gap:10px; }
     .hero .brand-sub .bs-long{ display:none; }
