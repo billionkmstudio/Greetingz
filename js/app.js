@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.16.0";
+var APP_VERSION="1.16.1";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 

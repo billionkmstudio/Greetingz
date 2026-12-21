@@ -575,3 +575,12 @@
   }
   .gz-sig{ width:100%; height:auto; }
   @media (max-width:520px){ .gz-btnrow .btn{ flex-basis:100%; } }
+  .gz-check{ display:flex; gap:10px; align-items:flex-start; margin:12px 0 4px; font-size:14px; line-height:1.5; text-align:left; cursor:pointer; }
+  .gz-check input{ width:22px; height:22px; flex:none; margin:0; accent-color:var(--burgundy); }
+  .gz-mine{ margin-top:14px; padding:14px 16px; border:1px solid var(--line); border-radius:16px; background:var(--paper); scroll-margin-top:80px; }
+  .gz-mine h4{ margin:0 0 4px; font-size:16px; }
+  .gz-mine ul{ list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .gz-mine li{ display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:14px; font-weight:700; }
+  .gz-mine li .btn{ flex:none; padding:8px 16px; min-height:44px; font-size:14px; text-decoration:none; }
+  .gz-mine-nav{ font-weight:700; }
+  .btn.gz-wide{ width:100%; margin-top:10px; text-decoration:none; }

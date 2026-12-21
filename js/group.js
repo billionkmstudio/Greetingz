@@ -21,7 +21,19 @@ var S = EN ? {
   organiser: "Your name (everyone will see it)", organiserPh: "e.g. Alex from IT",
   deadline: "Messages close at",
   deadlineNote: "After this, the card is ready to send. You can also finish early.",
-  createBtn: "Create the card", cancel: "Cancel", close: "Close", creating: "Creating…",
+  createBtn: "Create the card", cancel: "Cancel", close: "Close",
+  includeMine: "Put the message and signature I wrote in step 3 on the card as the first message",
+  mineAdded: "Your message from step 3 is on the card.",
+  mineFailed: "Couldn't add your step 3 message. You can still add it from the invite link.",
+  keepTitle: "Keep the manage link",
+  keepNote: "This device remembers your card: find it again under My group cards at the top of the page or in step 4. To open it on another phone or computer, send the link to yourself.",
+  emailSelf: "Email it to myself", waSelf: "WhatsApp it to myself",
+  selfSubject: function(c){ return "Greetingz: manage link for " + c.to + "'s card"; },
+  selfBody: function(c, man, inv){ return "Manage link (only for you):\n" + man + "\n\nInvite link (for everyone to sign):\n" + inv; },
+  mineTitle: "My group cards", mineOrg: "Started by me", mineSigned: "Cards I signed",
+  mineItem: function(to){ return to + "'s card"; }, mineManage: "Manage", mineOpen: "Open",
+  navMine: function(n){ return "My group cards (" + n + ")"; },
+  writeMine: "Write or edit my own message", creating: "Creating…",
   createdTitle: "Your group card is ready",
   invite: "Invite link: for everyone to write in",
   inviteNote: "Paste it into a WhatsApp group, Teams or email. No sign-up needed.",
@@ -108,7 +120,19 @@ var S = EN ? {
   organiser: "發起人名（大家會見到）", organiserPh: "例如：阿明 @ IT 部",
   deadline: "截止留言時間",
   deadlineNote: "截止之後張卡就可以送出，你亦可以提早完成。",
-  createBtn: "開卡", cancel: "取消", close: "關閉", creating: "開緊…",
+  createBtn: "開卡", cancel: "取消", close: "關閉",
+  includeMine: "將我喺第 3 步寫嘅祝福同簽名，放入張卡做第一段留言",
+  mineAdded: "你喺第 3 步寫嘅祝福已經放咗入張卡。",
+  mineFailed: "未能放入你喺第 3 步寫嘅祝福，可以之後用邀請連結再寫。",
+  keepTitle: "記低管理連結",
+  keepNote: "呢部機已經記住你張卡，下次喺頁頂或者第 4 步嘅「我嘅集體卡」就搵返。想喺第二部手機或者電腦打開，就將連結傳畀自己。",
+  emailSelf: "Email 畀自己", waSelf: "WhatsApp 畀自己",
+  selfSubject: function(c){ return "Greetingz：" + c.to + " 嘅集體卡管理連結"; },
+  selfBody: function(c, man, inv){ return "管理連結（只畀你自己）：\n" + man + "\n\n邀請連結（畀大家留言）：\n" + inv; },
+  mineTitle: "我嘅集體卡", mineOrg: "我開嘅卡", mineSigned: "我寫過留言嘅卡",
+  mineItem: function(to){ return to + " 嘅卡"; }, mineManage: "管理", mineOpen: "打開",
+  navMine: function(n){ return "我嘅集體卡（" + n + "）"; },
+  writeMine: "寫／改我自己嘅留言", creating: "開緊…",
   createdTitle: "集體留言卡開好喇",
   invite: "邀請連結：畀大家留言",
   inviteNote: "貼去 WhatsApp 群組、Teams 或者 email。收到嘅人唔使註冊就可以寫。",
@@ -296,6 +320,42 @@ function organiserBox(){
   share.appendChild(el("div", { class: "gz-box" }, [
     el("h4", { text: S.boxTitle }), el("p", { text: S.boxText }), btn, el("p", { class: "gz-small", text: S.boxNote })
   ]));
+  renderMine();
+}
+/* cards this device started or signed, so people can find them again */
+function renderMine(){
+  var old = document.getElementById("gzMine"); if (old) old.remove();
+  var oldNav = document.getElementById("gzMineNav"); if (oldNav) oldNav.remove();
+  var o = store.read(), admin = o.admin || {}, msgs = o.msg || {};
+  var started = Object.keys(admin).filter(function(id){ return admin[id] && admin[id].token; });
+  var signed = Object.keys(msgs).filter(function(id){ return msgs[id] && !admin[id]; });
+  var total = started.length + signed.length;
+  if (!total) return;
+  function item(id, label, href, btnText){
+    return el("li", {}, [el("span", { text: label }), el("a", { class: "btn", href: href, text: btnText })]);
+  }
+  var box = el("div", { class: "gz-mine", id: "gzMine" }, [el("h4", { text: S.mineTitle })]);
+  if (started.length){
+    box.appendChild(el("p", { class: "gz-small", text: S.mineOrg }));
+    box.appendChild(el("ul", {}, started.map(function(id){
+      var a = admin[id];
+      return item(id, S.mineItem(a.to || "…"), link("m", id) + "#k=" + a.token, S.mineManage);
+    })));
+  }
+  if (signed.length){
+    box.appendChild(el("p", { class: "gz-small", text: S.mineSigned }));
+    box.appendChild(el("ul", {}, signed.map(function(id){
+      return item(id, S.mineItem(msgs[id].to || "…"), link("g", id), S.mineOpen);
+    })));
+  }
+  var share = document.getElementById("shareStep");
+  if (share) share.appendChild(box);
+  var nav = document.querySelector(".occ-nav"), lang = nav && nav.querySelector(".occ-lang");
+  if (nav){
+    var a = el("a", { id: "gzMineNav", class: "gz-mine-nav", href: "#gzMine", text: S.navMine(total) });
+    a.addEventListener("click", function(e){ e.preventDefault(); box.scrollIntoView({ behavior: "smooth", block: "center" }); });
+    nav.insertBefore(a, lang || null);
+  }
 }
 function defaultDeadline(){
   var d = new Date(Date.now() + 3 * 86400000); d.setHours(17, 0, 0, 0);
@@ -324,11 +384,14 @@ function openCreate(){
   var org = el("input", { type: "text", maxlength: "40", placeholder: S.organiserPh, autocomplete: "name" });
   try { org.value = localStorage.getItem("gz_organiser") || ""; } catch (e) {}
   var dl = el("input", { type: "datetime-local" }); dl.value = defaultDeadline();
+  var hasMine = !!(A.state.message || "").trim();
+  var mineBox = el("input", { type: "checkbox", id: "gzIncludeMine" }); mineBox.checked = hasMine;
+  var mineRow = hasMine ? el("label", { class: "gz-check", for: "gzIncludeMine" }, [mineBox, el("span", { text: S.includeMine })]) : null;
   var st = status("");
   var go = el("button", { class: "btn wine", type: "submit", text: S.createBtn });
   var form = el("form", { class: "gz-form", novalidate: true }, [
     el("p", { text: S.createDesc }),
-    field(S.to, to), field(S.organiser, org), field(S.deadline, dl, S.deadlineNote), st,
+    field(S.to, to), field(S.organiser, org), field(S.deadline, dl, S.deadlineNote), mineRow, st,
     el("div", { class: "modal-btns" }, [go, el("button", { class: "btn", type: "button", text: S.cancel, onclick: m.close })])
   ]);
   form.addEventListener("submit", function(e){
@@ -341,8 +404,16 @@ function openCreate(){
       deadline: when && !isNaN(when) ? when.toISOString() : ""
     }).then(function(r){
       try { localStorage.setItem("gz_organiser", org.value.trim()); } catch (e) {}
-      store.set("admin", r.id, { token: r.adminToken, to: to.value.trim() });
-      showCreated(m, { id: r.id, token: r.adminToken, to: to.value.trim(), when: fmtWhen(when.toISOString()) });
+      var c = { id: r.id, token: r.adminToken, to: to.value.trim(), when: fmtWhen(when.toISOString()) };
+      store.set("admin", r.id, { token: r.adminToken, to: c.to, created: new Date().toISOString() });
+      if (!(hasMine && mineBox.checked)){ showCreated(m, c, null); renderMine(); return; }
+      api("POST", "/" + r.id + "/m", {
+        name: org.value, text: [...A.state.message.trim()].slice(0, 300).join(""),
+        sign: A.signHasInk() ? A.state.sign : null, signColor: A.state.signColor
+      }).then(function(x){
+        store.set("msg", r.id, { msgId: x.msgId, token: x.editToken, to: c.to });
+        showCreated(m, c, S.mineAdded); renderMine();
+      }, function(){ showCreated(m, c, S.mineFailed); renderMine(); });
     }, function(err){
       go.disabled = false; go.textContent = S.createBtn; setStatus(st, errText(err.code), "error");
     });
@@ -354,7 +425,7 @@ function linkBox(text, url, buttons, cls){
   var code = el("div", { class: "gz-link", text: url.replace(/^https?:\/\//, "") });
   return el("div", { class: "gz-linkbox" + (cls ? " " + cls : "") }, [el("p", { text: text }), code, el("div", { class: "gz-btnrow" }, buttons)]);
 }
-function showCreated(m, c){
+function showCreated(m, c, mineNote){
   m.title.textContent = S.createdTitle;
   var inv = link("g", c.id), man = link("m", c.id) + "#k=" + c.token;
   while (m.box.childNodes.length > 1) m.box.removeChild(m.box.lastChild);
@@ -366,6 +437,12 @@ function showCreated(m, c){
     el("a", { class: "btn wine", href: waUrl(S.inviteText(c) + inv), target: "_blank", rel: "noopener", text: S.whatsapp }), copy1]));
   m.box.appendChild(el("h4", { class: "gz-h4", text: S.manage }));
   m.box.appendChild(linkBox(S.manageNote, man, [copy2, el("a", { class: "btn gold", href: man, text: S.openManage })], "gz-warn"));
+  m.box.appendChild(el("h4", { class: "gz-h4", text: S.keepTitle }));
+  m.box.appendChild(el("div", { class: "gz-linkbox" }, [el("p", { text: S.keepNote }), el("div", { class: "gz-btnrow" }, [
+    el("a", { class: "btn", href: "mailto:?subject=" + encodeURIComponent(S.selfSubject(c)) + "&body=" + encodeURIComponent(S.selfBody(c, man, inv)), text: S.emailSelf }),
+    el("a", { class: "btn", href: waUrl(S.selfBody(c, man, inv)), target: "_blank", rel: "noopener", text: S.waSelf })
+  ])]));
+  if (mineNote) m.box.insertBefore(el("p", { class: "gz-status ok", text: mineNote }), m.box.children[1]);
   m.box.appendChild(el("div", { class: "modal-btns" }, [el("button", { class: "btn", type: "button", text: S.close, onclick: m.close })]));
 }
 
@@ -429,7 +506,7 @@ function signForm(panel, card, count){
     var req = mine ? api("PUT", "/" + card.id + "/m/" + mine.msgId, body, { "X-Edit-Token": mine.token })
                    : api("POST", "/" + card.id + "/m", body);
     req.then(function(r){
-      if (!mine){ mine = { msgId: r.msgId, token: r.editToken }; store.set("msg", card.id, mine); countPill.textContent = S.signedCount(++count); }
+      if (!mine){ mine = { msgId: r.msgId, token: r.editToken, to: card.to }; store.set("msg", card.id, mine); countPill.textContent = S.signedCount(++count); }
       try { localStorage.setItem("gz_signer", name.value.trim()); } catch (e) {}
       go.disabled = false; go.textContent = S.save; showDone();
     }, function(err){ go.disabled = false; go.textContent = label; setStatus(st, errText(err.code), "error"); });
@@ -495,6 +572,7 @@ function manageMode(id){
   function render(r){
     var card = r.card, done = card.status === "done";
     panel.textContent = "";
+    var keep = store.get("admin", id); if (keep && !keep.to){ keep.to = card.to; store.set("admin", id, keep); }
     showCard(card, done ? { message: S.innerMsg(r.count), sender: S.innerFrom(card.organiser) } : { message: S.signerInnerMsg(card), sender: S.recvBy(card.organiser) });
     var st = status("");
     var inv = link("g", card.id);
@@ -528,6 +606,7 @@ function manageMode(id){
         api("POST", "/" + id + "/admin/finish", undefined, H).then(load, function(err){ fin.disabled = false; setStatus(st, errText(err.code), "error"); });
       } });
       panel.appendChild(section(null, [fin, el("p", { class: "gz-small", text: S.finishNote }),
+        el("a", { class: "btn gz-wide", href: inv, text: S.writeMine }),
         linkBox(S.shareAgain, inv, [el("a", { class: "btn gz-dark", href: waUrl(S.inviteText(c) + inv), target: "_blank", rel: "noopener", text: S.whatsapp }), cp2])]));
     }
     var list = section(S.latest, []);
