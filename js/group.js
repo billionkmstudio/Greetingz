@@ -31,7 +31,7 @@ var S = EN ? {
   selfSubject: function(c){ return "Greetingz: manage link for " + c.to + "'s card"; },
   selfBody: function(c, man, inv){ return "Manage link (only for you):\n" + man + "\n\nInvite link (for everyone to sign):\n" + inv; },
   mineTitle: "My group cards", mineOrg: "Started by me", mineSigned: "Cards I signed",
-  mineItem: function(to){ return to + "'s card"; }, mineManage: "Manage", mineOpen: "Open",
+  mineItem: function(to){ return to + "'s card"; }, mineManage: "Manage", mineOpen: "Open", mineCollecting: "Collecting messages",
   navMine: function(n){ return "My group cards (" + n + ")"; },
   writeMine: "Write or edit my own message", creating: "Creating…",
   createdTitle: "Your group card is ready",
@@ -130,7 +130,7 @@ var S = EN ? {
   selfSubject: function(c){ return "Greetingz：" + c.to + " 嘅集體卡管理連結"; },
   selfBody: function(c, man, inv){ return "管理連結（只畀你自己）：\n" + man + "\n\n邀請連結（畀大家留言）：\n" + inv; },
   mineTitle: "我嘅集體卡", mineOrg: "我開嘅卡", mineSigned: "我寫過留言嘅卡",
-  mineItem: function(to){ return to + " 嘅卡"; }, mineManage: "管理", mineOpen: "打開",
+  mineItem: function(to){ return to + " 嘅卡"; }, mineManage: "管理", mineOpen: "打開", mineCollecting: "收集緊留言",
   navMine: function(n){ return "我嘅集體卡（" + n + "）"; },
   writeMine: "寫／改我自己嘅留言", creating: "開緊…",
   createdTitle: "集體留言卡開好喇",
@@ -322,31 +322,58 @@ function organiserBox(){
   ]));
   renderMine();
 }
-/* cards this device started or signed, so people can find them again */
+/* cards this device started or signed, so people can find them again.
+   Each one is checked with the server first: cards that were deleted or
+   have expired are dropped from this device's list, the rest get their
+   recipient's name and current state. */
+var mineRun = 0;
 function renderMine(){
+  var run = ++mineRun;
+  var o = store.read(), admin = o.admin || {}, msgs = o.msg || {};
+  var ids = Object.keys(admin).filter(function(id){ return admin[id] && admin[id].token; });
+  Object.keys(msgs).forEach(function(id){ if (msgs[id] && ids.indexOf(id) < 0) ids.push(id); });
+  ids = ids.slice(0, 30);
+  if (!ids.length){ drawMine([], []); return; }
+  Promise.all(ids.map(function(id){
+    return api("GET", "/" + id).then(function(r){ return { id: id, card: r.card }; },
+      function(err){ return { id: id, gone: err.status === 404 }; });
+  })).then(function(res){
+    if (run !== mineRun) return;
+    var started = [], signed = [];
+    res.forEach(function(x){
+      if (x.gone){ store.set("admin", x.id, null); store.set("msg", x.id, null); return; }
+      var a = store.get("admin", x.id), m = store.get("msg", x.id);
+      if (x.card){
+        if (a && a.to !== x.card.to){ a.to = x.card.to; store.set("admin", x.id, a); }
+        if (m && m.to !== x.card.to){ m.to = x.card.to; store.set("msg", x.id, m); }
+      }
+      var info = { id: x.id, to: (x.card && x.card.to) || (a && a.to) || (m && m.to) || "…", card: x.card };
+      if (a && a.token){ info.token = a.token; started.push(info); }
+      else if (m) signed.push(info);
+    });
+    drawMine(started, signed);
+  });
+}
+function drawMine(started, signed){
   var old = document.getElementById("gzMine"); if (old) old.remove();
   var oldNav = document.getElementById("gzMineNav"); if (oldNav) oldNav.remove();
-  var o = store.read(), admin = o.admin || {}, msgs = o.msg || {};
-  var started = Object.keys(admin).filter(function(id){ return admin[id] && admin[id].token; });
-  var signed = Object.keys(msgs).filter(function(id){ return msgs[id] && !admin[id]; });
   var total = started.length + signed.length;
   if (!total) return;
-  function item(id, label, href, btnText){
-    return el("li", {}, [el("span", { text: label }), el("a", { class: "btn", href: href, text: btnText })]);
+  function item(info, href, btnText){
+    var state = info.card ? (info.card.status === "done" ? S.statusDone : S.mineCollecting) : "";
+    return el("li", {}, [
+      el("span", { class: "gz-mine-name" }, [S.mineItem(info.to), state ? el("small", { text: state }) : null]),
+      el("a", { class: "btn", href: href, text: btnText })
+    ]);
   }
   var box = el("div", { class: "gz-mine", id: "gzMine" }, [el("h4", { text: S.mineTitle })]);
   if (started.length){
     box.appendChild(el("p", { class: "gz-small", text: S.mineOrg }));
-    box.appendChild(el("ul", {}, started.map(function(id){
-      var a = admin[id];
-      return item(id, S.mineItem(a.to || "…"), link("m", id) + "#k=" + a.token, S.mineManage);
-    })));
+    box.appendChild(el("ul", {}, started.map(function(x){ return item(x, link("m", x.id) + "#k=" + x.token, S.mineManage); })));
   }
   if (signed.length){
     box.appendChild(el("p", { class: "gz-small", text: S.mineSigned }));
-    box.appendChild(el("ul", {}, signed.map(function(id){
-      return item(id, S.mineItem(msgs[id].to || "…"), link("g", id), S.mineOpen);
-    })));
+    box.appendChild(el("ul", {}, signed.map(function(x){ return item(x, link("g", x.id), S.mineOpen); })));
   }
   var share = document.getElementById("shareStep");
   if (share) share.appendChild(box);
@@ -456,7 +483,10 @@ function signMode(id){
     if (card.status === "done") return sentView(panel, card, r);
     showCard(card, { message: S.signerInnerMsg(card), sender: S.recvBy(card.organiser) });
     signForm(panel, card, r.count);
-  }, function(err){ failView(panel, err.status === 404 ? S.notFound : errText(err.code)); });
+  }, function(err){
+    if (err.status === 404) store.set("msg", id, null);
+    failView(panel, err.status === 404 ? S.notFound : errText(err.code));
+  });
 }
 function signForm(panel, card, count){
   var mine = store.get("msg", card.id), countPill;
@@ -567,7 +597,10 @@ function manageMode(id){
   var H = { Authorization: "Bearer " + token };
   panel.appendChild(status(S.loading));
   function load(){
-    api("GET", "/" + id + "/admin", undefined, H).then(function(r){ render(r); }, function(err){ failView(panel, err.status === 404 ? S.notFound : errText(err.code)); });
+    api("GET", "/" + id + "/admin", undefined, H).then(function(r){ render(r); }, function(err){
+      if (err.status === 404) store.set("admin", id, null);
+      failView(panel, err.status === 404 ? S.notFound : errText(err.code));
+    });
   }
   function render(r){
     var card = r.card, done = card.status === "done";
