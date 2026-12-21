@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.15.3";
+var APP_VERSION="1.16.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -6000,8 +6000,8 @@ function hollyCorner(ctx,x,y,u,fx,fy){
    any size (preview, PNG, video) and in the occasion's ink colour. */
 var SIGN_COLORS={ navy:"#1f2f5c", gold:"gold", wine:"#7d1f35" };
 /* the colour for the signature; gold is a metallic gradient across the box */
-function signStroke(ctx,x0,y0,x1,y1){
-  var c=state.signColor;
+function signStroke(ctx,x0,y0,x1,y1,colorKey){
+  var c=colorKey||state.signColor;
   if (c==="gold"){
     var g=ctx.createLinearGradient(x0,y0,x1,y1);
     g.addColorStop(0,"#9a6f12"); g.addColorStop(0.45,"#c9982e"); g.addColorStop(0.6,"#e2bc55"); g.addColorStop(1,"#a0751a");
@@ -6023,10 +6023,11 @@ function signStrokePath(ctx,pts,map){
   }
   var l=map(pts[pts.length-1]); ctx.lineTo(l[0],l[1]);
 }
-function drawSignature(ctx,cx,top,maxW,maxH,color,u){
+function drawSignature(ctx,cx,top,maxW,maxH,color,u,strokes,colorKey){
+  var S=strokes||state.sign;
   var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,i,j,pt;
-  for (i=0;i<state.sign.length;i++) for (j=0;j<state.sign[i].length;j++){
-    pt=state.sign[i][j];
+  for (i=0;i<S.length;i++) for (j=0;j<S[i].length;j++){
+    pt=S[i][j];
     if (pt[0]<x0) x0=pt[0]; if (pt[0]>x1) x1=pt[0];
     if (pt[1]<y0) y0=pt[1]; if (pt[1]>y1) y1=pt[1];
   }
@@ -6036,9 +6037,9 @@ function drawSignature(ctx,cx,top,maxW,maxH,color,u){
   var ox=cx-(x0+bw/2)*k, oy=top+maxH/2-(y0+bh/2)*k;
   var map=function(q){ return [ox+q[0]*k, oy+q[1]*k]; };
   ctx.save();
-  ctx.strokeStyle=signStroke(ctx,ox+x0*k,oy+y0*k,ox+x1*k,oy+y1*k); ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.strokeStyle=signStroke(ctx,ox+x0*k,oy+y0*k,ox+x1*k,oy+y1*k,colorKey); ctx.lineCap="round"; ctx.lineJoin="round";
   ctx.lineWidth=Math.max(2.8*u,Math.min(6.8*u,k*0.0095));
-  for (i=0;i<state.sign.length;i++) if (state.sign[i].length){ signStrokePath(ctx,state.sign[i],map); ctx.stroke(); }
+  for (i=0;i<S.length;i++) if (S[i].length){ signStrokePath(ctx,S[i],map); ctx.stroke(); }
   ctx.restore();
 }
 function renderInner(ctx,W,H,fxTime){
@@ -8091,4 +8092,19 @@ if (document.fonts && document.fonts.ready){
   });
   update();
 })();
+
+/* small hook for js/group.js (group cards): lets it reuse the card preview,
+   templates and signature drawing without touching the editor itself */
+window.GZ_API={
+  state:state, occasion:OCC_ID, t:t, tplDef:tplDef, redraw:redraw, setPage:setPage,
+  applyTemplate:applyTemplate, drawSignature:drawSignature, signHasInk:signHasInk,
+  setTexts:function(o){
+    ["headline","to","message","sender"].forEach(function(k){ if (o[k]!==undefined) state[k]=o[k]; });
+    var ids={headline:"headlineInput",to:"toInput",message:"messageInput",sender:"senderInput"};
+    Object.keys(ids).forEach(function(k){ var el=document.getElementById(ids[k]); if (el) el.value=state[k]; });
+    redraw();
+  },
+  clearSign:function(){ state.sign=[]; var b=document.getElementById("signClearBtn"); if (b){ b.disabled=false; b.click(); } }
+};
+document.dispatchEvent(new Event("gz:ready"));
 })();
