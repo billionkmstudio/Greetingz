@@ -1,3 +1,10 @@
+# Greetingz v1.16.3
+
+- 「Greetingz」字款改用圓角 Fredoka（SIL OFL），配金 → 珊瑚橙 → 粉紅 → 淡紫漸變色。
+- 手機版副題改用短版（「自製賀卡 · 附音樂 · 免費」／「E-cards · music · free」），同品牌名保持喺同一行。
+- 分頁標題改為「Greetingz — 自製電子賀卡｜<節日卡>」（英文版「Greetingz — Make your own e-cards | <card>」）。
+- 版本號 ?v=1.16.3。
+
 # Greetingz v1.16.2
 
 - 「Greetingz」品牌移到頁頂第一行，撳一下返主頁（中文版去 /，英文版去 /en/）。
