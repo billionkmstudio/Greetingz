@@ -584,3 +584,10 @@
   .gz-mine li .btn{ flex:none; padding:8px 16px; min-height:44px; font-size:14px; text-decoration:none; }
   .gz-mine-nav{ font-weight:700; }
   .btn.gz-wide{ width:100%; margin-top:10px; text-decoration:none; }
+  /* brand on its own first line, linking home (all occasions) */
+  .hero .top-brand{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:18px 20px 4px; }
+  .hero .brand-link{ text-decoration:none; border-radius:6px; }
+  .hero .brand-link:hover .brand-name{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
+  .hero .brand-link:focus-visible{ outline:3px solid var(--gold2); outline-offset:4px; }
+  .hero .top-brand .brand-name{ font-size:34px; }
+  @media (min-width:940px){ .hero .top-brand{ padding:22px 24px 4px; } }
