@@ -4,7 +4,7 @@
    (day, occasion, kind) with a running total.
    Needs a D1 database bound as DB (see schema.sql). Without the binding
    it answers 204 and does nothing, so the site works before setup. */
-const OCCASIONS = new Set(["christmas","birthday","thankyou","newyear","cny","anniversary"]);
+const OCCASIONS = new Set(["christmas","birthday","thankyou","newyear","cny","solstice","anniversary"]);
 const KINDS = new Set(["png-cover","png-inner","png-spread","share","video"]);
 const LANGS = new Set(["zh","en"]);
 

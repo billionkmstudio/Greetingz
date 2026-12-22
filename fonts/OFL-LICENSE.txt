@@ -1,3 +1,5 @@
+Yuji Boku: Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
+
 Lobster: Copyright 2010 The Lobster Project Authors (https://github.com/impallari/The-Lobster-Font), with Reserved Font Name "Lobster".
 Google Inc.
 

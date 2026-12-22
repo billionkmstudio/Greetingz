@@ -183,6 +183,19 @@ var TEMPLATES_ANN = [
     text:"#a3173a", sub:"#4f6b44", accent:"#e2546f", deco:ANN_DECO }
 ];
 
+/* ---- winter solstice posters (v1.17): img/dz*.webp, original 3D-rendered scenes.
+   poster: the cover carries every word (title, To, message, sender, signature)
+   so a single picture can be sent; see renderPoster. ---- */
+var DZ_DECO={snow:false,stars:false,clouds:false,plum:false};
+var TEMPLATES_DZ = [
+  { id:"dzRed", name:t("tpl.dzRed"), group:"poster", scene:"dzRed", layout:"arch", font:"script", animated:true, stillT:1.3,
+    text:"#ffe39a", sub:"#fff0d2", accent:"#f2c55c", deco:DZ_DECO, poster:{ grad:["#fff3c4","#f3c65f","#d99a2f"], y:0.125, bottom:0.555 } },
+  { id:"dzNight", name:t("tpl.dzNight"), group:"poster", scene:"dzNight", layout:"arch", font:"script", animated:true, stillT:1.3,
+    text:"#ffe9b8", sub:"#f4f3ff", accent:"#f6cf7a", deco:DZ_DECO, poster:{ grad:["#fffbe6","#ffe3a0","#f0bb58"], y:0.12, bottom:0.54, shade:"8,20,52" } },
+  { id:"dzTable", name:t("tpl.dzTable"), group:"poster", scene:"dzTable", layout:"arch", font:"script", light:true, animated:true, stillT:1.3,
+    text:"#b3202a", sub:"#5a3324", accent:"#c98a2e", deco:DZ_DECO, poster:{ grad:["#d8323a","#b3202a","#8f131d"], y:0.108, bottom:0.44 } }
+];
+
 /* Everything that differs between occasions. To add one (e.g. Valentine's):
    add its templates + scenes, an entry here, a strings block in js/i18n.js,
    and a page shell like birthday.html with data-occasion set. */
@@ -242,6 +255,17 @@ var OCCASIONS={
     deco:[{key:"lanterns",label:t("deco.lanterns")},{key:"plum",label:t("deco.plum")},{key:"clouds",label:t("deco.clouds")},{key:"coins",label:t("deco.coins")}],
     ageField:false, flipBg:["#a3141e","#7a0b14","#3a050a"], inkHead:"#b3202a", ink:"#3a1d14", muted:"#7a5a48", particles:"sparks"
   },
+  solstice:{
+    templates:TEMPLATES_DZ, defaultTpl:"dzRed", poster:true, shareKind:"cover",
+    groups:[{ key:"poster", title:t("groupPoster") }],
+    showcase:[["dzNight"],["dzRed"],["dzTable"]],
+    presets:t("presets"), msgPresets:t("msgPresets"),
+    music:["jasmine","canon","ode","none"], defaultMusic:"jasmine",
+    fx:[{key:"snow",label:t("fx.snow")},{key:"lanterns",label:t("fx.lanterns")},{key:"petals",label:t("fx.petals")},{key:"stars",label:t("fx.stars")}],
+    fxOn:["snow"],
+    deco:[{key:"snow",label:t("deco.snow")},{key:"stars",label:t("deco.stars")},{key:"clouds",label:t("deco.clouds")},{key:"plum",label:t("deco.plum")}],
+    ageField:false, flipBg:["#8f1a22","#5c0c14","#2a0408"], inkHead:"#b3202a", ink:"#3a1d14", muted:"#7a5a48", particles:"petals"
+  },
   anniversary:{
     templates:TEMPLATES_ANN, defaultTpl:"annRoseHeart",
     groups:[{ key:"romance", title:t("groupRomance") },{ key:"story", title:t("groupStory") },{ key:"forever", title:t("groupForever") }],
@@ -256,7 +280,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.16.7";
+var APP_VERSION="1.17.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -296,6 +320,7 @@ function glow(ctx,x,y,r,color,alpha){
   ctx.save(); ctx.globalAlpha=alpha; ctx.fillStyle=g; circ(ctx,x,y,r); ctx.restore();
 }
 function headlineFont(size){
+  if (state.font==="script" && OCC.poster) return size+"px 'Great Vibes','Yuji Boku','LXGW WenKai TC',cursive";
   if (state.font==="script") return size+"px 'Great Vibes','Ma Shan Zheng',cursive";
   if (state.font==="modern") return "900 "+size+"px 'Noto Sans TC',sans-serif";
   if (state.font==="festive") return "700 "+size+"px 'Mountains of Christmas','LXGW WenKai TC',cursive";
@@ -313,6 +338,7 @@ function ensureCanvasFonts(){
   var saved=state.font, specs=[];
   ["script","modern","classic","festive"].forEach(function(f){ state.font=f; specs.push(headlineFont(60)); });
   state.font=saved;
+  if (OCC.poster) specs.push(posterFont(40));
   specs.push(bodyFont(39,500),bodyFont(39,700),bodyFont(34,900));
   var missing=specs.filter(function(sp){ try{ return !document.fonts.check(sp,text); }catch(e){ return false; } });
   if (!missing.length){ fontWaitKey=""; return; }
@@ -3641,7 +3667,7 @@ function drawDecorations(ctx,W,H){
   if (OCC_ID==="birthday") drawBdayDecorations(ctx,W,H,u);
   if (OCC_ID==="thankyou") drawTyDecorations(ctx,W,H,u);
   if (OCC_ID==="newyear") drawNyDecorations(ctx,W,H,u);
-  if (OCC_ID==="cny") drawCnyDecorations(ctx,W,H,u);
+  if (OCC_ID==="cny"||OCC_ID==="solstice") drawCnyDecorations(ctx,W,H,u);
   if (OCC_ID==="anniversary") drawAnnDecorations(ctx,W,H,u);
   if (state.deco.baubles){
     rnd=mulberry(71);
@@ -5540,6 +5566,35 @@ BDAY_SCENES.cnyGoldGoat={ animated:true, file:"cnyGoldGoat", bgColor:"#0b1230",
     bdGlints(ctx,u,tm,791,22,60,60,940,1340,"rgba(255,240,200,1)",16);
   } };
 
+/* ---- winter solstice scenes: steam over the bowl plus one live touch each ---- */
+function dzSteam(ctx,u,tm,x,y,k){
+  ctx.save(); ctx.filter="none";
+  [[-150,0.2],[10,2.1],[165,4.0]].forEach(function(s){ ctx.globalAlpha=k; tySteam(ctx,x+s[0]*u,y,u,tm,s[1]); });
+  ctx.restore();
+}
+BDAY_SCENES.dzRed={ animated:true, file:"dzRed", bgColor:"#6a0a10",
+  fx:function(ctx,W,H,u,tm){
+    dzSteam(ctx,u,tm,500*u,1010*u,0.8);
+    cnyGlitter(ctx,W,H,u,tm,1701,30,function(x,y){ return y>0.66?0:0.8; });
+    bdGlints(ctx,u,tm,1702,9,60,680,940,940,"rgba(255,226,150,1)",15);
+  } };
+BDAY_SCENES.dzNight={ animated:true, file:"dzNight", bgColor:"#12284f",
+  fx:function(ctx,W,H,u,tm){
+    dzSteam(ctx,u,tm,500*u,1010*u,0.8);
+    var r=mulberry(1711), i;
+    for (i=0;i<70;i++){
+      var x0=r(), y0=r(), sp=0.03+r()*0.05, ph=r()*6.28, sz=1.6+r()*3.6;
+      ctx.globalAlpha=0.35+r()*0.5; ctx.fillStyle="#ffffff";
+      circ(ctx,((x0+Math.sin(tm*0.7+ph)*0.018+1)%1)*W,((y0+tm*sp)%1.04-0.02)*H,sz*u);
+    }
+    ctx.globalAlpha=1;
+  } };
+BDAY_SCENES.dzTable={ animated:true, file:"dzTable", bgColor:"#f3dfbf",
+  fx:function(ctx,W,H,u,tm){
+    dzSteam(ctx,u,tm,500*u,1080*u,0.7);
+    cnyPetals(ctx,W,H,u,tm,1721,9,0.75,function(x,y){ return (y<0.42&&x>0.1&&x<0.9)?0.12:1; });
+  } };
+
 /* cover decorations (step 3 checkboxes) */
 function drawCnyDecorations(ctx,W,H,u){
   if (state.deco.clouds){
@@ -5894,6 +5949,66 @@ function ornament(ctx,cx,y,u,color){
   ctx.fillStyle=color; circ(ctx,cx-168*u,y,4*u); circ(ctx,cx+168*u,y,4*u);
 }
 
+/* ---------- poster cover: every word on the one picture ----------
+   Title, ornament, To line, message, sender and signature are fitted
+   between the title and poster.bottom, stepping down in size until they
+   fit. Group cards keep the messages inside, so there it is title only. */
+function posterFont(size){ return "700 "+size+"px 'LXGW WenKai TC','Noto Serif TC',serif"; }
+function renderPoster(ctx,W,H,u,tpl,title){
+  var P=tpl.poster, group=document.body.classList.contains("gz-mode");
+  var msg=group?"":(state.message||"").trim(), sender=group?"":(state.sender||"").trim(), to=group?"":toText();
+  var hasSign=!group&&signHasInk(), cx=W/2, bottom=P.bottom*H, ty=P.y*H, g;
+  ctx.save();
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  if (P.shade){
+    g=ctx.createLinearGradient(0,0,0,bottom+110*u);
+    g.addColorStop(0,"rgba("+P.shade+",0.30)"); g.addColorStop(0.55,"rgba("+P.shade+",0.62)");
+    g.addColorStop(0.8,"rgba("+P.shade+",0.50)"); g.addColorStop(1,"rgba("+P.shade+",0)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,bottom+110*u);
+  }
+  /* find the largest layout that fits; a long message shrinks the title too */
+  var L=[[46,72],[42,65],[38,58],[34,51],[30,45],[27,40],[25,36]], TS=[1,0.74], i, k, size, top, lines=[], fs, lh, signH=0, fits=false;
+  var maxW=W-(msg.length>60?170:230)*u, full=fitHeadline(ctx,title,W-190*u,(state.font==="script"?196:164)*u,u);
+  for (k=0;k<TS.length&&!fits;k++){
+    size=full*TS[k];
+    top=ty+Math.max(size*0.5,50*u)+(k?14:26)*u;
+    for (i=k?3:0;i<L.length&&!fits;i++){
+      if (!k&&i>4) break;
+      fs=L[i][0]*u; lh=L[i][1]*u; signH=hasSign?Math.max(78*u,lh*1.7):0;
+      ctx.font=posterFont(fs);
+      lines=msg?wrapText(ctx,msg,maxW):[];
+      fits=top+(k?48:62)*u+(to?lh:0)+lines.length*lh+(sender?lh*1.1:0)+signH-lh*0.5<=bottom;
+    }
+  }
+  k=size<full?1:0;
+  /* title: brushed metal / lacquer gradient */
+  ctx.font=headlineFont(size);
+  g=ctx.createLinearGradient(0,ty-size*0.55,0,ty+size*0.55);
+  g.addColorStop(0,P.grad[0]); g.addColorStop(0.5,P.grad[1]); g.addColorStop(1,P.grad[2]);
+  if (!tpl.light){ ctx.shadowColor="rgba(20,0,0,0.55)"; ctx.shadowBlur=22*u; ctx.shadowOffsetY=6*u; }
+  ctx.fillStyle=g; ctx.fillText(title,cx,ty);
+  ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+  ornament(ctx,cx,top,u,tpl.accent);
+  top+=(k?48:62)*u;
+  if (!fits){
+    var room=Math.max(1,Math.floor((bottom+lh*0.5-top-(to?lh:0)-(sender?lh*1.1:0)-signH)/lh));
+    if (lines.length>room){ lines=lines.slice(0,room); lines[room-1]=lines[room-1].replace(/.$/,"")+"\u2026"; }
+  }
+  if (!tpl.light){ ctx.shadowColor="rgba(10,0,0,0.6)"; ctx.shadowBlur=10*u; ctx.shadowOffsetY=2*u; }
+  var y=top; ctx.font=posterFont(fs);
+  if (to){ ctx.fillStyle=tpl.light?tpl.text:tpl.accent; ctx.fillText(to,cx,y); y+=lh; }
+  ctx.fillStyle=tpl.sub;
+  lines.forEach(function(line){ ctx.fillText(line,cx,y); y+=lh; });
+  if (sender){ y+=lh*0.1; ctx.fillStyle=tpl.light?tpl.text:tpl.accent; ctx.fillText(sender,cx,y); y+=lh; }
+  if (hasSign){
+    /* dark ink would vanish on a dark scene: use the light text colour there */
+    var key=state.signColor;
+    if (tpl.light||key==="gold") drawSignature(ctx,cx,y-lh*0.42,380*u,signH,tpl.sub,u);
+    else { SIGN_COLORS.poster=tpl.sub; drawSignature(ctx,cx,y-lh*0.42,380*u,signH,tpl.sub,u,null,"poster"); delete SIGN_COLORS.poster; }
+  }
+  ctx.restore();
+}
+
 /* ---------- page 1: cover (scenery + title only) ---------- */
 var COVER_TITLE_Y={ wcTree:0.845, pugStocking:0.115, highlandDawn:0.105, penguinsSlope:0.10,
   polarBear:0.10, kittensGift:0.088, moonVillage:0.082, gingerbread:0.105, wcVillage:0.115,
@@ -5918,6 +6033,7 @@ function renderCover(ctx,W,H,tm){
   drawScene(ctx,W,H,tpl.scene);
   drawDecorations(ctx,W,H);
   var title=(state.headline||"").trim()||t("defaultHeadline");
+  if (tpl.poster){ renderPoster(ctx,W,H,u,tpl,title); return; }
   var ty=H*(COVER_TITLE_Y[tpl.scene]||0.315);
   /* Tokyo: tower owns the right side, so the title stacks at top-left.
      Moon village: the giant moon owns the top-right, title sits top-left. */
@@ -6069,13 +6185,13 @@ function renderInner(ctx,W,H,fxTime){
   if (OCC_ID==="birthday") drawBdayInnerDecor(ctx,W,H,u,s,tpl);
   else if (OCC_ID==="thankyou") drawTyInnerDecor(ctx,W,H,u,s);
   else if (OCC_ID==="newyear") drawNyInnerDecor(ctx,W,H,u,s);
-  else if (OCC_ID==="cny") drawCnyInnerDecor(ctx,W,H,u,s);
+  else if (OCC_ID==="cny"||OCC_ID==="solstice") drawCnyInnerDecor(ctx,W,H,u,s);
   else if (OCC_ID==="anniversary") drawAnnInnerDecor(ctx,W,H,u,s);
   else {
     bow(ctx,W/2,s.y-22*u,0.72*u);
     hollySprig(ctx,s.x+s.w-52*u,s.y+s.h-58*u,0.72,u,777,-0.6);
   }
-  if (OCC_ID!=="thankyou"&&OCC_ID!=="newyear"&&OCC_ID!=="cny"&&OCC_ID!=="anniversary") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
+  if (OCC_ID!=="thankyou"&&OCC_ID!=="newyear"&&OCC_ID!=="cny"&&OCC_ID!=="solstice"&&OCC_ID!=="anniversary") sparkle(ctx,s.x+34*u,s.y+96*u,14*u,tpl.accent,0.95);
   /* greetings */
   var ink=OCC.ink, muted=OCC.muted, wine=OCC.inkHead;
   ctx.textAlign="center"; ctx.textBaseline="middle";
@@ -7347,6 +7463,8 @@ canvas.addEventListener("wheel",function(ev){
 },{passive:false});
 
 /* ================= controls ================= */
+/* where typed words show up: posters carry them on the cover */
+function showWordsForEdit(){ if (!OCC.poster) showInnerForEdit(); else if (state.page!=="cover") setPage("cover",false); }
 function showInnerForEdit(){ if (state.page!=="inner") setPage("inner",false); }
 document.getElementById("zoomRange").addEventListener("input",function(ev){
   state.transforms[0].zoom=ev.target.value/100;
@@ -7387,7 +7505,7 @@ if (msgWrap) OCC.msgPresets.forEach(function(p){
   b.addEventListener("click",function(){
     state.message=p[1];
     document.getElementById("messageInput").value=p[1];
-    syncMsgPresets(); showInnerForEdit(); redraw();
+    syncMsgPresets(); showWordsForEdit(); redraw();
   });
   msgWrap.appendChild(b);
 });
@@ -7400,13 +7518,13 @@ document.getElementById("headlineInput").addEventListener("input",function(ev){
   state.headline=ev.target.value; syncPresets(); redraw();
 });
 document.getElementById("messageInput").addEventListener("input",function(ev){
-  state.message=ev.target.value; syncMsgPresets(); showInnerForEdit(); redraw();
+  state.message=ev.target.value; syncMsgPresets(); showWordsForEdit(); redraw();
 });
 document.getElementById("toInput").addEventListener("input",function(ev){
-  state.to=ev.target.value; showInnerForEdit(); redraw();
+  state.to=ev.target.value; showWordsForEdit(); redraw();
 });
 document.getElementById("senderInput").addEventListener("input",function(ev){
-  state.sender=ev.target.value; showInnerForEdit(); redraw();
+  state.sender=ev.target.value; showWordsForEdit(); redraw();
 });
 /* signature pad: draws live in the editor, then the card redraws from state.sign */
 (function(){
@@ -7433,7 +7551,7 @@ document.getElementById("senderInput").addEventListener("input",function(ev){
     var r=pad.getBoundingClientRect();
     return [clamp((ev.clientX-r.left)/r.width,0,1), clamp((ev.clientY-r.top)/r.width,0,1/3)];
   }
-  function changed(){ showInnerForEdit(); redraw(); }
+  function changed(){ showWordsForEdit(); redraw(); }
   pad.addEventListener("pointerdown",function(ev){
     if (ev.button>0) return;
     ev.preventDefault(); pad.setPointerCapture(ev.pointerId);
@@ -7617,19 +7735,20 @@ document.getElementById("dlCover").addEventListener("click",function(){ openExpo
 document.getElementById("dlInner").addEventListener("click",function(){ openExport("inner"); });
 document.getElementById("dlSpread").addEventListener("click",function(){ openExport("spread"); });
 /* 分享完成品：只喺最後一步出現，分享嘅係打開版（封面＋內頁並排） */
+var SHARE_KIND=OCC.shareKind||"spread";
 document.getElementById("shareBtn").addEventListener("click",function(){
-  exportCanvas("spread").toBlob(function(blob){
+  exportCanvas(SHARE_KIND).toBlob(function(blob){
     if (!blob){ toast(tr("imgFail")); return; }
-    var file=new File([blob],KIND_FILE.spread,{type:"image/png"});
+    var file=new File([blob],KIND_FILE[SHARE_KIND],{type:"image/png"});
     logCard("share");
     if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
       navigator.share({files:[file],title:t("wish"),text:shareText()}).then(function(){
         toast(tr("doneShareSpread"),4500);
       }).catch(function(err){
-        if (!err || err.name!=="AbortError") openExport("spread");
+        if (!err || err.name!=="AbortError") openExport(SHARE_KIND);
       });
     } else {
-      openExport("spread");
+      openExport(SHARE_KIND);
       toast(tr("noShareSpread"),5000);
     }
   },"image/png");
@@ -8062,12 +8181,12 @@ function toast(msg,ms){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){ el.classList.remove("show"); },ms||2800);
 }
-if (OCC_ID==="birthday" || OCC_ID==="thankyou" || OCC_ID==="newyear" || OCC_ID==="cny" || OCC_ID==="anniversary"){
+if (OCC_ID==="birthday" || OCC_ID==="thankyou" || OCC_ID==="newyear" || OCC_ID==="cny" || OCC_ID==="solstice" || OCC_ID==="anniversary"){
   /* the placeholder photo is a crop of one of the cover paintings */
   sampleImg=document.createElement("canvas"); sampleImg.width=900; sampleImg.height=900;
   (function(){ var sx=sampleImg.getContext("2d"); sx.fillStyle="#fbf3ec"; sx.fillRect(0,0,900,900);
     var im=new Image(); im.onload=function(){ sx.drawImage(im,0,0,900,900); try{ redraw(); }catch(e){} };
-    im.src=ASSET_BASE+({thankyou:"img/tySample.webp",newyear:"img/nySample.webp",cny:"img/cnySample.webp",anniversary:"img/annSample.webp"}[OCC_ID]||"img/bdSample.webp"); })();
+    im.src=ASSET_BASE+({thankyou:"img/tySample.webp",newyear:"img/nySample.webp",cny:"img/cnySample.webp",solstice:"img/dzSample.webp",anniversary:"img/annSample.webp"}[OCC_ID]||"img/bdSample.webp"); })();
 } else makeSample();
 document.getElementById("headlineInput").value=state.headline;
 document.getElementById("messageInput").value=state.message;

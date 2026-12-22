@@ -477,6 +477,29 @@
   html[data-occasion="cny"] .modal-backdrop{ background:rgba(40,4,8,.74); }
   html[data-occasion="cny"] .face,
   html[data-occasion="cny"] .record-canvas{ background:#7a0b14; }
+  /* ---------- winter solstice theme: warm red + gold ---------- */
+  html[data-occasion="solstice"]{
+    --green:#7a0b14; --green2:#9a1520; --burgundy:#c8161f; --burgundy2:#9a0f17;
+    --cream:#fff8ee; --paper:#fffdf8; --ink:#3a1d14; --muted:#7a5a48;
+    --gold:#b9821f; --gold2:#f2c55c; --line:#f0dcc6;
+    --shadow:0 24px 60px rgba(60,4,8,.38);
+  }
+  html[data-occasion="solstice"] .hero{
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(242,197,92,.32), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(255,90,60,.35), transparent 60%),
+      linear-gradient(160deg, #b51a24 0%, var(--green) 55%, #3a050a 100%);
+  }
+  html[data-occasion="solstice"] .hero .lede,
+  html[data-occasion="solstice"] .hero .brand-sub,
+  html[data-occasion="solstice"] .show-card span{ color:#ffeedd; }
+  html[data-occasion="solstice"] .hero .privacy{ color:#f6d9cc; }
+  html[data-occasion="solstice"] .tpl.selected{ background:#fff1e6; }
+  html[data-occasion="solstice"] .upload-btn{ background:#fff7f0; }
+  html[data-occasion="solstice"] .upload-btn.drag{ background:#ffe8da; }
+  html[data-occasion="solstice"] .modal-backdrop{ background:rgba(40,4,8,.74); }
+  html[data-occasion="solstice"] .face,
+  html[data-occasion="solstice"] .record-canvas{ background:#7a0b14; }
   /* ---------- anniversary theme: deep wine + rose + gold ---------- */
   html[data-occasion="anniversary"]{
     --green:#5a1430; --green2:#7a1f3d; --burgundy:#c41f45; --burgundy2:#951733;

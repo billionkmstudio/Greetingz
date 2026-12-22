@@ -21,7 +21,7 @@
    Privacy: messages are kept until 12 months after the card is sent, then
    deleted. Tokens are random and only their SHA-256 hashes are stored. */
 
-const OCCASIONS = new Set(["christmas", "birthday", "thankyou", "newyear", "cny", "anniversary"]);
+const OCCASIONS = new Set(["christmas", "birthday", "thankyou", "newyear", "cny", "solstice", "anniversary"]);
 const LANGS = new Set(["zh", "en"]);
 const SIGN_COLORS = new Set(["ink", "navy", "gold", "wine"]);
 const LIMITS = { name: 40, to: 40, title: 60, organiser: 40, body: 300, reply: 500, messages: 200, strokes: 60, points: 3000 };

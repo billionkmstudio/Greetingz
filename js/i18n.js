@@ -566,6 +566,93 @@ window.GZ_I18N = {
    "tpl.cnyGoldGoat": "金線羊頭",
    "groupGoats": "羊羊造型"
   },
+  "solstice": {
+   "card": "冬至圖",
+   "editorTitle": "四步整好你嘅{card}",
+   "editorSub": "揀底圖 → 改祝福語同簽名 → 預覽 → 下載／分享。一張圖就有齊所有字。",
+   "music": "音樂",
+   "wish": "冬至快樂",
+   "filePrefix": "winter-solstice",
+   "defaultHeadline": "冬至快樂",
+   "defaultMessage": "願你湯圓暖暖，人月圓圓，\n一家平安健康，事事順心！",
+   "defaultSender": "",
+   "senderPh": "例如：大文一家敬賀",
+   "citySuffix": "",
+   "openCard": "打開內頁",
+   "closeCard": "返回冬至圖",
+   "previewSmall": "字會直接印喺圖上面",
+   "step1": "揀底圖",
+   "step1Sub": "三款原創立體底圖，標題同祝福語會自動排好。",
+   "step2": "上載相片（可選）",
+   "step2Sub": "淨係想傳一張冬至圖？<strong>可以跳過呢步。</strong>想加相，相片或者短片會放喺內頁，最多 3 個；匯出短片時會一齊見到。",
+   "toNote": "會喺圖上面祝福語之前顯示，例如「親愛的媽媽：」；留空就唔顯示。",
+   "signNote": "用手指或者滑鼠喺框入面簽，簽完會即刻出現喺圖上面。深色底圖會自動用淺色或者金色筆跡。",
+   "step4Sub": "最快係<strong>分享冬至圖</strong>，一張圖直接傳 WhatsApp。想有音樂同開卡效果，就匯出短片。",
+   "dlCover": "下載冬至圖 PNG",
+   "shareSpread": "分享冬至圖俾親友",
+   "doneShareSpread": "✓ 已完成儲存／分享冬至圖",
+   "hintCover": "所有祝福語都喺呢張圖上面，改字會即刻更新。撳「打開內頁」可以睇埋內頁",
+   "dlNote": "冬至圖 1500 × 2100（底部另加一條細品牌條），啱 WhatsApp 傳送同 5 × 7 吋相紙。",
+   "msgPresetNote": "揀一段即刻填入，之後可以再改：",
+   "msgPresets": [
+    [
+     "家人",
+     "冬大過年，一家人齊齊整整食餐飯，就係最大嘅福氣。祝屋企人身體健康、平平安安！"
+    ],
+    [
+     "長輩",
+     "天氣轉涼，記得著多件衫、飲多啲暖水。祝你身體健康、福壽安康，冬至快樂！"
+    ],
+    [
+     "朋友",
+     "湯圓食多粒，煩惱少一啲！祝你團團圓圓、甜甜蜜蜜，好運滾滾來！"
+    ],
+    [
+     "情侶／夫婦",
+     "最長嘅夜晚，有你喺身邊就最暖。以後每個冬至，都一齊食湯圓。"
+    ],
+    [
+     "同事",
+     "今日早啲收工返去做冬！祝你同屋企人冬至快樂，事事順心。"
+    ],
+    [
+     "客人",
+     "多謝你一直以來嘅支持。祝你闔家團圓、身體健康、生意興隆！"
+    ],
+    [
+     "遠方",
+     "今年未能夠一齊做冬，隔住山同海，都想同你講聲：記得食湯圓，我好掛住你。"
+    ]
+   ],
+   "musicNote": "<strong>打開卡就會自動播放</strong>，合上卡就停。單張圖冇聲，短片先有。全部都係公有領域樂曲，即時合成編曲。",
+   "musicStylesList": [
+    "茉莉花・悠揚版：慢板鋼琴加弦樂",
+    "卡農 Canon in D：溫柔鋼琴加弦樂",
+    "歡樂頌 Ode to Joy：明亮開朗"
+   ],
+   "footerScript": "Happy Winter Solstice",
+   "footerLine": "人團圓，湯圓甜。",
+   "presets": [
+    "冬至快樂",
+    "冬至安康",
+    "冬至團圓",
+    "冬大過年",
+    "溫暖過冬",
+    "闔家團圓"
+   ],
+   "fx.lanterns": "燈籠搖曳",
+   "fx.petals": "梅花飄落",
+   "deco.clouds": "金色祥雲",
+   "deco.plum": "梅花",
+   "song.jasmine": "茉莉花・悠揚版",
+   "song.jasmineShort": "茉莉花（悠揚）",
+   "song.canon": "卡農 Canon in D",
+   "song.canonShort": "卡農",
+   "groupPoster": "湯圓底圖",
+   "tpl.dzRed": "紅碗湯圓",
+   "tpl.dzNight": "雪夜湯圓",
+   "tpl.dzTable": "團圓桌"
+  },
   "anniversary": {
    "card": "週年紀念卡",
    "toPh": "例如：親愛的老婆、Mary",
@@ -1209,6 +1296,93 @@ window.GZ_I18N = {
    "tpl.cnyWoolly": "Watercolour Sheep",
    "tpl.cnyGoldGoat": "Gold Line Goat",
    "groupGoats": "Goats in many styles"
+  },
+  "solstice": {
+   "card": "Winter Solstice picture",
+   "editorTitle": "Make your {card} in four steps",
+   "editorSub": "Pick a scene → edit the words and sign → preview → download / share. One picture carries every word.",
+   "music": "music",
+   "wish": "Happy Winter Solstice",
+   "filePrefix": "winter-solstice",
+   "defaultHeadline": "Happy Winter Solstice",
+   "defaultMessage": "Warm tangyuan, a full table and everyone together. Wishing you health and happiness!",
+   "defaultSender": "",
+   "senderPh": "e.g. With love, the Wongs",
+   "citySuffix": "",
+   "openCard": "Open the inside page",
+   "closeCard": "Back to the picture",
+   "previewSmall": "Your words appear on the picture",
+   "step1": "Pick a scene",
+   "step1Sub": "Three original 3D scenes. The title and message lay themselves out.",
+   "step2": "Add photos (optional)",
+   "step2Sub": "Just want one picture to send? <strong>Skip this step.</strong> Photos or videos (up to 3) go on the inside page and show in the exported video.",
+   "toNote": "Shown above your message on the picture, e.g. “Dear Mum,”. Leave it empty to hide it.",
+   "signNote": "Sign in the box with your finger or mouse and it appears on the picture. Dark scenes use light or gold ink automatically.",
+   "step4Sub": "Quickest: <strong>share the picture</strong> straight to WhatsApp. For music and the opening effect, export a video.",
+   "dlCover": "Download picture PNG",
+   "shareSpread": "Share the picture",
+   "doneShareSpread": "✓ Picture saved / shared",
+   "hintCover": "All your words are on this picture and update as you type. Tap “Open the inside page” to see the rest",
+   "dlNote": "The picture is 1500 × 2100 plus a thin brand strip below: right for WhatsApp and 5 × 7 inch prints.",
+   "msgPresetNote": "Tap one to fill it in, then edit as you like:",
+   "msgPresets": [
+    [
+     "Family",
+     "The whole family around one table is the best blessing of all. Wishing us good health and a cosy winter!"
+    ],
+    [
+     "Grandparents",
+     "It's getting cold, so wrap up warm. Wishing you good health and a happy Winter Solstice!"
+    ],
+    [
+     "Friend",
+     "More tangyuan, fewer worries! Wishing you sweetness, warmth and good luck."
+    ],
+    [
+     "Partner",
+     "The longest night is the warmest with you beside me. Let's share tangyuan every winter."
+    ],
+    [
+     "Colleague",
+     "Head home early for dinner tonight! Happy Winter Solstice to you and your family."
+    ],
+    [
+     "Customer",
+     "Thank you for your support. Wishing you and your family warmth, health and togetherness."
+    ],
+    [
+     "Far away",
+     "We can't share dinner this year, but I'm thinking of you. Remember to eat your tangyuan!"
+    ]
+   ],
+   "musicNote": "<strong>Plays automatically when the card opens</strong> and stops when it closes. The picture is silent; the video has music. All public-domain tunes, arranged live in your browser.",
+   "musicStylesList": [
+    "Jasmine Flower · Gentle: slow piano and strings",
+    "Canon in D: gentle piano and strings",
+    "Ode to Joy: bright and cheerful"
+   ],
+   "footerScript": "Happy Winter Solstice",
+   "footerLine": "Together, warm and sweet.",
+   "presets": [
+    "Happy Winter Solstice",
+    "Happy Dongzhi",
+    "冬至快樂",
+    "Warm Winter Wishes",
+    "Together Tonight",
+    "冬至團圓"
+   ],
+   "fx.lanterns": "Swinging lanterns",
+   "fx.petals": "Plum petals",
+   "deco.clouds": "Gold clouds",
+   "deco.plum": "Plum blossom",
+   "song.jasmine": "Jasmine Flower · Gentle",
+   "song.jasmineShort": "Jasmine (gentle)",
+   "song.canon": "Canon in D",
+   "song.canonShort": "Canon in D",
+   "groupPoster": "Tangyuan scenes",
+   "tpl.dzRed": "Red Bowl",
+   "tpl.dzNight": "Snowy Night",
+   "tpl.dzTable": "Family Table"
   },
   "anniversary": {
    "card": "anniversary card",
