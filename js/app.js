@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.16.5";
+var APP_VERSION="1.16.6";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -7519,7 +7519,27 @@ function exportCanvas(kind){
     if (kind==="cover") renderCover(x,c.width,c.height);
     else renderInner(x,c.width,c.height,2.4);
   }
+  return addBrandStrip(c);
+}
+/* thin brand strip under a downloaded or shared image: added below the
+   card, never on top of it, so it can't cover a title or a signature */
+function addBrandStrip(src){
+  var sh=Math.round(Math.min(src.width,src.height)*0.04);
+  var c=document.createElement("canvas");
+  c.width=src.width; c.height=src.height+sh;
+  var x=c.getContext("2d");
+  x.drawImage(src,0,0);
+  x.fillStyle="#0c2b1e"; x.fillRect(0,src.height,c.width,sh);
+  x.font=bodyFont(Math.round(sh*0.42),700);
+  x.fillStyle="#faf5ea"; x.textAlign="center"; x.textBaseline="middle";
+  x.fillText(t("madeWith"),c.width/2,src.height+sh/2+1);
   return c;
+}
+/* text sent with a shared card: the headline plus a tappable link back */
+function shareText(){
+  var en=(document.documentElement.lang||"").toLowerCase().indexOf("en")===0;
+  var url="https://greetingz.billionstudio.app"+(en?"/en/":"/");
+  return (state.headline ? state.headline+"\n\n" : "")+t("shareVia")+" "+url;
 }
 var KIND_LABEL={ cover:t("pageCover"), inner:t("pageInner"), spread:t("kindSpread") };
 var FILE_PREFIX=t("filePrefix");
@@ -7571,7 +7591,7 @@ document.getElementById("exportShare").addEventListener("click",function(){
   var file=null;
   try { file=new File([exportBlob],exportName,{type:"image/png"}); } catch(e){ file=null; }
   if (file && navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-    navigator.share({files:[file],title:t("wish"),text:state.headline}).then(function(){
+    navigator.share({files:[file],title:t("wish"),text:shareText()}).then(function(){
       setExportStatus(tr("imgDone"));
       toast(tr("doneShare"),4500);
     }).catch(function(err){
@@ -7609,7 +7629,7 @@ document.getElementById("shareBtn").addEventListener("click",function(){
     var file=new File([blob],KIND_FILE.spread,{type:"image/png"});
     logCard("share");
     if (navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      navigator.share({files:[file],title:t("wish"),text:state.headline}).then(function(){
+      navigator.share({files:[file],title:t("wish"),text:shareText()}).then(function(){
         toast(tr("doneShareSpread"),4500);
       }).catch(function(err){
         if (!err || err.name!=="AbortError") openExport("spread");
@@ -7783,9 +7803,9 @@ function drawVideoFrame(ctx,W,H,cover,inner,parts,scene,t){
       ctx.restore();
     }
   }
-  /* small brand tag at the top for the last 2 seconds, so a shared video
+  /* small brand tag at the top for the last 3 seconds, so a shared video
      says where it was made; at the top so it never covers a signature */
-  var tagIn=t-(total-2);
+  var tagIn=t-(total-3);
   if (tagIn>0) drawVideoTag(ctx,W,H,Math.min(1,tagIn/0.5));
 }
 function drawVideoTag(ctx,W,H,alpha){
@@ -8001,7 +8021,7 @@ document.getElementById("videoShare").addEventListener("click",function(){
   var file=null;
   try { file=new File([videoBlob],videoName,{type:videoFmt.type}); } catch(e){ file=null; }
   if (file && navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-    navigator.share({files:[file],title:t("wish"),text:state.headline}).then(function(){
+    navigator.share({files:[file],title:t("wish"),text:shareText()}).then(function(){
       setVideoStatus(tr("vidDone"));
       toast(tr("vidDoneShare"),4500);
     }).catch(function(err){
