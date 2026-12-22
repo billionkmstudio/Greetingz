@@ -582,7 +582,7 @@ window.GZ_I18N = {
    "closeCard": "返回冬至圖",
    "previewSmall": "字會直接印喺圖上面",
    "step1": "揀底圖",
-   "step1Sub": "三款原創立體底圖，標題同祝福語會自動排好。",
+   "step1Sub": "四款原創底圖，標題同祝福語會自動排好。",
    "step2": "上載相片（可選）",
    "step2Sub": "淨係想傳一張冬至圖？<strong>可以跳過呢步。</strong>想加相，相片或者短片會放喺內頁，最多 3 個；匯出短片時會一齊見到。",
    "toNote": "會喺圖上面祝福語之前顯示，例如「親愛的媽媽：」；留空就唔顯示。",
@@ -636,6 +636,7 @@ window.GZ_I18N = {
     "冬至快樂",
     "冬至安康",
     "冬至團圓",
+    "一家團圓",
     "冬大過年",
     "溫暖過冬",
     "闔家團圓"
@@ -649,6 +650,7 @@ window.GZ_I18N = {
    "song.canon": "卡農 Canon in D",
    "song.canonShort": "卡農",
    "groupPoster": "湯圓底圖",
+   "tpl.dzFamily": "一家團圓",
    "tpl.dzRed": "紅碗湯圓",
    "tpl.dzNight": "雪夜湯圓",
    "tpl.dzTable": "團圓桌"
@@ -1313,7 +1315,7 @@ window.GZ_I18N = {
    "closeCard": "Back to the picture",
    "previewSmall": "Your words appear on the picture",
    "step1": "Pick a scene",
-   "step1Sub": "Three original 3D scenes. The title and message lay themselves out.",
+   "step1Sub": "Four original scenes. The title and message lay themselves out.",
    "step2": "Add photos (optional)",
    "step2Sub": "Just want one picture to send? <strong>Skip this step.</strong> Photos or videos (up to 3) go on the inside page and show in the exported video.",
    "toNote": "Shown above your message on the picture, e.g. “Dear Mum,”. Leave it empty to hide it.",
@@ -1380,6 +1382,7 @@ window.GZ_I18N = {
    "song.canon": "Canon in D",
    "song.canonShort": "Canon in D",
    "groupPoster": "Tangyuan scenes",
+   "tpl.dzFamily": "Family Together",
    "tpl.dzRed": "Red Bowl",
    "tpl.dzNight": "Snowy Night",
    "tpl.dzTable": "Family Table"

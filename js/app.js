@@ -188,6 +188,8 @@ var TEMPLATES_ANN = [
    so a single picture can be sent; see renderPoster. ---- */
 var DZ_DECO={snow:false,stars:false,clouds:false,plum:false};
 var TEMPLATES_DZ = [
+  { id:"dzFamily", name:t("tpl.dzFamily"), group:"poster", scene:"dzFamily", layout:"arch", font:"script", light:true, animated:true, stillT:1.3,
+    text:"#c4262b", sub:"#5a3324", accent:"#d98a2a", deco:DZ_DECO, poster:{ grad:["#e23b34","#c4262b","#a51a22"], y:0.108, bottom:0.425 } },
   { id:"dzRed", name:t("tpl.dzRed"), group:"poster", scene:"dzRed", layout:"arch", font:"script", animated:true, stillT:1.3,
     text:"#ffe39a", sub:"#fff0d2", accent:"#f2c55c", deco:DZ_DECO, poster:{ grad:["#fff3c4","#f3c65f","#d99a2f"], y:0.125, bottom:0.555 } },
   { id:"dzNight", name:t("tpl.dzNight"), group:"poster", scene:"dzNight", layout:"arch", font:"script", animated:true, stillT:1.3,
@@ -256,9 +258,9 @@ var OCCASIONS={
     ageField:false, flipBg:["#a3141e","#7a0b14","#3a050a"], inkHead:"#b3202a", ink:"#3a1d14", muted:"#7a5a48", particles:"sparks"
   },
   solstice:{
-    templates:TEMPLATES_DZ, defaultTpl:"dzRed", poster:true, shareKind:"cover",
+    templates:TEMPLATES_DZ, defaultTpl:"dzFamily", poster:true, shareKind:"cover",
     groups:[{ key:"poster", title:t("groupPoster") }],
-    showcase:[["dzNight"],["dzRed"],["dzTable"]],
+    showcase:[["dzNight"],["dzFamily"],["dzRed"]],
     presets:t("presets"), msgPresets:t("msgPresets"),
     music:["jasmine","canon","ode","none"], defaultMusic:"jasmine",
     fx:[{key:"snow",label:t("fx.snow")},{key:"lanterns",label:t("fx.lanterns")},{key:"petals",label:t("fx.petals")},{key:"stars",label:t("fx.stars")}],
@@ -280,7 +282,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.17.0";
+var APP_VERSION="1.18.0";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -5572,6 +5574,19 @@ function dzSteam(ctx,u,tm,x,y,k){
   [[-150,0.2],[10,2.1],[165,4.0]].forEach(function(s){ ctx.globalAlpha=k; tySteam(ctx,x+s[0]*u,y,u,tm,s[1]); });
   ctx.restore();
 }
+BDAY_SCENES.dzFamily={ animated:true, file:"dzFamily", bgColor:"#fdeccb",
+  fx:function(ctx,W,H,u,tm){
+    dzSteam(ctx,u,tm,500*u,1175*u,0.95);
+    /* snow falls outside the window only, clear of every face */
+    var r=mulberry(1731), i;
+    ctx.save(); ctx.fillStyle="#ffffff";
+    for (i=0;i<22;i++){
+      var fx=0.385+0.225*r(), p=(r()+tm*(0.05+r()*0.05))%1, fr=1.8+r()*2.6;
+      ctx.globalAlpha=0.9*Math.min(1,p*8,(1-p)*8);
+      circ(ctx,(fx+Math.sin(tm*0.8+i)*0.004)*W,(0.462+0.088*p)*H,fr*u);
+    }
+    ctx.restore();
+  } };
 BDAY_SCENES.dzRed={ animated:true, file:"dzRed", bgColor:"#6a0a10",
   fx:function(ctx,W,H,u,tm){
     dzSteam(ctx,u,tm,500*u,1010*u,0.8);
