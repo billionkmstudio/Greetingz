@@ -282,7 +282,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.18.0";
+var APP_VERSION="1.18.1";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -7777,7 +7777,7 @@ document.getElementById("shareBtn").addEventListener("click",function(){
    Canvas captureStream for picture, WebAudio MediaStreamDestination for the
    music-box track, MediaRecorder to mux. MP4 first (WhatsApp-friendly),
    WebM only when the browser cannot record MP4. Nothing leaves the device. */
-var VIDEO_W=720, VIDEO_H=1008;
+var VIDEO_W=720, VIDEO_H=1008, VIDEO_STRIP=36; /* recorded size: 720 x 1044 */
 function videoTotal(){ return state.videoLen||15; }
 function videoCoverEnd(){ return tplDef().animated ? (videoTotal()<=8 ? 2.5 : (videoTotal()>=30 ? 5.0 : 4.0)) : (videoTotal()<=8 ? 1.5 : 2.0); }
 function videoFlipEnd(){ return videoCoverEnd()+1.2; }
@@ -7931,23 +7931,15 @@ function drawVideoFrame(ctx,W,H,cover,inner,parts,scene,t){
       ctx.restore();
     }
   }
-  /* small brand tag at the top for the last 3 seconds, so a shared video
-     says where it was made; at the top so it never covers a signature */
-  var tagIn=t-(total-3);
-  if (tagIn>0) drawVideoTag(ctx,W,H,Math.min(1,tagIn/0.5));
+  drawVideoStrip(ctx,W,H);
 }
-function drawVideoTag(ctx,W,H,alpha){
-  var u=W/720, label=t("madeWith"), fs=17*u;
+/* thin brand strip below the card for the whole video, same as the PNG one:
+   it has its own space (VIDEO_STRIP), so it never covers photo, words or signature */
+function drawVideoStrip(ctx,W,H){
   ctx.save();
-  ctx.globalAlpha=alpha;
-  ctx.font=bodyFont(fs,700);
-  var tw=ctx.measureText(label).width, pw=tw+36*u, ph=36*u, x=(W-pw)/2, y=14*u;
-  ctx.fillStyle="rgba(12,43,30,0.82)";
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(x,y,pw,ph,ph/2); else ctx.rect(x,y,pw,ph);
-  ctx.fill();
-  ctx.fillStyle="#faf5ea"; ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillText(label,W/2,y+ph/2+1*u);
+  ctx.fillStyle="#0c2b1e"; ctx.fillRect(0,H,W,VIDEO_STRIP);
+  ctx.font=bodyFont(15,700); ctx.fillStyle="#faf5ea"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(t("madeWith"),W/2,H+VIDEO_STRIP/2+1);
   ctx.restore();
 }
 

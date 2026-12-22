@@ -203,7 +203,7 @@ window.GZ_shellHTML = function(t, opts){
 '  <div class="modal">'+
 '    <h3 id="recordTitle">'+t("recording")+'</h3>'+
 '    <p>'+t("recIntro")+'</p>'+
-'    <canvas class="record-canvas" id="recordCanvas" width="720" height="1008" aria-label="'+t("recAria")+'"></canvas>'+
+'    <canvas class="record-canvas" id="recordCanvas" width="720" height="1044" aria-label="'+t("recAria")+'"></canvas>'+
 '    <div class="record-progress" aria-hidden="true"><div class="record-progress-fill" id="recordFill"></div></div>'+
 '    <p class="record-status" id="recordStatus" role="status" aria-live="polite">'+t("recProgress",{n:1,total:8})+'</p>'+
 '    <p class="record-stage" id="recordStage">'+t("pageCover")+'</p>'+
