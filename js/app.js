@@ -256,7 +256,7 @@ var OCCASIONS={
 };
 var OCC=OCCASIONS[OCC_ID]||OCCASIONS.christmas;
 var TEMPLATES=OCC.templates;
-var APP_VERSION="1.16.6";
+var APP_VERSION="1.16.7";
 document.getElementById("app").innerHTML=window.GZ_shellHTML(t,{
   fx:OCC.fx, deco:OCC.deco, ageField:OCC.ageField, msgPresets:OCC.msgPresets, version:APP_VERSION, privacyHref:ASSET_BASE+"privacy.html" });
 
@@ -5970,13 +5970,7 @@ function renderCover(ctx,W,H,tm){
   var ornY=ty+(lines.length-1)*size*0.94+size*0.72;
   if (ornY<H-34*u && !tpl.noOrnament) ornament(ctx,isTokyo?232*u:titleX,ornY,u,tpl.accent);
   if (OCC.ageField) drawAgeBadge(ctx,W,H,u,tpl,ornY);
-  if (tpl.group==="city"){
-    ctx.font=bodyFont(34*u,700);
-    ctx.fillStyle=tpl.sub;
-    ctx.shadowColor=tpl.scene==="hokkaido"?"rgba(255,255,255,0.85)":"rgba(0,0,0,0.5)"; ctx.shadowBlur=10*u;
-    ctx.fillText(tpl.name+t("citySuffix"),titleX,ornY+58*u);
-    ctx.shadowColor="transparent"; ctx.shadowBlur=0;
-  }
+  /* no place name under the title: the picture already shows the city */
 }
 
 /* ---------- page 2: inner (photo + greetings, clean) ---------- */

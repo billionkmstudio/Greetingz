@@ -1,3 +1,8 @@
+# Greetingz v1.16.7
+
+- 城市封面拎走標題下面嘅地方名（例如「加拿大 · 聖誕」），全部節日同中英文版都唔再顯示。
+- 版本號 ?v=1.16.7。
+
 # Greetingz v1.16.6
 
 - 下載或分享嘅 PNG 圖片底部加一條細品牌條：「用 Greetingz 製作 · greetingz.billionstudio.app」（英文版 Made with Greetingz）。品牌條加喺張卡下面，唔會遮住標題或者簽名。
